@@ -19,6 +19,7 @@ Pas de linter, de tests ni de dépendances.
 - `css/site.css` : une déclaration par ligne, rangé dans l'ordre de la page. Mobile d'abord : les styles de base visent le téléphone, les `@media (min-width: …)` ajoutent le reste, sur 4 paliers seulement (521, 721, 861 et 900 px). Le commentaire en tête (VOICE, IDEA, PICTURE, COLOUR, TYPE, LAYOUT) résume l'intention de design.
 - `index.html` : chaque section est précédée d'un commentaire qui la nomme. Classes explicites, un composant par préfixe (`.dashboard-*`, `.showcase-*`, `.offer-*`, `.recruiters-*`, `.contact-*`), variante en `--` (`.offer--main`).
 - Contact collant : le script observe `#hero-cta` (bouton du haut) et `#contact`, et pose sur `body` les classes `is-past-hero` (bouton du haut sorti par le haut) et `is-before-contact` (section Contact pas encore visible). Le CSS affiche `.header-cta` dans l'en-tête à partir de 900 px, ou `.mobile-cta` en bas de l'écran en dessous, seulement quand les deux classes sont présentes. Sans JavaScript, ni l'un ni l'autre n'apparaît. Toute nouvelle variante doit garder ce couplage script, classes et media queries.
+- Menu : la liste des sections existe deux fois dans l'en-tête, `details.site-menu` (bouton « Menu » sous 900 px) et `.site-nav` (rangée de liens à partir de 900 px). Un lien ajouté ou renommé se change dans les deux. Le script referme le menu après un toucher sur un lien ; sans JavaScript, il reste ouvert.
 - Méthode : dès 721 px, chaque étape est une carte `position: sticky`, décalée de `--step-index` fois `--space-3`. `--stack-top` passe à 88 px à partir de 900 px pour rester sous l'en-tête collé : à revoir si la hauteur de l'en-tête change.
 - `#kb` affiche un poids statique (« ~30 Ko ») que le script remplace par la taille réelle de la page et de ses feuilles CSS, images non comprises (d'où le libellé « le code de cette page »).
 
@@ -52,14 +53,14 @@ Pas de linter, de tests ni de dépendances.
 
 ## Structure de la page
 
-1. En-tête : monogramme et menu (Réalisations, Offre, Méthode, Charte IA, Recruteurs, Contact).
+1. En-tête : monogramme et menu (Réalisations, Offre, Méthode, Charte IA, Recruteurs, Contact). Sous 900 px, un bouton « Menu » déplie la liste.
 2. Ouverture : photo, titre, accroche, bouton de contact, puis deux entrées « Vous avez un projet » et « Vous recrutez ». À droite, le tableau des chiffres de 1001mots.
 3. Réalisations : le cas 1001mots (problème, ce que j'ai construit, comment, résultat), puis la carte de visite en ligne de Watt's Up, pensée pour le téléphone, avec sa capture.
 4. Offre en 3 blocs : outils sur mesure (point fort), présence en ligne, suivi (forfait d'heures valable 12 mois).
 5. Méthode en 4 étapes : cadrage, maquette ou prototype, développement testé, mise en ligne et suivi. Dès 721 px, les étapes s'empilent au défilement.
 6. Charte IA en 5 règles et engagements (sites légers, accessibilité, vie privée, hébergement sobre).
 7. Encart recruteurs (fond terre) : parcours, stack, liens vers GitHub, LinkedIn et une demande de CV.
-8. Contact, puis pied de page.
+8. Contact : bouton, puis une rangée d'icônes (e-mail, Malt, LinkedIn, GitHub) en SVG dans la page, couleur du texte, nom du lien dans `aria-label`. Puis pied de page.
 
 ## À faire
 
