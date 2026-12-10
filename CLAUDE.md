@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 # Portfolio d'Aristide B.
 
-Page portfolio statique, en un seul fichier, qui sert de lien unique pour les clients et les recruteurs. Pas de framework ni d'étape de build : on ouvre `index.html` dans un navigateur, et c'est tout. Dépôt git local, branche `main`, sans dépôt distant pour l'instant.
+Page portfolio statique, en un seul fichier, qui sert de lien unique pour les clients et les recruteurs. Pas de framework ni d'étape de build : on ouvre `index.html` dans un navigateur, et c'est tout. Dépôt git : `git@github.com:aristidebamenou/portfolio.git`, branche `main`. GitHub Pages publie `main` (racine) sur https://aristidebamenou.github.io/portfolio/ : chaque push sur `main` met le site en ligne en 1 à 2 minutes.
 
 ## Commandes
 
@@ -62,8 +62,7 @@ Pas de linter, de tests ni de dépendances.
 
 - [ ] Remplacer `https://calendly.com/` par le vrai lien Calendly (3 occurrences dans `index.html`).
 - [ ] Confirmer l'adresse du site de 1001mots (`https://www.1001mots.org/`, non vérifiée).
-- [ ] Choisir l'hébergement (GitHub Pages par exemple) et le nom de domaine.
-- [ ] Une fois en ligne, passer `og:image` en adresse complète (`https://<domaine>/og-image.png`) et ajouter `og:url` et `<link rel="canonical">`.
+- [ ] Choisir un nom de domaine (le site est sur GitHub Pages). Ensuite, remplacer `https://aristidebamenou.github.io/portfolio/` dans `canonical`, `og:url` et `og:image` (en tête de `index.html`).
 - [ ] Ajouter une phrase de témoignage d'Alexandra (Watt's Up), si elle est d'accord.
 - [ ] Fixer des prix « à partir de » pour le site vitrine et le forfait de suivi.
 - [ ] Ajouter le lien Malt quand le profil sera en ligne.
