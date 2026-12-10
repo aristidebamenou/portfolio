@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 # Portfolio d'Aristide B.
 
-Page portfolio statique, en un seul fichier, qui sert de lien unique pour les clients et les recruteurs. Pas de framework ni d'étape de build : on ouvre `index.html` dans un navigateur, et c'est tout. Le dossier n'est pas (encore) un dépôt git.
+Page portfolio statique, en un seul fichier, qui sert de lien unique pour les clients et les recruteurs. Pas de framework ni d'étape de build : on ouvre `index.html` dans un navigateur, et c'est tout. Dépôt git local, branche `main`, sans dépôt distant pour l'instant.
 
 ## Commandes
 
