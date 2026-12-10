@@ -471,6 +471,24 @@ body.is-past-hero.is-before-contact .mobile-cta {
   margin-top: var(--space-2);
 }
 
+/* Les chiffres montent en place quand ils entrent à l'écran ; sans prise en charge, ils restent fixes */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .figures div {
+      animation: figure-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes figure-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-4));
+  }
+}
+
 .dashboard .source {
   font-size: var(--text-xs);
   color: var(--color-panel-faint);
@@ -530,19 +548,21 @@ body.is-past-hero.is-before-contact .mobile-cta {
   }
 }
 
-.showcase-logo {
-  flex: 0 0 44%;
+.showcase-media {
+  flex: 0 0 40%;
   display: grid;
   place-items: center;
-  padding: var(--space-block-lg);
+  padding: var(--space-block);
   background: var(--color-wattsup-bg);
 }
 
-.showcase-logo img {
+.showcase-media img {
   width: 100%;
-  max-width: 340px;
+  max-width: 240px;
   height: auto;
   display: block;
+  border: 1px solid var(--color-wattsup-edge);
+  border-radius: var(--radius-lg);
 }
 
 .showcase-body {
@@ -584,6 +604,17 @@ body.is-past-hero.is-before-contact .mobile-cta {
 
 .offer--main {
   border-color: var(--color-link);
+}
+
+@media (hover: hover) {
+  .offer {
+    transition: background-color .15s, border-color .15s;
+  }
+
+  .offer:hover {
+    background: var(--color-card-hover);
+    border-color: var(--color-link);
+  }
 }
 
 .offer-label {
@@ -630,13 +661,6 @@ body.is-past-hero.is-before-contact .mobile-cta {
   }
 }
 
-@media (min-width: 861px) {
-  .method-steps {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    row-gap: 0;
-  }
-}
-
 .method-steps div {
   padding: 0 var(--space-4) 0 0;
   position: relative;
@@ -659,22 +683,77 @@ body.is-past-hero.is-before-contact .mobile-cta {
   z-index: 1;
 }
 
-/* Le trait qui relie les étapes, seulement quand elles sont sur une ligne */
-@media (min-width: 861px) {
-  .method-steps div:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    top: 17px;
-    left: 34px;
-    right: 0;
-    height: 1px;
-    background: var(--color-line);
-  }
-}
-
 .method-steps p {
   font-size: var(--text-md);
   margin: 0;
+}
+
+/* Dès 721 px, les étapes se recouvrent en restant collées en haut : du CSS seul, sans animation */
+@media (min-width: 721px) {
+  .method {
+    --stack-top: var(--space-6);
+  }
+
+  .method-steps {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-section);
+  }
+
+  .method-steps div {
+    position: sticky;
+    top: calc(var(--stack-top) + var(--step-index, 0) * var(--space-3));
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: start;
+    column-gap: var(--space-4);
+    min-height: 160px;
+    padding: var(--space-block);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    background: var(--color-card);
+  }
+
+  .method-steps div::before {
+    grid-row: span 2;
+    margin-bottom: 0;
+  }
+
+  .method-steps div:nth-child(2) {
+    --step-index: 1;
+  }
+
+  .method-steps div:nth-child(3) {
+    --step-index: 2;
+  }
+
+  .method-steps div:nth-child(4) {
+    --step-index: 3;
+  }
+}
+
+@media (min-width: 861px) {
+  .method {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    column-gap: var(--space-columns);
+    align-items: start;
+  }
+
+  .method h2 {
+    position: sticky;
+    top: var(--stack-top);
+  }
+
+  .method .method-steps {
+    margin-top: 0;
+  }
+}
+
+/* L'en-tête est collé à partir de 900 px : les étapes s'arrêtent sous lui */
+@media (min-width: 900px) {
+  .method {
+    --stack-top: 88px;
+  }
 }
 
 /* Charte IA et engagements */
