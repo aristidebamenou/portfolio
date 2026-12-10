@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 # Portfolio d'Aristide B.
 
-Page portfolio statique, en un seul fichier, qui sert de lien unique pour les clients et les recruteurs. Pas de framework ni d'étape de build : on ouvre `index.html` dans un navigateur, et c'est tout. Dépôt git : `git@github.com:aristidebamenou/portfolio.git`, branche `main`. GitHub Pages publie `main` (racine) sur https://aristidebamenou.github.io/portfolio/ : chaque push sur `main` met le site en ligne en 1 à 2 minutes.
+Page portfolio statique, en un seul fichier, qui sert de lien unique pour les clients et les recruteurs. Pas de framework ni d'étape de build : on ouvre `index.html` dans un navigateur, et c'est tout. Dépôt git : `git@github.com:aristidebamenou/portfolio.git`, branche `main`. GitHub Pages publie `main` (racine) sur https://aristidebamenou.github.io/portfolio/ : chaque push sur `main` met le site en ligne en 1 à 2 minutes. Mode « Deploy from a branch », sans workflow GitHub Actions ; `.nojekyll` désactive le traitement Jekyll.
 
 ## Commandes
 
