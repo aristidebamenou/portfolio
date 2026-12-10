@@ -1,0 +1,67 @@
+/* Tokens de la charte (voir CLAUDE.md). Aucune couleur en dur ailleurs. */
+:root {
+  color-scheme: light dark;
+
+  /* Couleurs de base : pierre, graphite, sauge */
+  --color-bg: light-dark(#F3F4F1, #1C1F1E);
+  --color-text: light-dark(#2C302E, #D6DAD5);
+  --color-muted: light-dark(#5E6460, #8F9690);
+  --color-line: light-dark(#DFE2DD, #2E3331);
+  --color-card: light-dark(#FAFAF8, #232726);
+  --color-accent: #7FC29A;
+  --color-on-accent: #1F2A23;
+  --color-link: light-dark(#3B7A55, #7FC29A);
+  --color-mono-ring: light-dark(transparent, #5E6460);
+
+  /* Tableau de bord et pied de page */
+  --color-panel: light-dark(#2C302E, #141716);
+  --color-panel-text: #F3F4F1;
+  --color-panel-muted: #C4CAC5;
+  --color-panel-faint: #A9B0AB;
+  --color-panel-line: #4A504D;
+
+  /* Encart recruteurs : terre */
+  --color-earth: #473A1D;
+  --color-earth-text: #F3F4F1;
+  --color-earth-muted: #D9CFBC;
+  --color-earth-link: #CFE8D8;
+  --color-earth-line: #6A5A38;
+  --color-earth-edge: #8A7A58;
+
+  /* Couleur de fond du logo Watt's Up (charte de la cliente) */
+  --color-wattsup-bg: #F5F4DC;
+
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Échelle de texte */
+  --text-xs: 13.5px;
+  --text-sm: 14.5px;
+  --text-md: 15.5px;
+  --text-base: 16.5px;
+  --text-lg: 18.5px;
+  --text-xl: 22px;
+  --text-2xl: 40px;
+  --text-stat: clamp(30px, 4vw, 44px);
+  --text-h2: clamp(26px, 3vw, 32px);
+  --text-h1: clamp(32px, 4.6vw, 50px);
+
+  /* Échelle d'espacement, par pas de 4 px */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-block: clamp(20px, 3vw, 32px);
+  --space-block-lg: clamp(24px, 4vw, 48px);
+  --space-columns: clamp(24px, 4vw, 56px);
+  --space-section: clamp(36px, 5vw, 72px);
+
+  /* Rayons */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --max-width: 1180px;
+}

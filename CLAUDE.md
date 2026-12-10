@@ -4,27 +4,28 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 # Portfolio d'Aristide B.
 
-Page portfolio statique, en un seul fichier, qui sert de lien unique pour les clients et les recruteurs. Pas de framework ni d'étape de build : on ouvre `index.html` dans un navigateur, et c'est tout. Dépôt git : `git@github.com:aristidebamenou/portfolio.git`, branche `main`. GitHub Pages publie `main` (racine) sur https://aristidebamenou.github.io/portfolio/ : chaque push sur `main` met le site en ligne en 1 à 2 minutes. Source Pages : « GitHub Actions », via `.github/workflows/static.yml` (publie seulement `index.html` et les fichiers `.webp`, `.svg` et `.png` de la racine, sans Jekyll : un autre type de fichier doit être ajouté à l'étape « Prepare site files »). Le supprimer arrête les mises en ligne.
+Page portfolio statique, qui sert de lien unique pour les clients et les recruteurs. Pas de framework ni d'étape de build : les fichiers sont servis tels quels. Dépôt git : `git@github.com:aristidebamenou/portfolio.git`, branche `main`. GitHub Pages publie `main` (racine) sur https://aristidebamenou.github.io/portfolio/ : chaque push sur `main` met le site en ligne en 1 à 2 minutes. Source Pages : « GitHub Actions », via `.github/workflows/static.yml` (publie seulement `index.html`, le dossier `css/` et les fichiers `.webp`, `.svg` et `.png` de la racine, sans Jekyll : un autre fichier ou dossier doit être ajouté à l'étape « Prepare site files »). Le supprimer arrête les mises en ligne.
 
 ## Commandes
 
-- Aperçu : `open index.html`, ou `python3 -m http.server 8000` pour servir le dossier (utile pour tester les chemins relatifs des images).
-- Poids : `wc -c index.html` (doit rester sous 51 200 octets).
+- Aperçu : `python3 -m http.server 8000`, puis http://localhost:8000 (configuration « portfolio » dans `.claude/launch.json`). Ouvrir `index.html` directement peut empêcher le chargement des feuilles CSS.
+- Poids : `cat index.html css/*.css | wc -c` (doit rester sous 51 200 octets).
 - Liens Calendly restants : `grep -c "calendly.com/\"" index.html`.
 
 Pas de linter, de tests ni de dépendances.
 
-## Fonctionnement de `index.html`
+## Organisation du code
 
-- CSS minifié à la main, une règle par ligne, dans un seul `<style>`. Le commentaire en tête du `<style>` (VOICE, IDEA, PICTURE, COLOUR, TYPE, LAYOUT) résume l'intention de design : à garder cohérent avec toute modification.
-- Thème : tous les tokens sont dans `:root` avec `light-dark()`. `:root[data-theme=light|dark]` permet de forcer un thème.
-- Contact collant : le script observe `#hcta` (bouton du haut) et `#contact`, et pose sur `body` la classe `past` (bouton du haut sorti par le haut) et `show` (section Contact non visible). Le CSS affiche `.pill` dans l'en-tête à partir de 900 px, ou `.dock` en bas de l'écran en dessous de 900 px, seulement quand `body.past.show`. Sans JavaScript, ni l'un ni l'autre n'apparaît, et le bouton du haut reste le seul contact. Toute nouvelle variante doit garder ce couplage script ⇄ classes ⇄ media queries.
-- `#kb` affiche un poids statique (« ~24 Ko ») que le script remplace par la taille réelle du DOM, images non comprises (d'où le libellé « le code de cette page »). Mettre à jour la valeur statique si la page grossit nettement.
-- Les grilles passent en une colonne via des `@media(max-width:…)` placées juste après chaque bloc, avec `minmax(0,1fr)` et `*{min-width:0}` pour éviter le défilement horizontal.
+- `css/tokens.css` : toutes les valeurs de la charte dans `:root`. Couleurs (`--color-*`, avec `light-dark()` pour le mode sombre), échelle de texte (`--text-xs` à `--text-2xl`, plus `--text-h1`, `--text-h2`, `--text-stat`), espacements par pas de 4 px (`--space-1` à `--space-6`, plus des `clamp()` nommés pour les blocs, colonnes et sections) et rayons (`--radius-*`). Une nouvelle valeur s'ajoute ici, jamais en dur dans `site.css`.
+- `css/site.css` : une déclaration par ligne, rangé dans l'ordre de la page. Mobile d'abord : les styles de base visent le téléphone, les `@media (min-width: …)` ajoutent le reste, sur 4 paliers seulement (521, 721, 861 et 900 px). Le commentaire en tête (VOICE, IDEA, PICTURE, COLOUR, TYPE, LAYOUT) résume l'intention de design.
+- `index.html` : chaque section est précédée d'un commentaire qui la nomme. Classes explicites, un composant par préfixe (`.dashboard-*`, `.showcase-*`, `.offer-*`, `.recruiters-*`, `.contact-*`), variante en `--` (`.offer--main`).
+- Contact collant : le script observe `#hero-cta` (bouton du haut) et `#contact`, et pose sur `body` les classes `is-past-hero` (bouton du haut sorti par le haut) et `is-before-contact` (section Contact pas encore visible). Le CSS affiche `.header-cta` dans l'en-tête à partir de 900 px, ou `.mobile-cta` en bas de l'écran en dessous, seulement quand les deux classes sont présentes. Sans JavaScript, ni l'un ni l'autre n'apparaît. Toute nouvelle variante doit garder ce couplage script, classes et media queries.
+- `#kb` affiche un poids statique (« ~30 Ko ») que le script remplace par la taille réelle de la page et de ses feuilles CSS, images non comprises (d'où le libellé « le code de cette page »).
 
 ## Fichiers
 
-- `index.html` : toute la page (HTML, CSS et un petit script).
+- `index.html` : le contenu et un petit script.
+- `css/tokens.css` et `css/site.css` : les styles (voir « Organisation du code »).
 - `aristide.webp` : portrait, 320 × 320 px, ~11 Ko.
 - `wattsup-logo.svg` : logo du client Watt's Up, repris du dépôt `watts-up-carte`.
 - `og-image.png` : image d'aperçu pour le partage (1200 × 630).
@@ -37,8 +38,8 @@ Pas de linter, de tests ni de dépendances.
 - **Un seul bouton sauge visible à la fois** : c'est le contact (« Parlons de votre projet »). Le script affiche la pastille d'en-tête (sur ordinateur) ou la barre collée en bas (sur mobile) seulement une fois le bouton du haut sorti de l'écran, et la masque quand la section Contact est visible.
 - Sobriété : page de moins de 50 Ko (images à part), aucun traceur ni cookie, aucun JavaScript indispensable, mode sombre automatique avec `light-dark()`, une seule animation, coupée par `prefers-reduced-motion`.
 - Monogramme « ab » : carré graphite, point sauge. Nom public : « Aristide B. ».
-- Contraste WCAG AA minimum, cibles tactiles de 44 px (classe `.tap` pour un lien isolé), focus visible (contour couleur lien, au moins 3:1 sur le fond).
-- Couleurs uniquement via les tokens de `:root`, y compris pour le tableau de bord (`--panel-*`) et l'encart recruteurs (`--earth-*`).
+- Contraste WCAG AA minimum, cibles tactiles de 44 px (classe `.tap-target` pour un lien isolé), focus visible (contour couleur lien, au moins 3:1 sur le fond).
+- Couleurs, tailles, espacements et rayons uniquement via les tokens de `css/tokens.css`, y compris pour le tableau de bord (`--color-panel-*`) et l'encart recruteurs (`--color-earth-*`).
 - Textes courts : une idée par phrase, pas de paragraphe d'introduction qui répète le titre.
 
 ## Ton et contenu
@@ -71,5 +72,5 @@ Pas de linter, de tests ni de dépendances.
 ## Vérifier avant de publier
 
 - Ouvrir la page à 360 px, 720 px et 1280 px de large, en clair et en sombre : pas de défilement horizontal.
-- Poids de `index.html` sous 50 Ko : `wc -c index.html`.
+- Poids du code sous 50 Ko : `cat index.html css/*.css | wc -c`.
 - Tous les liens externes répondent.
