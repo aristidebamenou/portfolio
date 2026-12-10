@@ -165,14 +165,6 @@ a:focus-visible {
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 28%, transparent);
 }
 
-.call-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 600;
-  font-size: var(--text-base);
-}
-
 /*
   Un seul bouton sauge visible à la fois. Le script pose sur body :
   is-past-hero quand le bouton du haut est sorti par le haut,

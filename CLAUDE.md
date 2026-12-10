@@ -10,7 +10,6 @@ Page portfolio statique, qui sert de lien unique pour les clients et les recrute
 
 - Aperçu : `python3 -m http.server 8000`, puis http://localhost:8000 (configuration « portfolio » dans `.claude/launch.json`). Ouvrir `index.html` directement peut empêcher le chargement des feuilles CSS.
 - Poids : `cat index.html css/*.css | wc -c` (doit rester sous 51 200 octets).
-- Liens Calendly restants : `grep -c "calendly.com/\"" index.html`.
 
 Pas de linter, de tests ni de dépendances.
 
@@ -53,7 +52,7 @@ Pas de linter, de tests ni de dépendances.
 ## Structure de la page
 
 1. En-tête : monogramme et menu (Réalisations, Offre, Méthode, Charte IA, Recruteurs, Contact).
-2. Ouverture : photo, titre, accroche, bouton de contact et lien vers un appel de 30 min, puis deux entrées « Vous avez un projet » et « Vous recrutez ». À droite, le tableau des chiffres de 1001mots.
+2. Ouverture : photo, titre, accroche, bouton de contact, puis deux entrées « Vous avez un projet » et « Vous recrutez ». À droite, le tableau des chiffres de 1001mots.
 3. Réalisations : le cas 1001mots (problème, ce que j'ai construit, comment, résultat), puis le site vitrine Watt's Up avec son logo.
 4. Offre en 3 blocs : outils sur mesure (point fort), présence en ligne, suivi (forfait d'heures valable 12 mois).
 5. Méthode en 4 étapes : cadrage, maquette ou prototype, développement testé, mise en ligne et suivi.
@@ -63,7 +62,7 @@ Pas de linter, de tests ni de dépendances.
 
 ## À faire
 
-- [ ] Remplacer `https://calendly.com/` par le vrai lien Calendly (2 occurrences dans `index.html` : ouverture et carte de contact).
+- [ ] Prise de rendez-vous retirée pour l'instant. Pour la remettre : un lien sous le bouton de contact de l'ouverture et une carte « Appel découverte » dans Contact, avec le vrai lien Calendly.
 - [ ] Choisir un nom de domaine (le site est sur GitHub Pages). Ensuite, remplacer `https://aristidebamenou.github.io/portfolio/` dans `canonical`, `og:url` et `og:image` (en tête de `index.html`).
 - [ ] Ajouter une phrase de témoignage d'Alexandra (Watt's Up), si elle est d'accord.
 - [ ] Fixer des prix « à partir de » pour le site vitrine et le forfait de suivi.
