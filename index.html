@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aristide B. · Développeur informatique</title>
-<meta name="claude:search" content="Page portfolio d'un développeur informatique, à deux entrées : une pour les clients qui ont un projet, une pour les recruteurs. On y lit un cas projet chiffré, des sites réalisés, une offre en trois blocs, une méthode en quatre étapes et une charte IA courte. Style sobre en pierre, graphite et vert sauge, polices système, mode sombre.">
 <meta name="description" content="Aristide B., développeur informatique à Paris : outils sur mesure, sites légers et suivi, pour les entreprises, les artisans et les associations. IA utile et sobre.">
 <!-- Aperçu de partage : adresses complètes à changer si le site passe sur un nom de domaine -->
 <link rel="canonical" href="https://aristidebamenou.github.io/portfolio/">
@@ -18,21 +17,21 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Aristide B., développeur informatique, avec son monogramme et sa photo">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="artifact-thumbnail" href="og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232C302E'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='28' fill='%23F3F4F1'%3Eab%3C/text%3E%3Ccircle cx='49' cy='18' r='4.5' fill='%237FC29A'/%3E%3C/svg%3E">
 <style>
 /* VOICE  un développeur qui montre son travail à quelqu'un qui hésite : faits, chiffres, phrases courtes
    IDEA   une fiche de production : ce qui tourne, depuis quand, avec quels chiffres
-   PICTURE le tableau de bord du cas 1001mots, grands chiffres et chaîne d'outils reliés
-   COLOUR pierre, graphite, sauge pour le seul bouton de contact, terre pour le pied de page et l'encart recruteurs
+   PICTURE le tableau de bord du cas 1001mots, grands chiffres
+   COLOUR pierre, graphite, sauge pour le seul bouton de contact, terre pour l'encart recruteurs
    TYPE   system-ui uniquement, aucun octet de police téléchargé
-   LAYOUT laptop : titre et deux entrées à gauche, tableau de bord à droite ; téléphone : titre, tableau, entrées */
+   LAYOUT laptop : titre et deux entrées à gauche, tableau de bord à droite ; téléphone : titre, entrées, tableau */
 :root{color-scheme:light dark;
 --bg:light-dark(#F3F4F1,#1C1F1E);--ink:light-dark(#2C302E,#D6DAD5);--mute:light-dark(#5E6460,#8F9690);
 --line:light-dark(#DFE2DD,#2E3331);--card:light-dark(#FAFAF8,#232726);--accent:#7FC29A;--on-accent:#1F2A23;
---link:light-dark(#3B7A55,#7FC29A);--earth:#473A1D;--earth-ink:light-dark(#473A1D,#C9B48A);
---panel:light-dark(#2C302E,#141716);--panel-ink:#F3F4F1}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+--link:light-dark(#3B7A55,#7FC29A);--mono-ring:light-dark(transparent,#5E6460);
+--panel:light-dark(#2C302E,#141716);--panel-ink:#F3F4F1;--panel-mute:#C4CAC5;--panel-faint:#A9B0AB;--panel-line:#4A504D;
+--earth:#473A1D;--earth-ink:#F3F4F1;--earth-mute:#D9CFBC;--earth-link:#CFE8D8;--earth-line:#6A5A38;--earth-edge:#8A7A58;
+--wu-bg:#F5F4DC}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -42,17 +41,18 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 system-ui,-a
 h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 18px;font-weight:700;text-wrap:balance}
 h2{font-size:clamp(26px,3vw,32px);line-height:1.12;letter-spacing:-.01em;margin:0 0 12px;font-weight:700;text-wrap:balance}
 h3{font-size:18px;line-height:1.3;margin:0 0 6px;font-weight:650}
+h4{font-size:15px;line-height:1.3;margin:0;font-weight:600;color:var(--mute)}
 p{margin:0 0 12px;max-width:66ch;text-wrap:pretty}
 .mute{color:var(--mute)}
 a{color:var(--link);text-underline-offset:3px}
-a:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-section{border-top:1px solid var(--line)}
-.nw{white-space:nowrap}
+a:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:6px}
+.tap{display:inline-flex;align-items:center;min-height:44px}
 /* en-tête */
-header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);flex-wrap:wrap}
 @media(min-width:900px){header.top{position:sticky;top:0;background:var(--bg);z-index:3}}
-.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:18px}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);text-decoration:none;font-weight:700;font-size:18px}
 .brand svg{width:34px;height:34px;flex:none}
+.brand rect{stroke:var(--mono-ring);stroke-width:3}
 nav.scroll{display:flex;gap:20px;overflow-x:auto;font-size:15px;white-space:nowrap;align-items:center}
 nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:10px 0}
 nav.scroll a:hover{color:var(--link)}
@@ -61,7 +61,6 @@ nav.scroll a.cta{color:var(--link);font-weight:600}
 @media(min-width:900px){body.past.show .pill{display:inline-flex}body.past.show nav.scroll a.cta{display:none}}
 .hcta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:22px 0 4px}
 .hcta .btn{min-height:54px;font-size:18px;padding:0 26px;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 28%,transparent)}
-.hcta span{font-size:14.5px;color:var(--mute)}
 .cal{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:16px}
 .dock{display:none}
 @media(max-width:899px){.dock{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px max(4vw,12px) calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .2s}.dock .btn{width:100%}body.past .dock{display:block}body.past.show .dock{transform:none}body.past{padding-bottom:80px}}
@@ -73,67 +72,48 @@ nav.scroll a.cta{color:var(--link);font-weight:600}
 .me img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}
 .me b{display:block;font-size:18px}
 .me span{font-size:14.5px;color:var(--mute)}
-.lead{font-size:18.5px;color:var(--ink);max-width:52ch}
+.lead{font-size:18.5px;color:var(--ink);max-width:48ch}
 .doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
 @media(max-width:520px){.doors{grid-template-columns:minmax(0,1fr)}}
-.door{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:150px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;transition:border-color .15s}
+.door{display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;transition:border-color .15s}
 .door:hover{border-color:var(--link)}
 .door b{font-size:20px;line-height:1.2}
 .door span{font-size:14.5px;color:var(--mute)}
 .door i{font-style:normal;color:var(--link);font-weight:600;font-size:15px}
 /* tableau de bord */
 .board{background:var(--panel);color:var(--panel-ink);border-radius:16px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:22px}
-.board .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:14px;color:#B9BFBA}
+.board .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--panel-mute)}
 .board .hd b{color:var(--panel-ink);font-size:16px}
 .live{display:inline-flex;align-items:center;gap:8px}
 .live::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent)}
 .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
-.figs div{border-top:1px solid #4A504D;padding-top:10px}
+.figs div{border-top:1px solid var(--panel-line);padding-top:10px}
 .figs strong{display:block;font-size:clamp(30px,4vw,44px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.figs span{display:block;font-size:14px;color:#C4CAC5;margin-top:6px}
-.growth{font-size:14px;color:#C4CAC5}
-.bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;margin-top:6px}
-.bar em{font-style:normal;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--panel-ink)}
-.bar .t{height:10px;border-radius:5px;background:#3A403D;position:relative}
-.bar .t::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:5px;background:var(--accent)}
-.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}
-.chain span{padding:7px 11px;border:1px solid #4A504D;border-radius:8px;white-space:nowrap}
-.chain .core{background:#3A403D;border-color:#3A403D;font-weight:600}
-.chain i{font-style:normal;color:var(--accent)}
-.board .src{font-size:13px;color:#A9B0AB;margin:0}
-/* cas projet */
-.case{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px)}
+.figs span{display:block;font-size:14px;color:var(--panel-mute);margin-top:6px}
+.board .src{font-size:13px;color:var(--panel-faint);margin:0}
+/* réalisations */
+.case{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);margin-top:clamp(20px,3vw,32px)}
 @media(max-width:820px){.case{grid-template-columns:minmax(0,1fr)}}
-.sub{margin-top:clamp(28px,4vw,48px);padding-top:clamp(24px,3vw,36px);border-top:1px solid var(--line)}
 .h3b{font-size:22px;line-height:1.2;margin:0 0 10px}
-.steps{display:grid;gap:18px}
-.steps div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.steps div:last-child{border-bottom:0}
+.steps{display:grid;gap:20px}
+.steps div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px}
 @media(max-width:520px){.steps div{grid-template-columns:minmax(0,1fr);gap:2px}}
-.steps h3{margin:0;color:var(--mute);font-size:15px;font-weight:600}
 .steps p{margin:0}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
 .tags li{font-size:13.5px;padding:4px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
-/* sites */
-.sites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
-@media(max-width:860px){.sites{grid-template-columns:minmax(0,1fr)}}
-.site{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden;display:flex;flex-direction:column}
-.shot{aspect-ratio:16/9;display:grid;place-items:center;font-size:13px;color:var(--mute);background:repeating-linear-gradient(135deg,transparent 0 10px,color-mix(in srgb,var(--line) 60%,transparent) 10px 11px);border-bottom:1px solid var(--line)}
-.site .bd{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
-.site p{font-size:15px;margin:0}
-.wu{flex-direction:row;margin-top:18px}
-.wu .logo{flex:0 0 44%;display:grid;place-items:center;padding:clamp(24px,4vw,48px);background:#F5F4DC;border-right:1px solid var(--line)}
+.wu{display:flex;margin-top:clamp(32px,5vw,56px);border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.wu .logo{flex:0 0 44%;display:grid;place-items:center;padding:clamp(24px,4vw,48px);background:var(--wu-bg)}
 .wu .logo img{width:100%;max-width:340px;height:auto;display:block}
-.wu .bd{padding:clamp(18px,3vw,32px);gap:10px;justify-content:center}
-.wu .lk{margin-top:6px}
-@media(max-width:700px){.wu{flex-direction:column}.wu .logo{border-right:0;border-bottom:1px solid var(--line)}}
-.site .lk{margin-top:auto;padding-top:8px;display:flex;gap:16px;font-size:15px}
+.wu .bd{padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;justify-content:center}
+.wu p{font-size:15.5px;margin:0}
+@media(max-width:700px){.wu{flex-direction:column}}
 /* offre */
 .offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
 @media(max-width:860px){.offer{grid-template-columns:minmax(0,1fr)}}
 .blk{padding:20px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
 .blk.main{border-color:var(--link)}
 .blk small{font-size:13.5px;color:var(--link);font-weight:600}
+.blk p{margin:0}
 .blk ul{margin:4px 0 0;padding-left:18px;font-size:15px}
 .blk li{margin-bottom:4px}
 .blk .note{margin-top:auto;padding-top:10px;font-size:14px;color:var(--mute)}
@@ -150,42 +130,44 @@ nav.scroll a.cta{color:var(--link);font-weight:600}
 /* charte IA et engagements */
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
-ol.rules,ul.rules{margin:0;padding-left:20px}
-.rules li{margin-bottom:10px;max-width:60ch}
+.rules{margin:0;padding-left:20px}
+.rules li{margin-bottom:8px;max-width:60ch}
 .weight{display:flex;align-items:baseline;gap:10px;margin:14px 0 4px}
 .weight strong{font-size:40px;line-height:1;letter-spacing:-.02em}
 /* recruteurs */
-.hire{background:var(--earth);color:#F3F4F1;border-top:0}
-.hire a{color:#CFE8D8}
-.hire .mute{color:#D9CFBC}
+.hire{background:var(--earth);color:var(--earth-ink)}
+.hire a{color:var(--earth-link)}
+.hire a:focus-visible{outline-color:var(--earth-link)}
+.hire .mute{color:var(--earth-mute)}
 .hire .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:10px}
 @media(max-width:820px){.hire .grid{grid-template-columns:minmax(0,1fr)}}
+.hire h3:not(:first-child){margin-top:18px}
 .cv{list-style:none;margin:0;padding:0}
-.cv li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid #6A5A38}
+.cv li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--earth-line)}
 .cv li:last-child{border-bottom:0}
-.cv time{color:#D9CFBC;font-variant-numeric:tabular-nums;white-space:nowrap}
-.hire .tags li{background:transparent;border-color:#6A5A38;color:#F3F4F1}
+.cv time{color:var(--earth-mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hire .tags li{background:transparent;border-color:var(--earth-line);color:var(--earth-ink)}
 .hire .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.ghost{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #8A7A58;color:#F3F4F1!important;text-decoration:none;font-weight:600}
-.ghost:hover{border-color:#F3F4F1}
+.ghost{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--earth-edge);color:var(--earth-ink)!important;text-decoration:none;font-weight:600}
+.ghost:hover{border-color:var(--earth-ink)}
 /* contact */
 .contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:center}
 @media(max-width:820px){.contact{grid-template-columns:minmax(0,1fr)}}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;background:var(--accent);color:var(--on-accent)!important;font-weight:650;text-decoration:none;font-size:17px}
 .btn:hover{filter:brightness(1.05)}
 .cards{display:grid;gap:10px}
-.cards div{padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-.cards small{display:block;color:var(--mute);font-size:13.5px}
+.cards div{padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.cards small{display:block;color:var(--mute);font-size:13.5px;padding-top:4px}
 .cards a{overflow-wrap:anywhere;font-weight:600}
-footer{background:var(--panel);color:#C4CAC5;font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer{background:var(--panel);color:var(--panel-mute);font-size:14px}
 </style>
 </head>
 <body>
 
+<!-- en-tête -->
 <header class="top">
   <a class="brand" href="#top" aria-label="Aristide B., retour en haut">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#2C302E"/><text x="32" y="42" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="28" fill="#F3F4F1">ab</text><circle cx="49" cy="18" r="4.5" fill="#7FC29A"/></svg>
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="1.5" y="1.5" width="61" height="61" rx="11" fill="#2C302E"/><text x="32" y="42" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="28" fill="#F3F4F1">ab</text><circle cx="49" cy="18" r="4.5" fill="#7FC29A"/></svg>
     Aristide B.
   </a>
   <nav class="scroll" aria-label="Sections">
@@ -195,16 +177,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </header>
 
 <main id="top">
+<!-- ouverture -->
 <div class="band"><div class="wrap hero">
   <div>
     <div class="me"><img src="aristide.webp" width="84" height="84" alt="Portrait d'Aristide B." decoding="async"><div><b>Aristide B.</b><span>Paris · 5 ans d'expérience</span></div></div>
     <h1>Développeur informatique</h1>
-    <p class="lead">J'aide les entreprises, les artisans et les associations à gagner du temps avec des outils sur mesure, et à être visibles avec des sites rapides et légers. De l'IA seulement là où elle sert vraiment.</p>
-    <p class="mute">Depuis 5 ans, je développe la plateforme d'une association : 30 000 enfants accompagnés, et un outil en production tous les jours.</p>
+    <p class="lead">Des outils sur mesure pour gagner du temps, et des sites légers pour être trouvé. Pour les entreprises, les artisans et les associations.</p>
     <div class="hcta" id="hcta"><a class="btn" href="mailto:aristide.bamenou@proton.me">Parlons de votre projet</a><a class="cal" href="https://calendly.com/">ou réserver un appel de 30 min</a></div>
     <div class="doors">
-      <a class="door" href="#offre"><b>Vous avez un projet</b><span>Un outil métier, des logiciels à connecter, un site à créer ou à reprendre.</span><i>Voir l'offre et la méthode</i></a>
-      <a class="door" href="#recruteurs"><b>Vous recrutez</b><span>Un développeur Rails full-stack, à l'aise avec les API, les tests et la production.</span><i>Voir le parcours et le code</i></a>
+      <a class="door" href="#offre"><b>Vous avez un projet</b><span>Outil métier, logiciels à relier, site vitrine.</span><i>Voir l'offre</i></a>
+      <a class="door" href="#recruteurs"><b>Vous recrutez</b><span>Développeur Rails full-stack, API, tests, production.</span><i>Voir le parcours</i></a>
     </div>
   </div>
 
@@ -216,107 +198,104 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div><strong>13 000</strong><span>appels par an, 43 appelantes chaque jour</span></div>
       <div><strong>4 000+</strong><span>rendez-vous automatisés depuis février 2026</span></div>
     </div>
-    <div class="chain" aria-label="Outils reliés à la plateforme">
-      <span>Calendly</span><i>→</i><span class="core">Plateforme Rails</span><i>→</i><span>Rappels SMS</span><span>Aircall</span><span>Sidekiq</span>
-    </div>
     <p class="src">Chiffres internes de l'association, 2021 à 2026.</p>
   </aside>
 </div></div>
 
+<!-- réalisations -->
 <section class="band" id="realisations"><div class="wrap">
   <h2>Réalisations</h2>
-  <p>Un outil métier en production depuis 5 ans, et un site vitrine pour une artisane électricienne.</p>
-</div><div class="wrap case sub" id="cas">
-  <div>
-    <h3 class="h3b">Outil métier : la plateforme de 1001mots</h3>
-    <p><a href="https://www.1001mots.org/">1001mots</a> est une association qui accompagne le langage des jeunes enfants, avec un impact évalué scientifiquement. Son équipe appelle et écrit chaque jour à des milliers de familles.</p>
-    <p class="mute">Je développe sa plateforme interne depuis mars 2021, d'abord en alternance, puis en CDI depuis septembre 2022.</p>
-    <p><a href="https://www.1001mots.org/">Découvrir 1001mots sur son site</a></p>
-    <ul class="tags" aria-label="Technologies">
-      <li>Ruby on Rails</li><li>PostgreSQL</li><li>Redis</li><li>Sidekiq</li><li>RSpec</li><li>API Aircall</li><li>API Calendly</li><li>Webhooks signés</li><li>Intégration continue</li>
-    </ul>
+  <div class="case" id="cas">
+    <div>
+      <h3 class="h3b">Outil métier : la plateforme de 1001mots</h3>
+      <p><a href="https://1001mots.org/">1001mots</a> accompagne le langage des jeunes enfants. Son équipe appelle et écrit chaque jour à des milliers de familles.</p>
+      <p class="mute">Je développe sa plateforme interne depuis mars 2021 : en alternance, puis en CDI depuis septembre 2022.</p>
+      <ul class="tags" aria-label="Technologies">
+        <li>Ruby on Rails</li><li>PostgreSQL</li><li>Sidekiq</li><li>RSpec</li><li>API Aircall</li><li>API Calendly</li><li>Webhooks</li>
+      </ul>
+    </div>
+    <div class="steps">
+      <div><h4>Le problème</h4><p>Des milliers de familles à appeler, relancer et suivre, avec des outils séparés et beaucoup de travail à la main.</p></div>
+      <div><h4>Ce que j'ai construit</h4><p>La téléphonie Aircall intégrée de zéro : webhooks, envois groupés, transcriptions. Les rendez-vous Calendly avec rappels par SMS. Une vingtaine de tâches automatiques.</p></div>
+      <div><h4>Comment</h4><p>Du code testé, relu et déployé en intégration continue, à partir des besoins de l'équipe terrain.</p></div>
+      <div><h4>Le résultat</h4><p>Environ 70 comptes. 800 000 SMS et 13 000 appels par an. Plus de 4 000 rendez-vous pris sans intervention depuis février 2026.</p></div>
+    </div>
   </div>
-  <div class="steps">
-    <div><h3>Le problème</h3><p>30 000 enfants accompagnés, et des milliers de familles à appeler, relancer et suivre. Les appels, les SMS et les rendez-vous ne pouvaient plus se gérer à la main ni dans des outils séparés.</p></div>
-    <div><h3>Ce que j'ai construit</h3><p>L'intégration de la téléphonie Aircall, de zéro : webhooks, envois groupés, transcriptions. La prise de rendez-vous Calendly avec rappels par SMS. L'outillage de l'évaluation d'impact et une vingtaine de tâches automatiques.</p></div>
-    <div><h3>Comment</h3><p>Du code testé (RSpec, FactoryBot), relu et déployé en intégration continue. Chaque nouvelle fonction part d'un besoin exprimé par l'équipe terrain.</p></div>
-    <div><h3>Le résultat</h3><p>Environ 70 comptes utilisent l'outil. Il fait tourner 800 000 SMS et 13 000 appels par an, et plus de 4 000 rendez-vous ont été pris sans intervention depuis février 2026.</p></div>
-  </div>
-</div><div class="wrap sub" id="sites">
-  <h3 class="h3b">Site vitrine</h3>
-  <article class="site wu">
+  <article class="wu" id="sites">
     <a class="logo" href="https://alexandrajardin.fr" aria-label="Watt's Up Électricité, voir le site"><img src="wattsup-logo.svg" alt="Logo Watt's Up Électricité" width="449" height="130" loading="lazy" decoding="async"></a>
     <div class="bd">
-      <h3>Watt's Up Électricité</h3>
-      <p>Carte de visite en ligne pour une artisane électricienne : rapide, accessible, bien référencée localement, avec son propre nom de domaine.</p>
-      <ul class="tags" aria-label="Points forts"><li>Référencement local</li><li>Données structurées</li><li>Accessibilité</li><li>Sans traceur</li></ul>
-      <div class="lk"><a href="https://alexandrajardin.fr">Voir le site alexandrajardin.fr</a></div>
+      <h3 class="h3b">Site vitrine : Watt's Up Électricité</h3>
+      <p>Le site d'une artisane électricienne : rapide, accessible, référencé localement, sans traceur, sur son propre nom de domaine.</p>
+      <a class="tap" href="https://alexandrajardin.fr">alexandrajardin.fr</a>
     </div>
   </article>
 </div></section>
 
+<!-- offre -->
 <section class="band" id="offre"><div class="wrap">
   <h2>Ce que je vous propose</h2>
-  <p>Trois blocs, pour les entreprises, les artisans et les associations. Un seul interlocuteur, du premier échange jusqu'au suivi.</p>
+  <p>Un seul interlocuteur, du premier échange au suivi.</p>
   <div class="offer">
     <div class="blk main"><small>Mon point fort</small><h3>Outils sur mesure</h3>
-      <p>Un outil adapté à votre façon de travailler, plutôt que l'inverse.</p>
-      <ul><li>Outil métier : suivi, espace client, configurateur</li><li>Connexion entre vos logiciels : agenda, téléphonie, CRM, paiement</li><li>Automatisation des tâches répétitives</li><li>IA là où elle fait gagner du temps</li></ul>
+      <p>Un outil adapté à votre façon de travailler.</p>
+      <ul><li>Outil métier : suivi, espace client, configurateur</li><li>Connexion de vos logiciels : agenda, téléphonie, CRM, paiement</li><li>Automatisation des tâches répétitives</li><li>IA là où elle fait gagner du temps</li></ul>
       <p class="note">Sur devis, après un premier échange gratuit.</p></div>
-    <div class="blk"><small>Être trouvé</small><h3>Présence en ligne</h3>
+    <div class="blk"><h3>Présence en ligne</h3>
       <p>Un site vitrine rapide, accessible et bien référencé.</p>
-      <ul><li>Design sur mesure, sans WordPress</li><li>Mise en ligne avec votre nom de domaine</li><li>Bases du référencement et de l'accessibilité</li><li>Identité visuelle simple si vous partez de zéro</li></ul>
+      <ul><li>Design sur mesure, sans WordPress</li><li>Votre nom de domaine</li><li>Identité visuelle simple si besoin</li></ul>
       <p class="note">Sur devis, selon le nombre de pages.</p></div>
-    <div class="blk"><small>Dans la durée</small><h3>Suivi</h3>
-      <p>Pour que l'outil reste utile, une fois en ligne.</p>
-      <ul><li>Forfait d'heures valable 12 mois</li><li>Réponse sous 48 h</li><li>Mises à jour, corrections, évolutions</li><li>Alerte avant la fin du forfait</li></ul>
-      <p class="note">Volume d'heures au choix, à la mise en ligne ou plus tard.</p></div>
+    <div class="blk"><h3>Suivi</h3>
+      <p>Pour que l'outil reste utile une fois en ligne.</p>
+      <ul><li>Forfait d'heures valable 12 mois</li><li>Réponse sous 48 h</li><li>Corrections et évolutions</li><li>Alerte avant la fin du forfait</li></ul>
+      <p class="note">Volume d'heures au choix.</p></div>
   </div>
 </div></section>
 
+<!-- méthode -->
 <section class="band" id="methode"><div class="wrap">
-  <h2>Comment je travaille, en quatre étapes</h2>
-  <p>Je propose la solution la plus simple qui règle votre besoin, et je vous livre quelque chose que vous savez utiliser.</p>
+  <h2>Comment je travaille</h2>
   <div class="method">
-    <div><h3>Cadrage</h3><p>On part de votre quotidien : ce qui prend du temps, ce qui bloque. Vous recevez un devis clair.</p></div>
-    <div><h3>Maquette ou prototype</h3><p>Vous voyez et testez l'outil avant qu'il soit construit. On ajuste tant que c'est peu coûteux.</p></div>
-    <div><h3>Développement testé</h3><p>Des livraisons régulières, du code testé automatiquement, un point d'avancement chaque semaine.</p></div>
-    <div><h3>Mise en ligne et suivi</h3><p>Mise en production, prise en main par votre équipe, puis suivi au forfait si vous le souhaitez.</p></div>
+    <div><h3>Cadrage</h3><p>On part de votre quotidien. Vous recevez un devis clair.</p></div>
+    <div><h3>Maquette ou prototype</h3><p>Vous testez avant la construction, et on ajuste tant que c'est peu coûteux.</p></div>
+    <div><h3>Développement testé</h3><p>Des livraisons régulières, des tests automatiques, un point chaque semaine.</p></div>
+    <div><h3>Mise en ligne et suivi</h3><p>Prise en main par votre équipe, puis suivi au forfait si vous le souhaitez.</p></div>
   </div>
 </div></section>
 
+<!-- charte IA et engagements -->
 <section class="band" id="ia"><div class="wrap two">
   <div>
     <h2>Ma charte IA</h2>
-    <p>J'utilise l'IA comme un outil, pas comme un argument. 5 règles, pour chaque projet :</p>
+    <p>L'IA est un outil, pas un argument.</p>
     <ol class="rules">
-      <li>L'IA seulement là où elle apporte vraiment quelque chose. Du code classique partout ailleurs.</li>
-      <li>Le plus petit modèle qui fait le travail, des requêtes courtes et des résultats mis en cache.</li>
+      <li>L'IA seulement là où elle apporte quelque chose, du code classique ailleurs.</li>
+      <li>Le plus petit modèle qui suffit, et des résultats mis en cache.</li>
       <li>Une personne relit et décide : l'IA propose, elle ne valide pas.</li>
-      <li>Vos données ne servent pas à entraîner un modèle, et les données sensibles n'y passent pas.</li>
-      <li>Vous savez quels outils d'IA ont servi, et vous pouvez demander à vous en passer.</li>
+      <li>Vos données n'entraînent aucun modèle, et les données sensibles n'y passent pas.</li>
+      <li>Vous savez quels outils d'IA ont servi, et vous pouvez vous en passer.</li>
     </ol>
   </div>
   <div>
     <h2>Mes engagements</h2>
     <ul class="rules">
-      <li><b>Sites légers.</b> Polices de l'appareil, images compressées, pas de bibliothèque inutile.</li>
-      <li><b>Accessibilité.</b> Contrastes vérifiés, navigation au clavier, textes lisibles par les lecteurs d'écran.</li>
-      <li><b>Respect de la vie privée.</b> Aucun traceur ni cookie tiers. Mesure d'audience sans cookie si besoin.</li>
-      <li><b>Hébergement sobre.</b> Des sites statiques quand c'est possible, sans serveur qui tourne pour rien.</li>
+      <li><b>Sites légers :</b> polices de l'appareil, images compressées.</li>
+      <li><b>Accessibilité :</b> contrastes vérifiés, navigation au clavier.</li>
+      <li><b>Vie privée :</b> aucun traceur ni cookie tiers.</li>
+      <li><b>Hébergement sobre :</b> des sites statiques quand c'est possible.</li>
     </ul>
-    <div class="weight"><strong id="kb">~25 Ko</strong><span class="mute">le poids de cette page, sans police téléchargée ni traceur</span></div>
+    <div class="weight"><strong id="kb">~24 Ko</strong><span class="mute">le code de cette page, sans police téléchargée ni traceur</span></div>
   </div>
 </div></section>
 
+<!-- recruteurs -->
 <section class="band hire" id="recruteurs"><div class="wrap">
   <h2>Vous recrutez</h2>
   <p class="mute">Développeur full-stack Ruby on Rails, 5 ans d'expérience, Paris.</p>
   <div class="grid">
     <div>
       <ul class="cv">
-        <li><time>2021 à auj.</time><span><b>1001mots</b>, développeur full-stack Rails. Alternance puis CDI. Plateforme interne, intégrations Aircall et Calendly, tâches Sidekiq, tests et intégration continue.</span></li>
-        <li><time>2020</time><span><b>C-Ways</b>, alternance, développement Python et Flask.</span></li>
+        <li><time>2021 à auj.</time><span><b>1001mots</b>, développeur full-stack Rails, en alternance puis en CDI. Intégrations Aircall et Calendly, tâches Sidekiq, tests et intégration continue.</span></li>
+        <li><time>2020</time><span><b>C-Ways</b>, alternance, Python et Flask.</span></li>
         <li><time>2019 à 2020</time><span><b>Cour des comptes</b>, alternance, Django, Angular et Docker.</span></li>
         <li><time>2020 à 2022</time><span><b>ESGI</b>, master Architecture des logiciels.</span></li>
       </ul>
@@ -324,10 +303,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div>
       <h3>Au quotidien</h3>
       <ul class="tags" aria-label="Stack principale"><li>Ruby on Rails</li><li>PostgreSQL</li><li>Redis</li><li>Sidekiq</li><li>RSpec</li><li>API et webhooks</li><li>CI</li></ul>
-      <h3 style="margin-top:18px">Aussi</h3>
+      <h3>Aussi</h3>
       <ul class="tags" aria-label="Autres technologies"><li>Python, Django, Flask</li><li>JavaScript, TypeScript</li><li>React, Angular</li><li>Astro, Tailwind CSS</li></ul>
-      <h3 style="margin-top:18px">En ce moment</h3>
-      <p>Développement agentique avec Claude Code : skills, commandes et garde-fous sur mesure pour cadrer l'agent, de la spécification à la revue. Développement guidé par les spécifications : scénarios Gherkin en français (BDD).</p>
+      <h3>En ce moment</h3>
+      <p>Je pars de scénarios Gherkin écrits en français (BDD). Claude Code travaille ensuite dans un cadre que j'ai construit : skills, commandes et garde-fous, de la spécification à la revue.</p>
       <div class="acts">
         <a class="ghost" href="https://github.com/aristidebamenou">Voir mon GitHub</a>
         <a class="ghost" href="https://www.linkedin.com/in/aristide-bamenou">Profil LinkedIn</a>
@@ -337,27 +316,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </div></section>
 
+<!-- contact -->
 <section class="band" id="contact"><div class="wrap contact">
   <div>
     <h2>Parlons de votre projet</h2>
-    <p>Décrivez-moi en quelques lignes ce qui vous prend du temps ou ce que vous voulez lancer. Je vous réponds sous 48 h, avec une première idée de solution.</p>
-    <div class="hcta" style="margin-top:6px"><a class="btn" href="mailto:aristide.bamenou@proton.me" style="min-height:54px;font-size:18px;padding:0 26px">Parlons de votre projet</a><a class="cal" href="https://calendly.com/">ou réserver un appel de 30 min</a></div>
+    <p>Décrivez votre besoin en quelques lignes. Je réponds sous 48 h, avec une première idée de solution.</p>
+    <div class="hcta"><a class="btn" href="mailto:aristide.bamenou@proton.me">Parlons de votre projet</a></div>
   </div>
   <div class="cards">
-    <div><small>Appel découverte, 30 min, gratuit</small><a href="https://calendly.com/">Choisir un créneau</a></div>
-    <div><small>E-mail</small><a href="mailto:aristide.bamenou@proton.me">aristide.bamenou@proton.me</a></div>
-    <div><small>LinkedIn</small><a href="https://www.linkedin.com/in/aristide-bamenou">linkedin.com/in/aristide-bamenou</a></div>
-    <div><small>Code</small><a href="https://github.com/aristidebamenou">github.com/aristidebamenou</a></div>
+    <div><small>Appel découverte, 30 min, gratuit</small><a class="tap" href="https://calendly.com/">Choisir un créneau</a></div>
+    <div><small>E-mail</small><a class="tap" href="mailto:aristide.bamenou@proton.me">aristide.bamenou@proton.me</a></div>
+    <div><small>LinkedIn</small><a class="tap" href="https://www.linkedin.com/in/aristide-bamenou">linkedin.com/in/aristide-bamenou</a></div>
+    <div><small>Code</small><a class="tap" href="https://github.com/aristidebamenou">github.com/aristidebamenou</a></div>
   </div>
 </div></section>
 </main>
 
 <div class="dock" aria-hidden="true"><a class="btn" href="mailto:aristide.bamenou@proton.me" tabindex="-1">Parlons de votre projet</a></div>
 
-<footer class="band"><div class="wrap">
-  <span>Aristide B. · Développeur informatique · Paris</span>
-  <span>Page statique, polices système, aucun traceur.</span>
-</div></footer>
+<!-- pied de page -->
+<footer class="band"><div class="wrap">Aristide B. · Développeur informatique · Paris</div></footer>
 
 <script>
 {

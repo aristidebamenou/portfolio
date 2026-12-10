@@ -19,7 +19,7 @@ Pas de linter, de tests ni de dépendances.
 - CSS minifié à la main, une règle par ligne, dans un seul `<style>`. Le commentaire en tête du `<style>` (VOICE, IDEA, PICTURE, COLOUR, TYPE, LAYOUT) résume l'intention de design : à garder cohérent avec toute modification.
 - Thème : tous les tokens sont dans `:root` avec `light-dark()`. `:root[data-theme=light|dark]` permet de forcer un thème.
 - Contact collant : le script observe `#hcta` (bouton du haut) et `#contact`, et pose sur `body` la classe `past` (bouton du haut sorti par le haut) et `show` (section Contact non visible). Le CSS affiche `.pill` dans l'en-tête à partir de 900 px, ou `.dock` en bas de l'écran en dessous de 900 px, seulement quand `body.past.show`. Sans JavaScript, ni l'un ni l'autre n'apparaît, et le bouton du haut reste le seul contact. Toute nouvelle variante doit garder ce couplage script ⇄ classes ⇄ media queries.
-- `#kb` affiche un poids statique (« ~25 Ko ») que le script remplace par la taille réelle du DOM. Mettre à jour la valeur statique si la page grossit nettement.
+- `#kb` affiche un poids statique (« ~24 Ko ») que le script remplace par la taille réelle du DOM, images non comprises (d'où le libellé « le code de cette page »). Mettre à jour la valeur statique si la page grossit nettement.
 - Les grilles passent en une colonne via des `@media(max-width:…)` placées juste après chaque bloc, avec `minmax(0,1fr)` et `*{min-width:0}` pour éviter le défilement horizontal.
 
 ## Fichiers
@@ -37,7 +37,9 @@ Pas de linter, de tests ni de dépendances.
 - **Un seul bouton sauge visible à la fois** : c'est le contact (« Parlons de votre projet »). Le script affiche la pastille d'en-tête (sur ordinateur) ou la barre collée en bas (sur mobile) seulement une fois le bouton du haut sorti de l'écran, et la masque quand la section Contact est visible.
 - Sobriété : page de moins de 50 Ko (images à part), aucun traceur ni cookie, aucun JavaScript indispensable, mode sombre automatique avec `light-dark()`, une seule animation, coupée par `prefers-reduced-motion`.
 - Monogramme « ab » : carré graphite, point sauge. Nom public : « Aristide B. ».
-- Contraste WCAG AA minimum, cibles tactiles de 44 px, focus visible.
+- Contraste WCAG AA minimum, cibles tactiles de 44 px (classe `.tap` pour un lien isolé), focus visible (contour couleur lien, au moins 3:1 sur le fond).
+- Couleurs uniquement via les tokens de `:root`, y compris pour le tableau de bord (`--panel-*`) et l'encart recruteurs (`--earth-*`).
+- Textes courts : une idée par phrase, pas de paragraphe d'introduction qui répète le titre.
 
 ## Ton et contenu
 
@@ -60,14 +62,11 @@ Pas de linter, de tests ni de dépendances.
 
 ## À faire
 
-- [ ] Remplacer `https://calendly.com/` par le vrai lien Calendly (3 occurrences dans `index.html`).
-- [ ] Confirmer l'adresse du site de 1001mots (`https://www.1001mots.org/`, non vérifiée).
+- [ ] Remplacer `https://calendly.com/` par le vrai lien Calendly (2 occurrences dans `index.html` : ouverture et carte de contact).
 - [ ] Choisir un nom de domaine (le site est sur GitHub Pages). Ensuite, remplacer `https://aristidebamenou.github.io/portfolio/` dans `canonical`, `og:url` et `og:image` (en tête de `index.html`).
 - [ ] Ajouter une phrase de témoignage d'Alexandra (Watt's Up), si elle est d'accord.
 - [ ] Fixer des prix « à partir de » pour le site vitrine et le forfait de suivi.
 - [ ] Ajouter le lien Malt quand le profil sera en ligne.
-- [ ] Valider la mention du CDI chez 1001mots (question de la clause d'exclusivité).
-- [ ] Retirer la balise `<meta name="claude:search">` et le `<link rel="artifact-thumbnail">`, qui ne servent qu'à l'aperçu sur claude.ai.
 
 ## Vérifier avant de publier
 
