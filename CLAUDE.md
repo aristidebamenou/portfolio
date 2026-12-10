@@ -47,7 +47,7 @@ Pas de linter, de tests ni de dépendances.
 - Vouvoiement côté visiteurs. Phrases courtes et factuelles, pas de jargon marketing, pas d'emoji. L'IA est présentée comme un outil, pas comme un argument.
 - Titre : « Développeur informatique ». Cible : « les entreprises, les artisans et les associations ».
 - Chiffres à garder tels quels : 30 000 enfants accompagnés, 800 000 SMS par an, 13 000 appels par an, 43 appelantes chaque jour, 4 000+ rendez-vous depuis février 2026, environ 70 comptes. Nombres écrits en chiffres (« 5 ans »). Délai : « réponse sous 48 h », sans « ouvrées ».
-- Contacts publics : e-mail Proton et LinkedIn uniquement. **Jamais de numéro de téléphone.**
+- Contacts publics : e-mail Proton, LinkedIn et Malt uniquement. **Jamais de numéro de téléphone.**
 - Ne jamais inventer de témoignage, de prix ou de résultat.
 
 ## Structure de la page
@@ -67,7 +67,6 @@ Pas de linter, de tests ni de dépendances.
 - [ ] Choisir un nom de domaine (le site est sur GitHub Pages). Ensuite, remplacer `https://aristidebamenou.github.io/portfolio/` dans `canonical`, `og:url` et `og:image` (en tête de `index.html`).
 - [ ] Ajouter une phrase de témoignage d'Alexandra (Watt's Up), si elle est d'accord.
 - [ ] Fixer des prix « à partir de » pour le site vitrine et le forfait de suivi.
-- [ ] Ajouter le lien Malt quand le profil sera en ligne.
 
 ## Vérifier avant de publier
 
