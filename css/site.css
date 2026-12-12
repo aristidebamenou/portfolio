@@ -1,9 +1,9 @@
 /*
+  CHARTE  « Structure claire, lumière vivante » : une grille régulière traversée par quelque chose de vivant
   VOICE   un développeur qui montre son travail à quelqu'un qui hésite : faits, chiffres, phrases courtes
-  IDEA    une fiche de production : ce qui tourne, depuis quand, avec quels chiffres
-  PICTURE les chiffres du cas 1001mots, sur un écran graphite
-  COLOUR  pierre, graphite, sauge pour le seul bouton de contact, terre pour l'encart recruteurs
-  TYPE    system-ui uniquement, aucun octet de police téléchargé
+  PICTURE la branche dans la grille, le point chair de melon qui revient
+  COLOUR  crème de melon, encre écorce, vert écorce pour les liens et le parcours recruteur, chair de melon pour les boutons
+  TYPE    équivalents locaux : serif pour les titres, sans-serif pour le texte, mono pour les annotations « // »
   LAYOUT  un parcours d'écrans (parcours.css) ; sans JavaScript, les écrans se lisent à la suite
 
   Mobile d'abord : les styles de base visent le téléphone, les @media (min-width) ajoutent le reste.
@@ -30,19 +30,30 @@ html {
 
 body {
   margin: 0;
-  background: var(--color-bg);
+  background-color: var(--color-bg);
   color: var(--color-text);
   font: var(--text-base)/1.6 var(--font-body);
   overflow-x: clip;
 }
 
+h1,
+h2 {
+  font-family: var(--font-title);
+  text-wrap: balance;
+}
+
 h1 {
   font-size: var(--text-h1);
   line-height: 1.05;
-  letter-spacing: -.02em;
+  letter-spacing: -.015em;
   margin: 0 0 var(--space-4);
   font-weight: 700;
-  text-wrap: balance;
+}
+
+/* Le point chair de melon de la charte */
+h1::after {
+  content: ".";
+  color: var(--color-accent);
 }
 
 h2 {
@@ -51,7 +62,13 @@ h2 {
   letter-spacing: -.01em;
   margin: 0 0 var(--space-3);
   font-weight: 700;
-  text-wrap: balance;
+}
+
+/* Grille fine : sur la page, puis sur chaque écran du parcours */
+body,
+.screen {
+  background-image: linear-gradient(var(--color-grid) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: var(--grid-step) var(--grid-step);
 }
 
 h3 {
@@ -138,7 +155,7 @@ a:focus-visible {
   justify-content: center;
   min-height: 48px;
   padding: 0 var(--space-6);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   background: var(--color-accent);
   color: var(--color-on-accent) !important;
   font-weight: 650;
@@ -178,15 +195,22 @@ a:focus-visible {
   position: relative;
 }
 
+/* Mot-symbole « aristide bamenou. » */
 .brand {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
   min-height: 44px;
   color: var(--color-text);
   text-decoration: none;
-  font-weight: 700;
-  font-size: var(--text-lg);
+  font-family: var(--font-title);
+  font-size: var(--text-xl);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.brand i {
+  font-style: normal;
+  color: var(--color-accent);
 }
 
 /* Lien vers l'autre langue */
@@ -202,16 +226,6 @@ a:focus-visible {
   text-decoration: none;
 }
 
-.brand svg {
-  width: 34px;
-  height: 34px;
-  flex: none;
-}
-
-.brand rect {
-  stroke: var(--color-mono-ring);
-  stroke-width: 3;
-}
 
 /* Ouverture */
 
@@ -219,14 +233,20 @@ a:focus-visible {
   max-width: 760px;
 }
 
+/* Annotations comme des commentaires de code */
 .kicker {
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: .02em;
+  color: var(--color-label);
+}
+
+.kicker::before {
+  content: "// ";
 }
 
 .recruiters .kicker {
-  color: var(--color-earth-muted);
+  color: var(--color-pro-muted);
 }
 
 .switch {
@@ -240,7 +260,10 @@ a:focus-visible {
   color: var(--color-panel-text);
 }
 
-.dark .kicker,
+.dark .kicker {
+  color: var(--color-panel-link);
+}
+
 .dark .source {
   color: var(--color-panel-muted);
 }
@@ -255,7 +278,15 @@ a:focus-visible {
 }
 
 .dark a {
-  color: var(--color-accent);
+  color: var(--color-panel-link);
+}
+
+.dark {
+  --color-grid: rgb(255 241 222 / .05);
+}
+
+.recruiters {
+  --color-grid: rgb(255 241 222 / .1);
 }
 
 .dark .figures {
@@ -268,7 +299,8 @@ a:focus-visible {
   gap: var(--space-2);
 }
 
-.live::before {
+.live::before,
+.kicker.live::before {
   content: "";
   width: 9px;
   height: 9px;
@@ -478,8 +510,9 @@ a:focus-visible {
 }
 
 .facts dt {
-  color: var(--color-muted);
-  font-size: var(--text-sm);
+  color: var(--color-label);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
   padding-top: 1px;
 }
 
@@ -489,11 +522,11 @@ a:focus-visible {
 }
 
 .recruiters .facts {
-  border-color: var(--color-earth-line);
+  border-color: var(--color-pro-line);
 }
 
 .recruiters .facts dt {
-  color: var(--color-earth-muted);
+  color: var(--color-pro-muted);
 }
 
 .recruiters .tags {
@@ -604,17 +637,12 @@ a:focus-visible {
 
 .method-steps div::before {
   counter-increment: step;
-  content: counter(step);
+  content: counter(step, decimal-leading-zero);
   grid-row: span 2;
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--color-text);
-  color: var(--color-bg);
-  font-weight: 700;
-  font-size: var(--text-md);
+  padding-top: 2px;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-label);
 }
 
 .method-steps h3 {
@@ -641,20 +669,20 @@ a:focus-visible {
 /* Recruteurs */
 
 .recruiters {
-  background: var(--color-earth);
-  color: var(--color-earth-text);
+  background: var(--color-pro);
+  color: var(--color-pro-text);
 }
 
 .recruiters a {
-  color: var(--color-earth-link);
+  color: var(--color-pro-link);
 }
 
 .recruiters a:focus-visible {
-  outline-color: var(--color-earth-link);
+  outline-color: var(--color-pro-link);
 }
 
 .recruiters .muted {
-  color: var(--color-earth-muted);
+  color: var(--color-pro-muted);
 }
 
 .recruiters h3:not(:first-child) {
@@ -672,7 +700,7 @@ a:focus-visible {
   grid-template-columns: 7.5em minmax(0, 1fr);
   gap: var(--space-3);
   padding: var(--space-3) 0;
-  border-bottom: 1px solid var(--color-earth-line);
+  border-bottom: 1px solid var(--color-pro-line);
 }
 
 .timeline li:last-child {
@@ -680,15 +708,17 @@ a:focus-visible {
 }
 
 .timeline time {
-  color: var(--color-earth-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-pro-muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .recruiters .tags li {
   background: transparent;
-  border-color: var(--color-earth-line);
-  color: var(--color-earth-text);
+  border-color: var(--color-pro-line);
+  color: var(--color-pro-text);
 }
 
 .recruiters-links {
@@ -703,15 +733,15 @@ a:focus-visible {
   align-items: center;
   min-height: 44px;
   padding: 0 var(--space-4);
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--color-earth-edge);
-  color: var(--color-earth-text) !important;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-pro-edge);
+  color: var(--color-pro-text) !important;
   text-decoration: none;
   font-weight: 600;
 }
 
 .btn-outline:hover {
-  border-color: var(--color-earth-text);
+  border-color: var(--color-pro-text);
 }
 
 /* Pied de page */

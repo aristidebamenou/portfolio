@@ -57,12 +57,10 @@
   color: var(--color-panel-text);
 }
 
-[data-tone] .brand rect {
-  stroke: var(--color-panel-line);
-}
 
-[data-tone=earth] :is(.site-header, .story-nav) {
-  color: var(--color-earth-text);
+
+[data-tone=pro] :is(.site-header, .story-nav) {
+  color: var(--color-pro-text);
 }
 
 .at-home .story-nav,
@@ -94,13 +92,6 @@
 
 .stories .top-contact[hidden] {
   display: none;
-}
-
-/* Sur téléphone, le logo seul laisse la place aux segments */
-@media (max-width: 520px) {
-  .stories .brand span {
-    display: none;
-  }
 }
 
 /* Segments de progression : un par écran du parcours choisi */
@@ -146,7 +137,7 @@
 .story-nav button {
   min-height: 48px;
   padding: 0 var(--space-6);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   font: inherit;
   font-weight: 650;
   cursor: pointer;
@@ -188,15 +179,15 @@
   overflow-y: auto;
   touch-action: pan-y;
   visibility: hidden;
-  background: var(--color-bg);
+  background-color: var(--color-bg);
 }
 
 .stories .screen.dark {
-  background: var(--color-panel);
+  background-color: var(--color-panel);
 }
 
 .stories .screen.recruiters {
-  background: var(--color-earth);
+  background-color: var(--color-pro);
 }
 
 .stories .screen > .container {
@@ -379,3 +370,6 @@
     box-shadow: 0 0 0 8px transparent;
   }
 }
+
+/* Le titre reçoit le focus à chaque écran (lecteurs d'écran) : pas de cadre visible. */
+.screen :is(h1, h2)[tabindex="-1"]:focus { outline: none; }
