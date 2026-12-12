@@ -15,7 +15,7 @@ a { color: var(--vert); text-decoration: none; }
 /* En-tête crème quadrillé, pleine largeur */
 header {
   display: grid; grid-template-columns: 1fr auto; gap: 6mm; align-items: end;
-  margin: 0 -15mm; padding: 12mm 15mm 6mm;
+  margin: 0 -15mm; padding: 9mm 15mm 5mm;
   background-color: var(--creme);
   background-image: linear-gradient(var(--tendre) 1px, transparent 1px), linear-gradient(90deg, var(--tendre) 1px, transparent 1px);
   background-size: 6mm 6mm;
