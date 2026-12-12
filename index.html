@@ -18,8 +18,9 @@
 <meta property="og:image:alt" content="Aristide B., développeur informatique, avec son monogramme et sa photo">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232C302E'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='28' fill='%23F3F4F1'%3Eab%3C/text%3E%3Ccircle cx='49' cy='18' r='4.5' fill='%237FC29A'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/tokens.css?v=2026-12-10">
-<link rel="stylesheet" href="css/site.css?v=2026-12-10">
+<link rel="stylesheet" href="css/tokens.css?v=2026-12-12">
+<link rel="stylesheet" href="css/site.css?v=2026-12-12">
+<link rel="stylesheet" href="css/parcours.css?v=2026-12-12">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -62,6 +63,7 @@
     <a href="#realisations">Réalisations</a><a href="#offre">Offre</a><a href="#methode">Méthode</a><a href="#ia">Charte IA</a><a href="#recruteurs">Recruteurs</a><a class="nav-contact" href="#contact">Contact</a>
   </nav>
   <a class="header-cta" href="mailto:aristide.bamenou@proton.me">Parlons de votre projet</a>
+  <div class="progress" aria-hidden="true"></div>
 </header>
 
 <main id="top">
@@ -92,7 +94,7 @@
 
 <!-- réalisations -->
 <section class="band" id="realisations"><div class="container">
-  <h2>Réalisations</h2>
+  <h2><span class="chapter" aria-hidden="true">01 / 06</span>Réalisations</h2>
   <div class="case-study" id="cas">
     <div>
       <h3 class="title-lg">Outil métier : la plateforme de 1001mots</h3>
@@ -121,7 +123,7 @@
 
 <!-- offre -->
 <section class="band" id="offre"><div class="container">
-  <h2>Ce que je vous propose</h2>
+  <h2><span class="chapter" aria-hidden="true">02 / 06</span>Ce que je vous propose</h2>
   <p>Un seul interlocuteur, du premier échange au suivi.</p>
   <div class="offers">
     <div class="offer offer--main"><small class="offer-label">Mon point fort</small><h3>Outils sur mesure</h3>
@@ -141,7 +143,7 @@
 
 <!-- méthode -->
 <section class="band" id="methode"><div class="container method">
-  <h2>Comment je travaille</h2>
+  <h2><span class="chapter" aria-hidden="true">03 / 06</span>Comment je travaille</h2>
   <div class="method-steps">
     <div><h3>Cadrage</h3><p>On part de votre quotidien. Vous recevez un devis clair.</p></div>
     <div><h3>Maquette ou prototype</h3><p>Vous testez avant la construction, et on ajuste tant que c'est peu coûteux.</p></div>
@@ -153,7 +155,7 @@
 <!-- charte IA et engagements -->
 <section class="band" id="ia"><div class="container two-columns">
   <div>
-    <h2>Ma charte IA</h2>
+    <h2><span class="chapter" aria-hidden="true">04 / 06</span>Ma charte IA</h2>
     <p>L'IA est un outil, pas un argument.</p>
     <ol class="rules">
       <li>L'IA seulement là où elle apporte quelque chose, du code classique ailleurs.</li>
@@ -177,7 +179,7 @@
 
 <!-- recruteurs -->
 <section class="band recruiters" id="recruteurs"><div class="container">
-  <h2>Vous recrutez</h2>
+  <h2><span class="chapter" aria-hidden="true">05 / 06</span>Vous recrutez</h2>
   <p class="muted">Développeur full-stack Ruby on Rails, 5 ans d'expérience, Paris.</p>
   <div class="recruiters-grid">
     <div>
@@ -206,7 +208,7 @@
 
 <!-- contact -->
 <section class="band" id="contact"><div class="container">
-  <h2>Parlons de votre projet</h2>
+  <h2><span class="chapter" aria-hidden="true">06 / 06</span>Parlons de votre projet</h2>
   <p>Décrivez votre besoin en quelques lignes. Je réponds sous 48 h, avec une première idée de solution.</p>
   <div class="cta-row"><a class="btn" href="mailto:aristide.bamenou@proton.me">Parlons de votre projet</a></div>
   <div class="contact-links">
@@ -230,6 +232,15 @@ if('IntersectionObserver' in window&&h&&c){
 const oh=new IntersectionObserver(e=>{b.classList.toggle('is-past-hero',!e[0].isIntersecting&&e[0].boundingClientRect.top<0)});oh.observe(h);
 const oc=new IntersectionObserver(e=>{b.classList.toggle('is-before-contact',!e[0].isIntersecting)});oc.observe(c);}
 document.querySelectorAll('.site-menu a').forEach(a=>a.addEventListener('click',()=>{a.closest('details').open=false}));
+if('IntersectionObserver' in window){
+const links=document.querySelectorAll('.site-nav a,.site-menu a');
+const os=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.getAttribute('href')=='#'+e.target.id?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))}),{rootMargin:'-45% 0px -50%'});
+document.querySelectorAll('main section[id]').forEach(x=>os.observe(x));
+const oh2=new IntersectionObserver(e=>{if(e[0].isIntersecting)links.forEach(a=>a.removeAttribute('aria-current'))},{rootMargin:'-45% 0px -50%'});oh2.observe(document.querySelector('.hero'));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+const fmt=v=>String(v).replace(/\B(?=(\d{3})+$)/g,' ');
+const oc2=new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;o.unobserve(e.target);const s=e.target,t=s.textContent,n=+t.replace(/\D/g,''),u=t.replace(/[\d\s]/g,''),t0=performance.now();const f=now=>{const k=Math.min((now-t0)/1400,1);s.textContent=k<1?fmt(Math.round(n*(1-(1-k)**3)))+u:t;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});
+document.querySelectorAll('.figures strong').forEach(x=>oc2.observe(x));}}
 const el=document.getElementById('kb');
 try{const p=performance,d=p.getEntriesByType('navigation')[0],n=d.decodedBodySize+p.getEntriesByType('resource').filter(r=>/\.css(\?|$)/.test(r.name)).reduce((t,r)=>t+r.decodedBodySize,0);if(el&&d.decodedBodySize)el.textContent=Math.round(n/1024)+' Ko'}catch(e){}
 }
