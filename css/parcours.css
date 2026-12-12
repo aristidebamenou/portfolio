@@ -238,6 +238,17 @@
   .stories :is(.checks, .rules, .timeline, .method-steps p, .screen p) {
     font-size: var(--text-sm);
   }
+
+  /* Quatre besoins à choisir : cartes resserrées */
+  .stories .choices {
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+
+  .stories .choices .entry {
+    gap: 2px;
+    padding: var(--space-3) var(--space-4);
+  }
 }
 
 /* Petits téléphones (iPhone SE) : barres plus basses, marges réduites */
@@ -273,6 +284,14 @@
 
   .stories .optional {
     display: none;
+  }
+
+  .stories .choices .entry span {
+    font-size: var(--text-xs);
+  }
+
+  .stories .choices .entry b {
+    font-size: var(--text-md);
   }
 
   .stories .compare ul {

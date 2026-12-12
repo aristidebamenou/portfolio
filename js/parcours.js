@@ -3,7 +3,7 @@
 {
 const d=document,b=d.body,$=i=>d.getElementById(i),en=d.documentElement.lang=='en';
 const C=['deroule','engagements','contact'];
-const P={outil:['besoin','offre','cas',...C],site:['besoin','offre-site','sites',...C],suivi:['besoin','offre-suivi','cas',...C],recrutement:['cv','impact','parcours-pro','methode-dev','recrutement']};
+const P={outil:['besoin','offre','cas',...C],site:['besoin','offre-site','sites',...C],suivi:['besoin','offre-suivi','cas',...C],identite:['besoin','offre-identite','sites',...C],recrutement:['cv','impact','parcours-pro','methode-dev','recrutement']};
 const seg=$('segments'),prev=$('prev'),next=$('next'),tc=$('top-contact'),rm=matchMedia('(prefers-reduced-motion: reduce)');
 let path=null,i=-1,cur=null,swiped=0;
 const title=id=>$(id).querySelector('h1,h2').textContent;
