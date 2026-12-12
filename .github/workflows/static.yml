@@ -37,7 +37,7 @@ jobs:
         # Only the pages, their assets and the CVs: CLAUDE.md, cv/ sources and repo files stay unpublished
         run: |
           mkdir _site
-          cp index.html *.webp *.png *.avif *.pdf _site/
+          cp index.html *.webp *.png *.avif *.svg *.pdf _site/
           cp -R css js en _site/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
