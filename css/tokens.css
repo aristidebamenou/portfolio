@@ -1,39 +1,55 @@
-/* Tokens de la charte (voir CLAUDE.md). Aucune couleur en dur ailleurs. */
+/* Tokens de la charte « Structure claire, lumière vivante » (v2). Aucune couleur en dur ailleurs.
+   Palette : crème de melon, encre écorce, vert écorce, vert tendre, chair de melon.
+   L'orange (chair) ne sert jamais pour du texte sur la crème : boutons, points et accents seulement. */
+:root[data-theme=light] {
+  color-scheme: light;
+}
+
+:root[data-theme=dark] {
+  color-scheme: dark;
+}
+
 :root {
   color-scheme: light dark;
 
-  /* Couleurs de base : pierre, graphite, sauge */
-  --color-bg: light-dark(#F3F4F1, #1C1F1E);
-  --color-text: light-dark(#2C302E, #D6DAD5);
-  --color-muted: light-dark(#5E6460, #8F9690);
-  --color-line: light-dark(#DFE2DD, #2E3331);
-  --color-card: light-dark(#FAFAF8, #232726);
-  --color-card-hover: light-dark(#EEF4EF, #272D2B);
-  --color-accent: #7FC29A;
-  --color-on-accent: #1F2A23;
-  --color-link: light-dark(#3B7A55, #7FC29A);
-  --color-mono-ring: light-dark(transparent, #5E6460);
+  /* Base : crème de melon le jour, encre écorce la nuit */
+  --color-bg: light-dark(#FFF1DE, #2B2118);
+  --color-text: light-dark(#2B2118, #FFF1DE);
+  --color-muted: light-dark(#6A5A49, #CDBFAE);
+  --color-line: light-dark(#EAD7BC, #4A3B2D);
+  --color-card: light-dark(#FFF8EE, #362A1F);
+  --color-card-hover: light-dark(#FFFCF6, #3D3024);
+  --color-accent: #E8833A;
+  --color-on-accent: #2B2118;
+  --color-link: light-dark(#4F7247, #A8C3A0);
+  --color-label: light-dark(#4F7247, #A8C3A0);
+  --color-grid: light-dark(rgb(168 195 160 / .3), rgb(168 195 160 / .07));
 
-  /* Tableau de bord et pied de page */
-  --color-panel: light-dark(#2C302E, #141716);
-  --color-panel-text: #F3F4F1;
-  --color-panel-muted: #C4CAC5;
-  --color-panel-faint: #A9B0AB;
-  --color-panel-line: #4A504D;
+  /* Écran des chiffres et pied de page : encre, accents chair et vert tendre */
+  --color-panel: light-dark(#2B2118, #1F1811);
+  --color-panel-text: #FFF1DE;
+  --color-panel-muted: #CDBFAE;
+  --color-panel-faint: #CDBFAE;
+  --color-panel-line: #4A3B2D;
+  --color-panel-link: #A8C3A0;
 
-  /* Encart recruteurs : terre */
-  --color-earth: #473A1D;
-  --color-earth-text: #F3F4F1;
-  --color-earth-muted: #D9CFBC;
-  --color-earth-link: #CFE8D8;
-  --color-earth-line: #6A5A38;
-  --color-earth-edge: #8A7A58;
+  /* Parcours recruteur : vert écorce, texte crème */
+  --color-pro: #4F7247;
+  --color-pro-text: #FFF1DE;
+  --color-pro-muted: #E3EDDF;
+  --color-pro-link: #FFF1DE;
+  --color-pro-line: #6B8A63;
+  --color-pro-edge: #E3EDDF;
 
   /* Couleur de fond du logo Watt's Up (charte de la cliente) */
   --color-wattsup-bg: #F5F4DC;
   --color-wattsup-edge: #D8D3B4;
 
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Polices de l'appareil, en équivalents locaux de la charte : rien n'est téléchargé.
+     Si la police de la charte est installée, elle est prise en premier. */
+  --font-body: "Instrument Sans", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-title: Fraunces, Charter, "Bitstream Charter", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
   /* Échelle de texte */
   --text-xs: 13.5px;
@@ -64,6 +80,9 @@
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-pill: 999px;
+
+  /* Grille fine de la charte */
+  --grid-step: 24px;
 
   --max-width: 1180px;
 }

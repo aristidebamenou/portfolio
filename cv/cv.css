@@ -1,0 +1,51 @@
+/* CV aux couleurs du site (identité v2) : crème, encre, vert écorce, orange.
+   Polices locales uniquement. Imprimé en A4 par build.js */
+@page { size: A4; margin: 0; }
+:root {
+  --encre: #2B2118; --muted: #6A5A49; --line: #EAD7BC; --creme: #FFF1DE;
+  --vert: #4F7247; --tendre: rgb(168 195 160 / .35); --chair: #E8833A;
+  --serif: Fraunces, Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+  --mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--encre); font: 9.6pt/1.45 "Instrument Sans", Inter, system-ui, sans-serif; }
+.page { width: 210mm; height: 297mm; padding: 0 15mm 12mm; overflow: hidden; }
+a { color: var(--vert); text-decoration: none; }
+
+/* En-tête crème quadrillé, pleine largeur */
+header {
+  display: grid; grid-template-columns: 1fr auto; gap: 6mm; align-items: end;
+  margin: 0 -15mm; padding: 12mm 15mm 6mm;
+  background-color: var(--creme);
+  background-image: linear-gradient(var(--tendre) 1px, transparent 1px), linear-gradient(90deg, var(--tendre) 1px, transparent 1px);
+  background-size: 6mm 6mm;
+  border-bottom: 1px solid var(--line);
+}
+header svg { display: none; }
+h1 { margin: 0; font: 700 25pt/1.05 var(--serif); letter-spacing: -.01em; }
+h1::after { content: "."; color: var(--chair); }
+.role { margin: 1.5mm 0 0; font-size: 12pt; font-weight: 600; color: var(--vert); }
+.contact { text-align: right; font-size: 9pt; line-height: 1.65; }
+.seeking { display: inline-block; margin-top: 1.5mm; padding: .7mm 3mm; border-radius: 99px; background: var(--chair); color: var(--encre); font-weight: 600; }
+.summary { margin: 5mm 0 0; font-size: 10pt; }
+
+/* Titres de section : serif, point orange, filet */
+h2 { margin: 5.5mm 0 2.5mm; font: 700 12.5pt/1.2 var(--serif); display: flex; align-items: center; gap: 2.5mm; }
+h2::before { content: ""; width: 2.2mm; height: 2.2mm; border-radius: 50%; background: var(--chair); }
+h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+.job { position: relative; padding-left: 5mm; margin: 0 0 3.2mm 1.1mm; border-left: 1px solid var(--line); }
+.job::before { content: ""; position: absolute; left: -1.2mm; top: 1.4mm; width: 2.2mm; height: 2.2mm; border-radius: 50%; background: var(--encre); }
+.job h3 { margin: 0; font-size: 10.2pt; }
+.job h3 span { color: var(--muted); font-weight: 500; }
+.meta { font: 8pt/1.5 var(--mono); color: var(--vert); }
+.stack { margin: .6mm 0 1mm; font-size: 8.8pt; }
+.stack b { font: 600 8pt var(--mono); color: var(--vert); }
+ul { margin: 0; padding-left: 4mm; }
+li { margin: .5mm 0; }
+li::marker { color: var(--chair); }
+.edu { display: grid; grid-template-columns: 1fr auto; gap: 1.4mm 5mm; }
+.edu span { font: 8pt/1.6 var(--mono); color: var(--vert); white-space: nowrap; }
+.skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.6mm 5mm; }
+.skills b { display: block; font: 600 8pt/1.6 var(--mono); color: var(--vert); }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }

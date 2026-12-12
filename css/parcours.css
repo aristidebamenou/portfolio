@@ -1,0 +1,394 @@
+/*
+  Parcours en écrans, comme des stories : le script pose .stories sur body.
+  Un seul écran visible, rien à faire défiler. On avance en touchant la droite de l'écran,
+  en balayant, avec le bouton Suivant ou les flèches du clavier ; les segments du haut montrent l'avancée.
+  Sans JavaScript, ces règles ne s'appliquent pas et les écrans se lisent à la suite.
+*/
+
+.segments,
+.story-nav {
+  display: none;
+}
+
+.stories {
+  --top: calc(68px + env(safe-area-inset-top, 0px));
+  --bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.stories .site-footer {
+  display: none;
+}
+
+/* Barres du haut et du bas, posées sur l'écran ; leur couleur suit le ton de l'écran */
+.stories .site-header,
+.stories .story-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding-inline: max(5vw, var(--space-4));
+  color: var(--color-text);
+}
+
+.stories .site-header {
+  top: 0;
+  flex-wrap: nowrap;
+  padding-top: calc(var(--space-3) + env(safe-area-inset-top, 0px));
+  border: 0;
+}
+
+.stories .brand {
+  color: inherit;
+}
+
+.stories .story-nav {
+  bottom: 0;
+  justify-content: space-between;
+  padding-block: var(--space-3) calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+}
+
+[data-tone=dark] :is(.site-header, .story-nav) {
+  color: var(--color-panel-text);
+}
+
+
+
+[data-tone=pro] :is(.site-header, .story-nav) {
+  color: var(--color-pro-text);
+}
+
+.at-home .story-nav,
+.at-home .segments {
+  visibility: hidden;
+}
+
+.stories .lang {
+  margin-left: 0;
+}
+
+/* Contact, toujours à portée */
+.top-contact {
+  display: none;
+}
+
+.stories .top-contact {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  color: inherit;
+  font-size: var(--text-sm);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.stories .top-contact[hidden] {
+  display: none;
+}
+
+/* Segments de progression : un par écran du parcours choisi */
+.stories .segments {
+  display: flex;
+  flex: 1;
+  gap: var(--space-1);
+  margin-left: auto;
+  max-width: 480px;
+}
+
+.segments button {
+  flex: 1;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  position: relative;
+}
+
+.segments button::before {
+  content: "";
+  position: absolute;
+  inset: 20px 0;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: .25;
+  transition: opacity .2s;
+}
+
+.segments .done::before {
+  opacity: .8;
+}
+
+.segments [aria-current]::before {
+  opacity: 1;
+  background: var(--color-accent);
+}
+
+/* Boutons Précédent et Suivant */
+.story-nav button {
+  min-height: 48px;
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.story-nav .btn {
+  border: 0;
+  margin-left: auto;
+}
+
+.story-nav [hidden] {
+  display: none;
+}
+
+.btn-ghost {
+  border: 1px solid currentColor;
+  background: none;
+  color: inherit;
+}
+
+:is(.segments, .story-nav) button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .story-nav button:active {
+    transform: scale(.97);
+  }
+}
+
+/* Les écrans : plein format, un seul visible */
+.stories .screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--top) max(5vw, var(--space-4)) var(--bottom);
+  overflow-y: auto;
+  touch-action: pan-y;
+  visibility: hidden;
+  background-color: var(--color-bg);
+}
+
+.stories .screen.dark {
+  background-color: var(--color-panel);
+}
+
+.stories .screen.recruiters {
+  background-color: var(--color-pro);
+}
+
+.stories .screen > .container {
+  margin-block: auto;
+  width: 100%;
+}
+
+.stories .screen.is-in {
+  visibility: visible;
+  z-index: 1;
+}
+
+.stories .screen.is-out {
+  visibility: visible;
+}
+
+/* Sur un téléphone, les images et les textes se resserrent pour tenir dans l'écran */
+.stories .showcase-media {
+  padding: var(--space-4);
+}
+
+.stories .showcase-media img {
+  max-height: 30vh;
+  max-height: 30dvh;
+  width: auto;
+}
+
+@media (max-height: 720px) {
+  .stories {
+    --text-h1: 30px;
+    --text-h2: 24px;
+    --text-stat: 30px;
+  }
+
+  .stories .identity {
+    margin-bottom: var(--space-2);
+  }
+
+  .stories .identity img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .stories .lead {
+    font-size: var(--text-base);
+  }
+
+  .stories :is(.checks, .rules, .timeline, .method-steps p, .screen p) {
+    font-size: var(--text-sm);
+  }
+
+  /* Quatre besoins à choisir : cartes resserrées */
+  .stories .choices {
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+
+  .stories .choices .entry {
+    gap: 2px;
+    padding: var(--space-3) var(--space-4);
+  }
+}
+
+/* Petits téléphones (iPhone SE) : barres plus basses, marges réduites */
+@media (max-height: 600px) {
+  .stories {
+    --top: calc(52px + env(safe-area-inset-top, 0px));
+    --bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    --text-h2: 22px;
+    --space-5: 14px;
+    font-size: var(--text-md);
+  }
+
+  .stories .site-header {
+    padding-top: calc(var(--space-2) + env(safe-area-inset-top, 0px));
+  }
+
+  .stories .story-nav {
+    padding-block: var(--space-2) calc(var(--space-2) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .story-nav button {
+    min-height: 44px;
+  }
+
+  .stories :is(.offer, .showcase-body) {
+    padding: var(--space-4);
+  }
+
+  .stories .showcase-media img {
+    max-height: 20vh;
+    max-height: 20dvh;
+  }
+
+  .stories .optional {
+    display: none;
+  }
+
+  .stories .choices .entry span {
+    font-size: var(--text-xs);
+  }
+
+  .stories .choices .entry b {
+    font-size: var(--text-md);
+  }
+
+  .stories .compare ul {
+    font-size: var(--text-xs);
+  }
+
+  .stories .compare li + li {
+    margin-top: var(--space-1);
+  }
+
+  .stories .facts {
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+  }
+
+  .stories .timeline li {
+    padding: var(--space-2) 0;
+  }
+
+  .stories .recruiters h3:not(:first-child) {
+    margin-top: var(--space-3);
+  }
+
+  .stories .tags li {
+    padding: 2px var(--space-2);
+  }
+
+  .stories .timeline li {
+    line-height: 1.45;
+  }
+}
+
+/* Mouvements : l'écran glisse dans le sens de la marche, ses éléments arrivent l'un après l'autre */
+@media (prefers-reduced-motion: no-preference) {
+  .stories .screen.is-in > .container {
+    animation: enter .45s cubic-bezier(.23, 1, .32, 1) both;
+  }
+
+  .stories .screen.is-in.back > .container {
+    animation-name: enter-back;
+  }
+
+  .stories .screen.is-out {
+    animation: leave .2s ease-in both;
+  }
+
+  .stories .screen.is-in > .container > * {
+    animation: rise .5s cubic-bezier(.23, 1, .32, 1) both;
+  }
+
+  .stories .screen.is-in > .container > :nth-child(2) { animation-delay: 40ms; }
+  .stories .screen.is-in > .container > :nth-child(3) { animation-delay: 80ms; }
+  .stories .screen.is-in > .container > :nth-child(4) { animation-delay: 120ms; }
+  .stories .screen.is-in > .container > :nth-child(5) { animation-delay: 160ms; }
+  .stories .screen.is-in > .container > :nth-child(n+6) { animation-delay: 200ms; }
+
+  .live::before {
+    animation: pulse 2.4s cubic-bezier(.23, 1, .32, 1) infinite;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateX(var(--space-6));
+  }
+}
+
+@keyframes enter-back {
+  from {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--space-6)));
+  }
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-4));
+  }
+}
+
+@keyframes pulse {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 70%, transparent);
+  }
+
+  to {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+/* Le titre reçoit le focus à chaque écran (lecteurs d'écran) : pas de cadre visible. */
+.screen :is(h1, h2)[tabindex="-1"]:focus { outline: none; }
