@@ -209,7 +209,7 @@
   padding: var(--space-4);
 }
 
-.stories .showcase-media img {
+.stories .board-shot img {
   max-height: 30vh;
   max-height: 30dvh;
   width: auto;
@@ -277,7 +277,7 @@
     padding: var(--space-4);
   }
 
-  .stories .showcase-media img {
+  .stories .board-shot img {
     max-height: 20vh;
     max-height: 20dvh;
   }

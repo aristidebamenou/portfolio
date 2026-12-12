@@ -441,13 +441,82 @@ a:focus-visible {
   background: var(--color-wattsup-bg);
 }
 
-.showcase-media img {
+/* Planche d'identité de la cliente : ses couleurs, quel que soit le mode */
+.brandboard {
+  grid-template-columns: auto 1fr;
+  gap: var(--space-4);
+  color: #1C1C1A;
+}
+
+.board-shot img {
   width: 100%;
-  max-width: 240px;
+  max-width: 200px;
   height: auto;
   display: block;
   border: 1px solid var(--color-wattsup-edge);
   border-radius: var(--radius-lg);
+}
+
+.board-id {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.board-logo {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+}
+
+.board-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.board-mark {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 6px;
+}
+
+.swatches {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.swatches li {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--c);
+  border: 1px solid var(--color-wattsup-edge);
+}
+
+.swatches span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.board-fonts {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: #6B665C;
+}
+
+.board-fonts b {
+  color: #1C1C1A;
 }
 
 .showcase-body {
