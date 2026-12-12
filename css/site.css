@@ -317,8 +317,8 @@ a:focus-visible {
 }
 
 .identity img {
-  width: 84px;
-  height: 84px;
+  width: 96px;
+  height: 96px;
   border-radius: 50%;
   object-fit: cover;
   flex: none;
