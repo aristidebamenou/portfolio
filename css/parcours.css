@@ -360,6 +360,10 @@
     margin: var(--space-3) 0;
   }
 
+  .stories .checks li {
+    margin-bottom: var(--space-1);
+  }
+
   /* Sur iPhone SE, la carte entière reste le lien : son libellé d'action s'efface */
   .stories #accueil .entry i {
     display: none;
