@@ -7,6 +7,8 @@ const P={outil:['besoin','offre','cas',...C],site:['besoin','offre-site','sites'
 const seg=$('segments'),prev=$('prev'),next=$('next'),tc=$('top-contact'),rm=matchMedia('(prefers-reduced-motion: reduce)');
 let path=null,i=-1,cur=null,swiped=0;
 const title=id=>$(id).querySelector('h1,h2').textContent;
+// Années d'expérience depuis mars 2021, recalculées à chaque visite (le texte écrit reste si le JS manque).
+{const t=new Date(),n=t.getFullYear()-2021-(t.getMonth()<2?1:0);d.querySelectorAll('[data-xp]').forEach(e=>e.textContent=n)}
 const fmt=v=>String(v).replace(/\B(?=(\d{3})+$)/g,en?',':' ');
 const count=el=>{if(rm.matches)return;el.querySelectorAll('.figures strong').forEach(s=>{const t=s.dataset.t||(s.dataset.t=s.textContent),n=+t.replace(/\D/g,''),u=t.replace(/[\d\s,]/g,''),t0=performance.now();const f=now=>{const k=Math.min((now-t0)/1200,1);s.textContent=k<1?fmt(Math.round(n*(1-(1-k)**3)))+u:t;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})};
 function go(p,n,dir,focus){

@@ -317,8 +317,8 @@ a:focus-visible {
 }
 
 .identity img {
-  width: 84px;
-  height: 84px;
+  width: 96px;
+  height: 96px;
   border-radius: 50%;
   object-fit: cover;
   flex: none;
@@ -331,9 +331,51 @@ a:focus-visible {
   font-size: var(--text-lg);
 }
 
-.identity span {
+.identity > span {
   font-size: var(--text-md);
   color: var(--color-muted);
+}
+
+/* Accueil : la photo à gauche, centrée sur le titre et le lieu à droite */
+#accueil .container {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-4);
+  align-items: center;
+}
+
+#accueil .identity {
+  display: contents;
+}
+
+#accueil .identity > span {
+  grid-column: 2;
+  grid-row: 2;
+  margin-top: var(--space-2);
+}
+
+#accueil .identity img {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  width: 112px;
+  height: 112px;
+}
+
+#accueil h1 {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+}
+
+#accueil .lead {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  margin-top: var(--space-4);
+}
+
+#accueil .entries {
+  grid-column: 1 / -1;
+  grid-row: 4;
 }
 
 .lead {
