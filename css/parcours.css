@@ -215,6 +215,36 @@
   width: auto;
 }
 
+/* Accueil sur la plupart des téléphones (jusqu'à 820 px de haut) : cartes resserrées */
+@media (max-height: 820px) {
+  .stories #accueil .lead {
+    font-size: var(--text-base);
+  }
+
+  .stories #accueil .entries {
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+
+  .stories #accueil .entry {
+    gap: 2px;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .stories #accueil .entry b {
+    font-size: var(--text-lg);
+  }
+
+  .stories #accueil .identity {
+    margin-bottom: var(--space-2);
+  }
+
+  .stories #accueil .identity img {
+    width: 64px;
+    height: 64px;
+  }
+}
+
 @media (max-height: 720px) {
   .stories {
     --text-h1: 30px;
@@ -247,20 +277,6 @@
   /* Accueil : texte et cartes resserrés pour tenir sans défiler */
   .stories #accueil .lead {
     font-size: var(--text-sm);
-  }
-
-  .stories #accueil .entries {
-    gap: var(--space-2);
-    margin-top: var(--space-4);
-  }
-
-  .stories #accueil .entry {
-    gap: 2px;
-    padding: var(--space-3) var(--space-4);
-  }
-
-  .stories #accueil .entry b {
-    font-size: var(--text-lg);
   }
 
   .stories #accueil .identity img {
@@ -333,6 +349,10 @@
   .stories #accueil .identity img {
     width: 48px;
     height: 48px;
+  }
+
+  .stories .flow {
+    margin: var(--space-3) 0;
   }
 
   /* Sur iPhone SE, la carte entière reste le lien : son libellé d'action s'efface */
