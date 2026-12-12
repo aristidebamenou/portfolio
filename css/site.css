@@ -204,6 +204,7 @@ a:focus-visible {
   text-decoration: none;
   font-family: var(--font-title);
   font-size: var(--text-xl);
+  font-weight: 700;
   line-height: 1;
   white-space: nowrap;
 }
