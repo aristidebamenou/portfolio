@@ -70,6 +70,10 @@
   visibility: hidden;
 }
 
+.stories .lang {
+  margin-left: 0;
+}
+
 /* Contact, toujours à portée */
 .top-contact {
   display: none;

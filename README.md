@@ -10,7 +10,7 @@ En ligne : https://aristidebamenou.github.io/portfolio/
 - Un parcours en écrans, comme des stories : rien à faire défiler, un message par écran, Contact toujours visible.
   - Client, 6 écrans : son besoin (au choix), la réponse, la preuve, le déroulé, les engagements, le contact. La réponse et la preuve suivent le besoin choisi.
   - Recruteur, 5 écrans : le profil et le CV, l'impact en production, le parcours, la façon de travailler, le contact.
-- Les marques jaunes « À compléter » (classe `.todo`) signalent les contenus à fournir avant la mise en ligne : prix, délais, disponibilité, poste recherché, CV en PDF.
+- Deux langues : le français à la racine, l'anglais dans `en/`. Les deux pages ont les mêmes écrans et les mêmes identifiants, et partagent les CSS et le script.
 - Moins de 50 Ko de code, images à part.
 - Aucun traceur, aucun cookie, aucune police téléchargée.
 - Mode sombre automatique, contrastes WCAG AA, page lisible sans JavaScript.
@@ -25,7 +25,9 @@ Puis ouvrir http://localhost:8000. Pour avancer : toucher la droite de l'écran,
 
 ## Fichiers
 
-- `index.html` : le contenu, un écran par section `.screen`, et le script du parcours (les écrans de chaque chemin sont listés dans l'objet `P` : `outil`, `site`, `suivi`, `recrutement`).
+- `index.html` et `en/index.html` : le contenu en français et en anglais, un écran par section `.screen`.
+- `js/parcours.js` : le script du parcours, commun aux deux langues (les écrans de chaque chemin sont listés dans l'objet `P` : `outil`, `site`, `suivi`, `recrutement`).
+- `cv/` : les sources du CV (`cv-fr.html`, `cv-en.html`, `cv.css`). Après une modification, `node cv/build.js` régénère `cv-aristide-bamenou.pdf` et `cv-aristide-bamenou-en.pdf` à la racine (Playwright requis).
 - `css/tokens.css` : les valeurs de la charte (couleurs, tailles de texte, espacements, rayons).
 - `css/site.css` : la mise en page, conçue d'abord pour le téléphone ; c'est aussi la page lue à la suite sans JavaScript.
 - `css/parcours.css` : le mode écrans (segments, boutons Précédent et Suivant, transitions).
@@ -33,10 +35,11 @@ Puis ouvrir http://localhost:8000. Pour avancer : toucher la droite de l'écran,
 
 ## Mise en ligne
 
-Chaque push sur `main` publie le site sur GitHub Pages en 1 à 2 minutes, via `.github/workflows/static.yml`. Le workflow ne publie que `index.html`, le dossier `css/` et les images de la racine (`.webp`, `.avif`, `.png`). Tout nouveau fichier du site doit être ajouté à son étape « Prepare site files ».
+Chaque push sur `main` publie le site sur GitHub Pages en 1 à 2 minutes, via `.github/workflows/static.yml`. Le workflow ne publie que `index.html`, les dossiers `css/`, `js/` et `en/`, les images de la racine (`.webp`, `.avif`, `.png`) et les CV (`.pdf`). Tout nouveau fichier du site doit être ajouté à son étape « Prepare site files ».
 
-Pour vérifier le poids du code :
+Pour vérifier le poids du code d'une page :
 
 ```bash
-cat index.html css/*.css | wc -c
+cat index.html css/*.css js/*.js | wc -c
+cat en/index.html css/*.css js/*.js | wc -c
 ```

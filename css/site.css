@@ -189,6 +189,19 @@ a:focus-visible {
   font-size: var(--text-lg);
 }
 
+/* Lien vers l'autre langue */
+.lang {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  margin-left: auto;
+  color: inherit;
+  font-size: var(--text-sm);
+  font-weight: 650;
+  text-decoration: none;
+}
+
 .brand svg {
   width: 34px;
   height: 34px;
@@ -553,16 +566,6 @@ a:focus-visible {
 .flow li + li::before {
   content: "→";
   color: var(--color-accent);
-}
-
-/* Marque « à compléter » : ce qui manque avant la mise en ligne */
-.todo {
-  padding: 1px var(--space-2);
-  border-radius: var(--radius-sm);
-  background: var(--color-todo);
-  color: var(--color-on-todo);
-  font-weight: 600;
-  font-size: var(--text-sm);
 }
 
 /* Charte IA dépliable */

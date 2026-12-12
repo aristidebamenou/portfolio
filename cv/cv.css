@@ -1,0 +1,35 @@
+/* CV aux couleurs du site : pierre, graphite, sauge. Imprimé en A4 par build.js */
+@page { size: A4; margin: 0; }
+:root {
+  --graphite: #2C302E; --muted: #5E6460; --line: #DFE2DD; --stone: #F3F4F1;
+  --sage: #7FC29A; --sage-dark: #3B7A55;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--graphite); font: 9.6pt/1.45 Inter, system-ui, sans-serif; }
+.page { width: 210mm; height: 297mm; padding: 13mm 15mm 12mm; border-top: 5mm solid var(--graphite); position: relative; }
+.page::before { content: ""; position: absolute; top: -5mm; left: 15mm; width: 22mm; height: 5mm; background: var(--sage); }
+a { color: var(--sage-dark); text-decoration: none; }
+header { display: grid; grid-template-columns: auto 1fr auto; gap: 5mm; align-items: center; padding-bottom: 4.5mm; border-bottom: 1px solid var(--line); }
+header svg { width: 15mm; height: 15mm; }
+h1 { margin: 0; font-size: 21pt; line-height: 1.05; letter-spacing: -.02em; }
+.role { margin: 1mm 0 0; font-size: 12pt; font-weight: 600; color: var(--sage-dark); }
+.contact { text-align: right; font-size: 9pt; line-height: 1.6; }
+.seeking { display: inline-block; margin-top: 1mm; padding: .6mm 2.4mm; border-radius: 99px; background: var(--stone); border: 1px solid var(--line); font-weight: 600; }
+.summary { margin: 4mm 0 0; font-size: 10pt; }
+h2 { margin: 5.5mm 0 2.5mm; font-size: 11pt; display: flex; align-items: center; gap: 3mm; }
+h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+h2::before { content: ""; width: 2.4mm; height: 2.4mm; border-radius: 50%; background: var(--sage); }
+.job { position: relative; padding-left: 5mm; margin-bottom: 3.2mm; border-left: 1px solid var(--line); margin-left: 1.2mm; }
+.job::before { content: ""; position: absolute; left: -1.3mm; top: 1.3mm; width: 2.4mm; height: 2.4mm; border-radius: 50%; background: var(--graphite); }
+.job h3 { margin: 0; font-size: 10.2pt; }
+.job h3 span { color: var(--muted); font-weight: 500; }
+.meta { color: var(--muted); font-size: 8.8pt; }
+.stack { margin: .6mm 0 1mm; font-size: 8.8pt; }
+.stack b { color: var(--sage-dark); }
+ul { margin: 0; padding-left: 4mm; }
+li { margin: .5mm 0; }
+.edu { display: grid; grid-template-columns: 1fr auto; gap: 1.4mm 5mm; }
+.edu span { color: var(--muted); white-space: nowrap; }
+.skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.6mm 5mm; }
+.skills b { display: block; font-size: 9.4pt; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
