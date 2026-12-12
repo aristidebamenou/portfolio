@@ -70,6 +70,35 @@
   visibility: hidden;
 }
 
+/* Contact, toujours à portée */
+.top-contact {
+  display: none;
+}
+
+.stories .top-contact {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  color: inherit;
+  font-size: var(--text-sm);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.stories .top-contact[hidden] {
+  display: none;
+}
+
+/* Sur téléphone, le logo seul laisse la place aux segments */
+@media (max-width: 520px) {
+  .stories .brand span {
+    display: none;
+  }
+}
+
 /* Segments de progression : un par écran du parcours choisi */
 .stories .segments {
   display: flex;
@@ -180,11 +209,6 @@
   visibility: visible;
 }
 
-/* Étapes du cas 1001mots : une de plus à chaque toucher */
-.stories [data-reveal] > :not(.is-shown) {
-  visibility: hidden;
-}
-
 /* Sur un téléphone, les images et les textes se resserrent pour tenir dans l'écran */
 .stories .showcase-media {
   padding: var(--space-4);
@@ -216,7 +240,7 @@
     font-size: var(--text-base);
   }
 
-  .stories :is(.offer ul, .rules, .timeline, .steps p, .method-steps p) {
+  .stories :is(.checks, .rules, .timeline, .method-steps p, .screen p) {
     font-size: var(--text-sm);
   }
 }
@@ -248,8 +272,25 @@
   }
 
   .stories .showcase-media img {
-    max-height: 22vh;
-    max-height: 22dvh;
+    max-height: 20vh;
+    max-height: 20dvh;
+  }
+
+  .stories .optional {
+    display: none;
+  }
+
+  .stories .compare ul {
+    font-size: var(--text-xs);
+  }
+
+  .stories .compare li + li {
+    margin-top: var(--space-1);
+  }
+
+  .stories .facts {
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
   }
 
   .stories .timeline li {
@@ -262,19 +303,6 @@
 
   .stories .tags li {
     padding: 2px var(--space-2);
-  }
-
-  /* Étapes du cas sur une seule coulée : « Le problème · texte » */
-  .stories .steps > div {
-    display: block;
-  }
-
-  .stories .steps :is(h3, p) {
-    display: inline;
-  }
-
-  .stories .steps h3::after {
-    content: " · ";
   }
 
   .stories .timeline li {
@@ -305,10 +333,6 @@
   .stories .screen.is-in > .container > :nth-child(4) { animation-delay: 120ms; }
   .stories .screen.is-in > .container > :nth-child(5) { animation-delay: 160ms; }
   .stories .screen.is-in > .container > :nth-child(n+6) { animation-delay: 200ms; }
-
-  .stories [data-reveal] > .is-shown {
-    animation: rise .4s cubic-bezier(.23, 1, .32, 1) both;
-  }
 
   .live::before {
     animation: pulse 2.4s cubic-bezier(.23, 1, .32, 1) infinite;

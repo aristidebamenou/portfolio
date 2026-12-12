@@ -47,176 +47,187 @@
 </head>
 <body>
 
-<!-- en-tête : la marque ramène à l'accueil ; en mode parcours, les segments montrent l'avancée -->
+<!-- en-tête : la marque ramène à l'accueil, les segments montrent l'avancée, Contact reste toujours à portée -->
 <header class="site-header">
   <a class="brand" href="#accueil" aria-label="Aristide B., retour à l'accueil">
     <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="1.5" y="1.5" width="61" height="61" rx="11" fill="#2C302E"/><text x="32" y="42" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="28" fill="#F3F4F1">ab</text><circle cx="49" cy="18" r="4.5" fill="#7FC29A"/></svg>
     <span>Aristide B.</span>
   </a>
   <nav class="segments" id="segments" aria-label="Écrans du parcours"></nav>
+  <a class="top-contact" id="top-contact" href="#contact">Contact</a>
 </header>
 
 <!--
-  Chaque section .screen est un écran du parcours. Sans JavaScript, elles se lisent à la suite.
-  Parcours projet : offres, preuves, méthode, charte, contact. Parcours recrutement : CV, stack, preuves, contact.
+  Chaque section .screen est un écran. Sans JavaScript, elles se lisent à la suite.
+  Client : besoin, solution, preuve, déroulé, engagements, contact (la solution et la preuve suivent le besoin choisi).
+  Recruteur : en bref, impact en production, parcours, façon de travailler, contact.
+  Les marques .todo signalent ce qu'Aristide doit compléter avant la mise en ligne.
 -->
 <main id="parcours">
 
-<!-- accueil -->
-<section class="screen band" id="accueil"><div class="container hero">
+<section class="screen band" id="accueil"><div class="container narrow">
   <div class="identity"><img src="aristide.webp" width="84" height="84" alt="Portrait d'Aristide B." decoding="async"><div><b>Aristide B.</b><span>Paris · 5 ans d'expérience</span></div></div>
   <h1>Développeur informatique</h1>
   <p class="lead">Des outils sur mesure pour gagner du temps, et des sites légers pour être trouvé. Pour les entreprises, les artisans et les associations.</p>
   <div class="entries">
-    <a class="entry" href="#offre"><b>Vous avez un projet</b><span>Outil métier, logiciels à relier, site vitrine.</span><i>Voir les offres</i></a>
-    <a class="entry" href="#cv"><b>Vous recrutez</b><span>Développeur Rails full-stack, API, tests, production.</span><i>Voir mon CV</i></a>
+    <a class="entry" href="#besoin"><b>Vous avez un projet</b><span>Outil métier, logiciels à relier, site vitrine.</span><i>Trouver la bonne offre</i></a>
+    <a class="entry" href="#cv"><b>Vous recrutez</b><span>Développeur Rails full-stack, API, tests, production.</span><i>Voir mon profil</i></a>
   </div>
 </div></section>
 
-<!-- parcours projet : les offres -->
+<!-- client 1 : il se reconnaît dans une situation -->
+<section class="screen band" id="besoin"><div class="container narrow">
+  <p class="kicker">Vous avez un projet</p>
+  <h2>De quoi avez-vous besoin ?</h2>
+  <div class="choices">
+    <a class="entry" href="#offre"><b>Gagner du temps</b><span>Des tâches répétitives, des logiciels qui ne se parlent pas.</span></a>
+    <a class="entry" href="#offre-site"><b>Être trouvé en ligne</b><span>Un site vitrine rapide, sur votre nom de domaine.</span></a>
+    <a class="entry" href="#offre-suivi"><b>Faire évoluer un outil existant</b><span>Corrections, évolutions, un interlocuteur qui répond.</span></a>
+  </div>
+</div></section>
+
+<!-- client 2 : la solution qui répond à son besoin -->
 <section class="screen band" id="offre"><div class="container narrow">
-  <p class="kicker">Ce que je vous propose</p>
-  <div class="offer offer--main"><small class="offer-label">Mon point fort</small><h2>Outils sur mesure</h2>
-    <p>Un outil adapté à votre façon de travailler.</p>
-    <ul><li>Outil métier : suivi, espace client, configurateur</li><li>Connexion de vos logiciels : agenda, téléphonie, CRM, paiement</li><li>Automatisation des tâches répétitives</li><li>IA là où elle fait gagner du temps</li></ul>
-    <p class="offer-note">Sur devis, après un premier échange gratuit.</p></div>
+  <p class="kicker">Ma réponse · mon point fort</p>
+  <h2>Un outil sur mesure, adapté à votre façon de travailler</h2>
+  <ul class="checks"><li>Outil métier : suivi, espace client, configurateur</li><li>Connexion de vos logiciels : agenda, téléphonie, CRM, paiement</li><li>Automatisation des tâches répétitives</li><li>IA là où elle fait gagner du temps</li></ul>
+  <dl class="facts"><dt>Budget</dt><dd><mark class="todo">À compléter : à partir de … €</mark></dd><dt>Délai</dt><dd><mark class="todo">À compléter : délai type</mark></dd><dt>Premier échange</dt><dd>Gratuit, puis un devis clair</dd></dl>
 </div></section>
 
 <section class="screen band" id="offre-site"><div class="container narrow">
-  <p class="kicker">Ce que je vous propose</p>
-  <div class="offer"><h2>Présence en ligne</h2>
-    <p>Un site vitrine rapide, accessible et bien référencé.</p>
-    <ul><li>Design sur mesure, sans WordPress</li><li>Votre nom de domaine</li><li>Identité visuelle simple si besoin</li></ul>
-    <p class="offer-note">Sur devis, selon le nombre de pages.</p></div>
+  <p class="kicker">Ma réponse</p>
+  <h2>Un site vitrine rapide, qui vous fait trouver</h2>
+  <ul class="checks"><li>Design sur mesure, sans WordPress</li><li>Votre nom de domaine</li><li>Rapide, accessible, bien référencé, sans traceur</li><li>Identité visuelle simple si besoin</li></ul>
+  <dl class="facts"><dt>Budget</dt><dd><mark class="todo">À compléter : à partir de … €</mark>, selon le nombre de pages</dd><dt>Délai</dt><dd><mark class="todo">À compléter : délai type</mark></dd><dt>Premier échange</dt><dd>Gratuit, puis un devis clair</dd></dl>
 </div></section>
 
 <section class="screen band" id="offre-suivi"><div class="container narrow">
-  <p class="kicker">Ce que je vous propose</p>
-  <div class="offer"><h2>Suivi</h2>
-    <p>Pour que l'outil reste utile une fois en ligne.</p>
-    <ul><li>Forfait d'heures valable 12 mois</li><li>Réponse sous 48 h</li><li>Corrections et évolutions</li><li>Alerte avant la fin du forfait</li></ul>
-    <p class="offer-note">Volume d'heures au choix.</p></div>
+  <p class="kicker">Ma réponse</p>
+  <h2>Un forfait de suivi, pour que l'outil reste utile</h2>
+  <ul class="checks"><li>Forfait d'heures valable 12 mois</li><li>Réponse sous 48 h</li><li>Corrections et évolutions</li><li>Alerte avant la fin du forfait</li></ul>
+  <dl class="facts"><dt>Budget</dt><dd>Volume d'heures au choix, <mark class="todo">À compléter : tarif horaire ou forfait de départ</mark></dd><dt>Premier échange</dt><dd>Gratuit</dd></dl>
 </div></section>
 
-<!-- preuves, communes aux deux parcours -->
-<section class="screen band dark" id="chiffres" data-tone="dark"><div class="container narrow">
-  <p class="kicker live">En production depuis 2021</p>
-  <h2>La plateforme de 1001mots</h2>
-  <p><a href="https://1001mots.org/" target="_blank" rel="noopener">1001mots</a> accompagne le langage des jeunes enfants. Je développe sa plateforme interne depuis 2021, en alternance puis en CDI.</p>
-  <div class="figures">
-    <div><strong>30 000</strong><span>enfants accompagnés</span></div>
-    <div><strong>800 000</strong><span>SMS envoyés par an</span></div>
-    <div><strong>13 000</strong><span>appels par an, 43 appelantes chaque jour</span></div>
-    <div><strong>4 000+</strong><span>rendez-vous automatisés depuis février 2026</span></div>
+<!-- client 3 : la preuve, en résultats -->
+<section class="screen band" id="cas"><div class="container narrow">
+  <p class="kicker">Déjà fait : <a href="https://1001mots.org/" target="_blank" rel="noopener">1001mots</a>, association</p>
+  <h2>Plus de 4 000 rendez-vous pris sans intervention</h2>
+  <p class="optional">Son équipe appelle et écrit chaque jour à des milliers de familles. J'ai construit sa plateforme interne.</p>
+  <div class="compare">
+    <div><h3>Avant</h3><ul><li>Appels et relances à la main</li><li>Rendez-vous notés à part</li><li>Des outils séparés</li></ul></div>
+    <div class="after"><h3>Après</h3><ul><li>Téléphonie reliée à la plateforme</li><li>Rendez-vous et rappels SMS automatiques</li><li>Une vingtaine de tâches qui tournent seules</li></ul></div>
   </div>
-  <p class="source">Chiffres internes de l'association, 2021 à 2026.</p>
+  <p class="source">Depuis février 2026 pour les rendez-vous. Chiffres internes de l'association.</p>
 </div></section>
 
-<section class="screen band" id="cas"><div class="container case-study">
-  <div>
-    <p class="kicker">Ce que j'ai construit</p>
-    <h2>Outil métier&nbsp;: la plateforme de 1001mots</h2>
-  </div>
-  <div class="steps" data-reveal>
-    <div><h3>Le problème</h3><p>Des milliers de familles à appeler et relancer, avec des outils séparés et beaucoup de travail à la main.</p></div>
-    <div><h3>La solution</h3><p>La téléphonie Aircall intégrée, les rendez-vous Calendly avec rappels par SMS, une vingtaine de tâches automatiques.</p></div>
-    <div><h3>Comment</h3><p>Du code testé, relu et déployé en continu, à partir des besoins de l'équipe terrain.</p></div>
-    <div><h3>Le résultat</h3><p>Environ 70 comptes. Plus de 4 000 rendez-vous pris sans intervention depuis février 2026.</p></div>
-  </div>
-</div></section>
-
-<!-- parcours projet : la suite -->
 <section class="screen band" id="sites"><div class="container">
   <article class="showcase">
     <a class="showcase-media" href="https://alexandrajardin.fr" target="_blank" rel="noopener"><img src="wattsup-site.avif" alt="Carte de visite Watt's Up Électricité sur téléphone" width="520" height="784" loading="lazy" decoding="async"></a>
     <div class="showcase-body">
-      <p class="kicker">Un site léger</p>
-      <h2 class="title-lg">Carte de visite en ligne&nbsp;: Watt's Up Électricité</h2>
-      <p>La carte d'une artisane électricienne, pensée pour le téléphone : appel, devis par WhatsApp, contact à enregistrer. Rapide, accessible, sans traceur.</p>
+      <p class="kicker">Déjà fait : Watt's Up Électricité</p>
+      <h2 class="title-lg">Une artisane joignable en un geste</h2>
+      <p>Sa carte de visite en ligne, pensée pour le téléphone : appel, devis par WhatsApp, contact à enregistrer. Rapide, accessible, sans traceur, sur son propre nom de domaine.</p>
       <a class="tap-target" href="https://alexandrajardin.fr" target="_blank" rel="noopener">alexandrajardin.fr</a>
     </div>
   </article>
 </div></section>
 
-<section class="screen band" id="methode"><div class="container narrow">
-  <h2>Comment je travaille</h2>
+<!-- client 4 : ce qu'il aura à faire -->
+<section class="screen band" id="deroule"><div class="container narrow">
+  <h2>Comment ça se passe</h2>
   <div class="method-steps">
-    <div><h3>Cadrage</h3><p>On part de votre quotidien. Vous recevez un devis clair.</p></div>
-    <div><h3>Maquette ou prototype</h3><p>Vous testez avant la construction, et on ajuste tant que c'est peu coûteux.</p></div>
-    <div><h3>Développement testé</h3><p>Des livraisons régulières, des tests automatiques, un point chaque semaine.</p></div>
-    <div><h3>Mise en ligne et suivi</h3><p>Prise en main par votre équipe, puis suivi au forfait si vous le souhaitez.</p></div>
+    <div><h3>On échange</h3><p>Vous me racontez votre quotidien, gratuitement. Vous recevez un devis clair.</p></div>
+    <div><h3>Vous testez</h3><p>Une maquette ou un prototype avant la construction. On ajuste tant que c'est peu coûteux.</p></div>
+    <div><h3>Je construis</h3><p>Des livraisons régulières, un point chaque semaine, des tests automatiques.</p></div>
+    <div><h3>Vous êtes autonome</h3><p>Prise en main par votre équipe, puis un suivi au forfait si vous le souhaitez.</p></div>
   </div>
 </div></section>
 
-<section class="screen band" id="ia"><div class="container narrow">
-  <h2>Ma charte IA</h2>
-  <p>L'IA est un outil, pas un argument.</p>
-  <ol class="rules">
-    <li>L'IA seulement là où elle apporte quelque chose, du code classique ailleurs.</li>
-    <li>Le plus petit modèle qui suffit, et des résultats mis en cache.</li>
-    <li>Une personne relit et décide : l'IA propose, elle ne valide pas.</li>
-    <li>Vos données n'entraînent aucun modèle, et les données sensibles n'y passent pas.</li>
-    <li>Vous savez quels outils d'IA ont servi, et vous pouvez vous en passer.</li>
-  </ol>
-</div></section>
-
+<!-- client 5 : les garanties -->
 <section class="screen band" id="engagements"><div class="container narrow">
-  <h2>Mes engagements</h2>
-  <ul class="rules">
-    <li><b>Sites légers :</b> polices de l'appareil, images compressées.</li>
-    <li><b>Accessibilité :</b> contrastes vérifiés, navigation au clavier.</li>
-    <li><b>Vie privée :</b> aucun traceur ni cookie tiers.</li>
-    <li><b>Hébergement sobre :</b> des sites statiques quand c'est possible.</li>
+  <h2>Ce sur quoi vous pouvez compter</h2>
+  <ul class="checks">
+    <li><b>Une réponse sous 48 h</b>, du premier échange au suivi.</li>
+    <li><b>Des sites légers et accessibles :</b> polices de l'appareil, contrastes vérifiés, navigation au clavier. Celui-ci pèse <span id="kb">~41 Ko</span> de code.</li>
+    <li><b>Votre vie privée :</b> aucun traceur ni cookie tiers.</li>
+    <li><b>Une IA maîtrisée :</b> elle propose, une personne décide, et vos données n'entraînent aucun modèle.</li>
   </ul>
-  <div class="page-weight"><strong id="kb">~41 Ko</strong><span class="muted">le code de cette page, sans police téléchargée ni traceur</span></div>
+  <details class="charter">
+    <summary>Lire ma charte IA</summary>
+    <ol class="rules">
+      <li>L'IA seulement là où elle apporte quelque chose, du code classique ailleurs.</li>
+      <li>Le plus petit modèle qui suffit, et des résultats mis en cache.</li>
+      <li>Une personne relit et décide : l'IA propose, elle ne valide pas.</li>
+      <li>Vos données n'entraînent aucun modèle, et les données sensibles n'y passent pas.</li>
+      <li>Vous savez quels outils d'IA ont servi, et vous pouvez vous en passer.</li>
+    </ol>
+  </details>
 </div></section>
 
+<!-- client 6 : un seul geste -->
 <section class="screen band" id="contact"><div class="container narrow">
   <h2>Parlons de votre projet</h2>
   <p>Décrivez votre besoin en quelques lignes. Je réponds sous 48 h, avec une première idée de solution.</p>
-  <div class="cta-row"><a class="btn" href="mailto:aristide.bamenou@proton.me">Parlons de votre projet</a></div>
+  <div class="cta-row"><a class="btn" href="mailto:aristide.bamenou@proton.me?subject=Mon%20projet">Décrire mon projet</a></div>
   <p class="muted">aristide.bamenou@proton.me</p>
-  <div class="contact-links">
-    <a href="https://www.malt.fr/profile/aristidebamenou" target="_blank" rel="noopener" aria-label="Profil Malt" title="Malt"><svg viewBox="-.2 9.3 6 6" aria-hidden="true" fill="currentColor"><path d="M3.499 13.563l-.21.21.619.618c.304.304.79.598 1.244.144.339-.34.26-.695.073-.98-.06.004-1.726.008-1.726.008zm-.963-2.325.21-.21-.608-.607c-.304-.303-.765-.621-1.243-.143-.351.35-.273.692-.087.97Zm2.86.416c-.037.043-1.511 1.524-1.511 1.524h1.154c.43 0 .981-.101.981-.777 0-.496-.296-.683-.624-.747zm-3.244-.031H.981c-.43 0-.981.135-.981.778 0 .479.307.676.641.745.04-.046 1.511-1.523 1.511-1.523zm1.484 3.04-.618-.618-.608.607a2.613 2.613 0 0 1-.137.128c.07.333.266.639.745.639s.676-.307.745-.641c-.043-.037-.085-.073-.127-.115zM2.41 10.15l.608.607.618-.618a2.25 2.25 0 0 1 .128-.118c-.065-.327-.251-.623-.747-.623s-.682.297-.746.625c.046.04.092.08.14.127zm2.742.117c-.455-.454-.94-.16-1.244.144l-2.87 2.87c-.303.303-.621.765-.143 1.243.478.478.94.16 1.243-.143l2.87-2.87c.304-.304.598-.79.144-1.244Z"/></svg></a>
-    <a href="https://www.linkedin.com/in/aristide-bamenou" target="_blank" rel="noopener" aria-label="Profil LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-    <a href="https://github.com/aristidebamenou" target="_blank" rel="noopener" aria-label="Code sur GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
-  </div>
-  <p class="switch">Vous recrutez ? <a href="#cv">Voir mon CV</a></p>
+  <p>Vous préférez passer par une plateforme ? <a href="https://www.malt.fr/profile/aristidebamenou" target="_blank" rel="noopener">Mon profil Malt</a></p>
+  <p class="switch">Vous recrutez ? <a href="#cv">Voir mon profil</a></p>
 </div></section>
 
-<!-- parcours recrutement -->
+<!-- recruteur 1 : le profil en 10 secondes, et le CV tout de suite -->
 <section class="screen band recruiters" id="cv" data-tone="earth"><div class="container narrow">
-  <p class="kicker">Vous recrutez</p>
+  <p class="kicker optional">Vous recrutez</p>
   <h2>Développeur full-stack Ruby on Rails</h2>
-  <p class="muted">5 ans d'expérience, Paris.</p>
+  <dl class="facts"><dt>Profil</dt><dd>5 ans d'expérience, Paris</dd><dt>Disponibilité</dt><dd><mark class="todo">À compléter</mark></dd><dt>Je recherche</dt><dd><mark class="todo">À compléter : CDI, freelance, remote ?</mark></dd></dl>
+  <ul class="tags" aria-label="Stack principale"><li>Ruby on Rails</li><li>PostgreSQL</li><li>Redis</li><li>Sidekiq</li><li>RSpec</li><li>API et webhooks</li><li>CI</li></ul>
+  <div class="cta-row"><a class="btn" href="mailto:aristide.bamenou@proton.me?subject=Demande%20de%20CV">Recevoir mon CV</a><mark class="todo">À compléter : CV en PDF</mark></div>
+</div></section>
+
+<!-- recruteur 2 : ce qu'il a porté en production -->
+<section class="screen band dark" id="impact" data-tone="dark"><div class="container narrow">
+  <p class="kicker live">En production chez 1001mots depuis 2021</p>
+  <h2>La plateforme que je développe</h2>
+  <ol class="flow" aria-label="Chaîne technique"><li>Aircall, Calendly</li><li>Webhooks</li><li>Rails, PostgreSQL</li><li>Sidekiq</li><li>SMS et rappels</li></ol>
+  <div class="figures">
+    <div><strong>800 000</strong><span>SMS envoyés par an</span></div>
+    <div><strong>13 000</strong><span>appels par an</span></div>
+  </div>
+  <p>J'ai intégré Aircall de zéro (webhooks, envois groupés, transcriptions), les rendez-vous Calendly avec rappels par SMS et une vingtaine de tâches Sidekiq. Environ 70 comptes l'utilisent.</p>
+</div></section>
+
+<!-- recruteur 3 -->
+<section class="screen band recruiters" id="parcours-pro" data-tone="earth"><div class="container narrow">
+  <h2>Mon parcours</h2>
   <ul class="timeline">
-    <li><time>2021 à auj.</time><span><b>1001mots</b>, développeur full-stack Rails, en alternance puis en CDI. Aircall, Calendly, Sidekiq, tests et intégration continue.</span></li>
+    <li><time>2021 à auj.</time><span><b>1001mots</b>, développeur full-stack Rails, en alternance puis en CDI.</span></li>
     <li><time>2020</time><span><b>C-Ways</b>, alternance, Python et Flask.</span></li>
     <li><time>2019 à 2020</time><span><b>Cour des comptes</b>, alternance, Django, Angular et Docker.</span></li>
     <li><time>2020 à 2022</time><span><b>ESGI</b>, master Architecture des logiciels.</span></li>
   </ul>
 </div></section>
 
-<section class="screen band recruiters" id="competences" data-tone="earth"><div class="container narrow">
-  <h2>Ma stack</h2>
-  <h3>Au quotidien</h3>
-  <ul class="tags" aria-label="Stack principale"><li>Ruby on Rails</li><li>PostgreSQL</li><li>Redis</li><li>Sidekiq</li><li>RSpec</li><li>API et webhooks</li><li>CI</li></ul>
-  <h3>Aussi</h3>
-  <ul class="tags" aria-label="Autres technologies"><li>Python, Django, Flask</li><li>JavaScript, TypeScript</li><li>React, Angular</li><li>Astro, Tailwind CSS</li></ul>
+<!-- recruteur 4 : ce qui le distingue -->
+<section class="screen band recruiters" id="methode-dev" data-tone="earth"><div class="container narrow">
+  <h2>Ma façon de travailler</h2>
+  <h3>Qualité</h3>
+  <p>Tests RSpec, code relu, déploiement en intégration continue, à partir des besoins de l'équipe terrain.</p>
   <h3>En ce moment</h3>
   <p>Je pars de scénarios Gherkin écrits en français (BDD). Claude Code travaille ensuite dans un cadre que j'ai construit : skills, commandes et garde-fous, de la spécification à la revue.</p>
+  <h3>Aussi</h3>
+  <ul class="tags" aria-label="Autres technologies"><li>Python, Django, Flask</li><li>JavaScript, TypeScript</li><li>React, Angular</li><li>Astro, Tailwind CSS</li></ul>
 </div></section>
 
+<!-- recruteur 5 -->
 <section class="screen band recruiters" id="recrutement" data-tone="earth"><div class="container narrow">
-  <h2>Recevoir mon CV</h2>
-  <p>Écrivez-moi, je vous l'envoie par retour : aristide.bamenou@proton.me</p>
-  <div class="cta-row"><a class="btn" href="mailto:aristide.bamenou@proton.me?subject=Demande%20de%20CV">Demander mon CV</a></div>
+  <h2>Me contacter</h2>
+  <p>Je vous envoie mon CV par retour : aristide.bamenou@proton.me</p>
+  <div class="cta-row"><a class="btn" href="mailto:aristide.bamenou@proton.me?subject=Demande%20de%20CV">Recevoir mon CV</a></div>
   <div class="recruiters-links">
-    <a class="btn-outline" href="https://github.com/aristidebamenou" target="_blank" rel="noopener">GitHub</a>
     <a class="btn-outline" href="https://www.linkedin.com/in/aristide-bamenou" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn-outline" href="https://github.com/aristidebamenou" target="_blank" rel="noopener">GitHub</a>
     <a class="btn-outline" href="https://www.malt.fr/profile/aristidebamenou" target="_blank" rel="noopener">Malt</a>
   </div>
-  <p class="switch">Vous avez un projet ? <a href="#offre">Voir les offres</a></p>
+  <p class="switch">Vous avez un projet ? <a href="#besoin">Voir mes offres</a></p>
 </div></section>
 </main>
 
@@ -226,48 +237,48 @@
   <button type="button" class="btn" id="next">Suivant</button>
 </nav>
 
-<!-- pied de page -->
 <footer class="band site-footer"><div class="container">Aristide B. · Développeur informatique · Paris</div></footer>
 
 <script>
 {
 const d=document,b=d.body,$=i=>d.getElementById(i);
-const P={projet:['offre','offre-site','offre-suivi','chiffres','cas','sites','methode','ia','engagements','contact'],recrutement:['cv','competences','chiffres','cas','recrutement']};
-const seg=$('segments'),prev=$('prev'),next=$('next'),rm=matchMedia('(prefers-reduced-motion: reduce)');
+// Les chemins : la solution et la preuve du client suivent le besoin choisi
+const C=['deroule','engagements','contact'];
+const P={outil:['besoin','offre','cas',...C],site:['besoin','offre-site','sites',...C],suivi:['besoin','offre-suivi','cas',...C],recrutement:['cv','impact','parcours-pro','methode-dev','recrutement']};
+const seg=$('segments'),prev=$('prev'),next=$('next'),tc=$('top-contact'),rm=matchMedia('(prefers-reduced-motion: reduce)');
 let path=null,i=-1,cur=null,swiped=0;
 const title=id=>$(id).querySelector('h1,h2').textContent;
 const fmt=v=>String(v).replace(/\B(?=(\d{3})+$)/g,' ');
 const count=el=>{if(rm.matches)return;el.querySelectorAll('.figures strong').forEach(s=>{const t=s.dataset.t||(s.dataset.t=s.textContent),n=+t.replace(/\D/g,''),u=t.replace(/[\d\s]/g,''),t0=performance.now();const f=now=>{const k=Math.min((now-t0)/1200,1);s.textContent=k<1?fmt(Math.round(n*(1-(1-k)**3)))+u:t;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})};
-const reveal=(st,n)=>{[...st.children].forEach((c,k)=>c.classList.toggle('is-shown',k<n));st.dataset.n=n};
 function go(p,n,dir,focus){
   path=p;i=p?n:-1;
-  const el=$(p?P[p][n]:'accueil');
+  const el=$(p?P[p][n]:'accueil'),end=['contact','recrutement'].includes(el.id);
   if(cur&&cur!==el){const o=cur;o.classList.remove('is-in','back');o.classList.add('is-out');setTimeout(()=>o.classList.remove('is-out'),200)}
   el.classList.toggle('back',dir<0);el.classList.add('is-in');cur=el;
-  const st=el.querySelector('[data-reveal]');if(st)reveal(st,dir<0?9:1);
   b.dataset.tone=el.dataset.tone||'';b.classList.toggle('at-home',!p);
   seg.innerHTML=p?P[p].map((id,k)=>`<button type="button" data-k="${k}"${k<i?' class="done"':''}${k==i?' aria-current="step"':''} aria-label="${title(id)}, écran ${k+1} sur ${P[p].length}"></button>`).join(''):'';
-  next.hidden=!!p&&i==P[p].length-1;
+  next.hidden=!!p&&(i==P[p].length-1||el.id=='besoin');
+  tc.hidden=end;tc.href=p=='recrutement'?'#recrutement':'#contact';
   history.replaceState(null,'','#'+el.id);
-  if(el.id=='chiffres')count(el);
+  if(el.id=='impact')count(el);
   if(focus){const h=el.querySelector('h1,h2');h.tabIndex=-1;h.focus({preventScroll:true})}
 }
-const fwd=()=>{if(!path)return;const st=cur.querySelector('[data-reveal]');if(st&&+st.dataset.n<st.children.length)return reveal(st,+st.dataset.n+1);if(i<P[path].length-1)go(path,i+1,1,1)};
+const fwd=()=>{if(path&&!next.hidden)go(path,i+1,1,1)};
 const back=()=>{if(!path)return;i>0?go(path,i-1,-1,1):go(null,-1,-1,1)};
-const open=id=>{if(id=='accueil')return go(null,-1,-1,1);for(const p of path&&P[path].includes(id)?[path]:['projet','recrutement']){const k=P[p].indexOf(id);if(k>=0)return go(p,k,k<i&&p==path?-1:1,1)}};
+const open=id=>{if(id=='accueil')return go(null,-1,-1,1);for(const p of path&&P[path].includes(id)?[path]:Object.keys(P)){const k=P[p].indexOf(id);if(k>=0)return go(p,k,k<i&&p==path?-1:1,1)}};
 b.classList.add('stories');
 next.onclick=fwd;prev.onclick=back;
 seg.onclick=e=>{const k=e.target.dataset.k;if(k!=null)go(path,+k,+k<i?-1:1,1)};
 d.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();open(a.getAttribute('href').slice(1));return}
-  if(swiped||!e.target.closest('main')||e.target.closest('a,button')||getSelection().toString())return;
+  if(swiped||!e.target.closest('main')||e.target.closest('a,button,details')||getSelection().toString())return;
   e.clientX<innerWidth*.3?back():fwd()});
 let x0,y0;
 $('parcours').addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});
 $('parcours').addEventListener('pointerup',e=>{const dx=e.clientX-x0,dy=e.clientY-y0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){swiped=1;setTimeout(()=>swiped=0,50);dx<0?fwd():back()}});
 d.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key=='ArrowRight'||e.key=='PageDown'){e.preventDefault();fwd()}else if(e.key=='ArrowLeft'||e.key=='PageUp'){e.preventDefault();back()}else if(e.key=='Escape')go(null,-1,-1,1)});
 const h=location.hash.slice(1);h&&$(h)&&h!='accueil'?open(h):go(null,-1,0);
-const el=$('kb');
-addEventListener('load',()=>{try{const p=performance,n=p.getEntriesByType('navigation')[0].decodedBodySize+p.getEntriesByType('resource').filter(r=>/\.css(\?|$)/.test(r.name)).reduce((t,r)=>t+r.decodedBodySize,0);if(el&&n)el.textContent=Math.round(n/1024)+' Ko'}catch(e){}});
+const kb=$('kb');
+addEventListener('load',()=>{try{const p=performance,n=p.getEntriesByType('navigation')[0].decodedBodySize+p.getEntriesByType('resource').filter(r=>/\.css(\?|$)/.test(r.name)).reduce((t,r)=>t+r.decodedBodySize,0);if(kb&&n)kb.textContent=Math.round(n/1024)+' Ko'}catch(e){}});
 }
 </script>
 </body>
