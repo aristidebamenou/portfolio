@@ -244,6 +244,41 @@
     max-height: 24dvh;
   }
 
+  /* Accueil : texte et cartes resserrés pour tenir sans défiler */
+  .stories #accueil .lead {
+    font-size: var(--text-sm);
+  }
+
+  .stories #accueil .entries {
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+
+  .stories #accueil .entry {
+    gap: 2px;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .stories #accueil .entry b {
+    font-size: var(--text-lg);
+  }
+
+  .stories #accueil .identity img {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+/* Téléphones étroits et courts : le titre d'accueil tient sur une ligne */
+@media (max-height: 720px) and (max-width: 380px) {
+  .stories #accueil h1 {
+    font-size: 25px;
+  }
+
+  .stories .optional {
+    display: none;
+  }
+
   /* Quatre besoins à choisir : cartes resserrées */
   .stories .choices {
     gap: var(--space-2);
@@ -291,8 +326,18 @@
     display: none;
   }
 
-  .stories .choices .entry span {
+  .stories :is(.choices, #accueil) .entry span {
     font-size: var(--text-xs);
+  }
+
+  .stories #accueil .identity img {
+    width: 48px;
+    height: 48px;
+  }
+
+  /* Sur iPhone SE, la carte entière reste le lien : son libellé d'action s'efface */
+  .stories #accueil .entry i {
+    display: none;
   }
 
   .stories .choices .entry b {
