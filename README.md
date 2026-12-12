@@ -29,7 +29,7 @@ Puis ouvrir http://localhost:8000. Pour avancer : toucher la droite de l'écran,
 - `index.html` et `en/index.html` : le contenu en français et en anglais, un écran par section `.screen`.
 - `js/parcours.js` : le script du parcours, commun aux deux langues (les écrans de chaque chemin sont listés dans l'objet `P` : `outil`, `site`, `suivi`, `identite`, `recrutement`).
 - `cv/` : les sources du CV (`cv-fr.html`, `cv-en.html`, `cv.css`). Après une modification, `node cv/build.js` régénère `cv-aristide-bamenou.pdf` et `cv-aristide-bamenou-en.pdf` à la racine (Playwright requis).
-- Les années d'expérience (balises `data-xp`) se calculent depuis mars 2021 : à chaque visite sur le site, et à chaque `node cv/build.js` pour les PDF. À régénérer une fois par an, après mars.
+- Les années d'expérience du site (balises `data-xp`) se calculent depuis mars 2021, à chaque visite. Celles des CV sont écrites à la main.
 - `css/tokens.css` : les valeurs de la charte (couleurs, tailles de texte, espacements, rayons).
 - `css/site.css` : la mise en page, conçue d'abord pour le téléphone ; c'est aussi la page lue à la suite sans JavaScript.
 - `css/parcours.css` : le mode écrans (segments, boutons Précédent et Suivant, transitions).
