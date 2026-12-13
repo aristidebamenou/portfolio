@@ -98,11 +98,12 @@
   display: none;
 }
 
-/* Sur l'écran de contact, le bouton reste à sa place, en contour : on y est déjà */
+/* Sur l'écran de contact, le bouton reste à sa place mais s'efface : on y est déjà */
 .stories .top-contact[aria-current] {
   background: transparent;
   color: inherit;
-  box-shadow: inset 0 0 0 2px var(--color-accent);
+  box-shadow: inset 0 0 0 1px currentColor;
+  opacity: .45;
   filter: none;
   pointer-events: none;
 }
