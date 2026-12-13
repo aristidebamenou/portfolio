@@ -19,7 +19,7 @@ function go(p,n,dir,focus){
   b.dataset.tone=el.dataset.tone||'';b.classList.toggle('at-home',!p);
   seg.innerHTML=p?P[p].map((id,k)=>`<button type="button" data-k="${k}"${k<i?' class="done"':''}${k==i?' aria-current="step"':''} aria-label="${title(id)}, ${en?'screen':'écran'} ${k+1} ${en?'of':'sur'} ${P[p].length}"></button>`).join(''):'';
   next.hidden=!!p&&(i==P[p].length-1||el.id=='besoin');
-  tc.hidden=end;tc.href=p=='recrutement'?'#recrutement':'#contact';
+  end?tc.setAttribute('aria-current','location'):tc.removeAttribute('aria-current');tc.href=p=='recrutement'?'#recrutement':'#contact';
   history.replaceState(null,'','#'+el.id);
   if(el.id=='impact')count(el);
   if(focus){const h=el.querySelector('h1,h2');h.tabIndex=-1;h.focus({preventScroll:true})}
