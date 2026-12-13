@@ -1,6 +1,6 @@
 # Portfolio d'Aristide B.
 
-Page portfolio de développeur informatique, pour les clients et les recruteurs.
+Page portfolio de développeur fullstack, pour les clients et les recruteurs.
 
 En ligne : https://aristidebamenou.github.io/portfolio/
 
