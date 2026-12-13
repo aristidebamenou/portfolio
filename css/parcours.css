@@ -98,6 +98,15 @@
   display: none;
 }
 
+/* Sur l'écran de contact, le bouton reste à sa place, en contour : on y est déjà */
+.stories .top-contact[aria-current] {
+  background: transparent;
+  color: inherit;
+  box-shadow: inset 0 0 0 2px var(--color-accent);
+  filter: none;
+  pointer-events: none;
+}
+
 /* Segments de progression : un par écran du parcours choisi */
 .stories .segments {
   display: flex;
