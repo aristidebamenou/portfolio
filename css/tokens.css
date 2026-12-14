@@ -1,39 +1,31 @@
-/* Tokens de la charte « Structure claire, lumière vivante » (v2). Aucune couleur en dur ailleurs.
-   Palette : crème de melon, encre écorce, vert écorce, vert tendre, chair de melon.
-   L'orange (chair) ne sert jamais pour du texte sur la crème : boutons, points et accents seulement. */
-:root[data-theme=light] {
-  color-scheme: light;
-}
-
-:root[data-theme=dark] {
-  color-scheme: dark;
-}
+/* Tokens de la charte « Structure claire, lumière vivante ». Aucune couleur en dur ailleurs.
+   L'orange ne sert jamais pour du texte sur la crème : boutons, points et accents seulement. */
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
 
 :root {
   color-scheme: light dark;
 
-  /* Base : crème de melon le jour, encre écorce la nuit */
+  /* Base : crème le jour, encre la nuit */
   --color-bg: light-dark(#FFF1DE, #2B2118);
   --color-text: light-dark(#2B2118, #FFF1DE);
   --color-muted: light-dark(#6A5A49, #CDBFAE);
   --color-line: light-dark(#EAD7BC, #4A3B2D);
   --color-card: light-dark(#FFF8EE, #362A1F);
-  --color-card-hover: light-dark(#FFFCF6, #3D3024);
   --color-accent: #E8833A;
   --color-on-accent: #2B2118;
   --color-link: light-dark(#4F7247, #A8C3A0);
   --color-label: light-dark(#4F7247, #A8C3A0);
   --color-grid: light-dark(rgb(168 195 160 / .3), rgb(168 195 160 / .07));
 
-  /* Écran des chiffres et pied de page : encre, accents chair et vert tendre */
+  /* Écran des chiffres et pied de page */
   --color-panel: light-dark(#2B2118, #1F1811);
   --color-panel-text: #FFF1DE;
   --color-panel-muted: #CDBFAE;
-  --color-panel-faint: #CDBFAE;
   --color-panel-line: #4A3B2D;
   --color-panel-link: #A8C3A0;
 
-  /* Parcours recruteur : vert écorce, texte crème */
+  /* Parcours recruteur */
   --color-pro: #4F7247;
   --color-pro-text: #FFF1DE;
   --color-pro-muted: #E3EDDF;
@@ -45,8 +37,7 @@
   --color-wattsup-bg: #F5F4DC;
   --color-wattsup-edge: #D8D3B4;
 
-  /* Polices de l'appareil, en équivalents locaux de la charte : rien n'est téléchargé.
-     Si la police de la charte est installée, elle est prise en premier. */
+  /* Polices de l'appareil : rien n'est téléchargé */
   --font-body: "Instrument Sans", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-title: Fraunces, Charter, "Bitstream Charter", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
@@ -58,7 +49,6 @@
   --text-base: 16.5px;
   --text-lg: 18.5px;
   --text-xl: 22px;
-  --text-2xl: 40px;
   --text-stat: clamp(30px, 4vw, 44px);
   --text-h2: clamp(26px, 3vw, 32px);
   --text-h1: clamp(32px, 4.6vw, 50px);
@@ -71,8 +61,6 @@
   --space-5: 20px;
   --space-6: 24px;
   --space-block: clamp(20px, 3vw, 32px);
-  --space-block-lg: clamp(24px, 4vw, 48px);
-  --space-columns: clamp(24px, 4vw, 56px);
   --space-section: clamp(36px, 5vw, 72px);
 
   /* Rayons */
