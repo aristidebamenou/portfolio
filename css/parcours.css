@@ -6,12 +6,14 @@
 .stories :is(.group, .recruiters) { padding: 0; background: none; }
 
 /* Barres du haut et du bas : leur couleur suit le ton de l'écran */
-.stories :is(.site-header, .story-nav) { position: fixed; left: 0; right: 0; z-index: 3; display: flex; align-items: center; gap: var(--space-3); padding-inline: var(--space-4); color: var(--color-text); background: none; border: 0; }
+.stories :is(.site-header, .story-nav) { position: fixed; left: 0; right: 0; z-index: 3; display: flex; align-items: center; gap: var(--space-3); padding-inline: var(--space-4); color: var(--color-text); border: 0; }
 .stories .site-header { top: 0; padding-top: calc(var(--space-3) + env(safe-area-inset-top, 0px)); }
 .stories .brand { color: inherit; margin-right: 0; }
 .stories .story-nav { bottom: 0; justify-content: space-between; padding-block: var(--space-3) calc(var(--space-3) + env(safe-area-inset-bottom, 0px)); }
-[data-tone=dark] :is(.site-header, .story-nav) { color: var(--color-panel-text); }
-[data-tone=pro] :is(.site-header, .story-nav) { color: var(--color-pro-text); }
+/* Elles ont le fond de l'écran : un écran qu'on fait défiler passe dessous sans se voir */
+.stories :is(.site-header, .story-nav) { background: var(--color-bg); }
+[data-tone=dark] :is(.site-header, .story-nav) { color: var(--color-panel-text); background: var(--color-panel); }
+[data-tone=pro] :is(.site-header, .story-nav) { color: var(--color-pro-text); background: var(--color-pro); }
 .at-home :is(.story-nav, .segments) { visibility: hidden; }
 
 /* Sur l'écran de contact, Contact est masqué mais garde sa place */
@@ -50,7 +52,7 @@
 
 /* Téléphones courts : l'essentiel d'abord */
 
-@media (max-height: 720px) {
+@media (max-height: 820px) {
   .stories .optional { display: none; }
   .stories .photo { width: 64px; height: 64px; }
   .stories .lead { font-size: var(--text-base); line-height: var(--leading); }
