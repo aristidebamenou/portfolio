@@ -59,6 +59,7 @@
   .stories .lead { font-size: var(--text-base); line-height: var(--leading); }
   .stories :is(.entries, .choices) { gap: var(--space-2); margin-top: var(--space-4); }
   .stories :is(.entries, .choices) .entry { gap: var(--space-1); padding: var(--space-3) var(--space-4); }
+  .stories .hero .cta-row { margin-top: var(--space-4); }
   .stories .compare { margin-top: var(--space-4); }
   .stories .flow { margin-top: var(--space-4); }
   .stories .method-steps { gap: var(--space-4); }
