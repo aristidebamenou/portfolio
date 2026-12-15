@@ -27,7 +27,8 @@
 .segments [aria-current]::before { opacity: 1; }
 
 /* Précédent en contour, Suivant en orange plein */
-.story-nav button { min-width: 128px; }
+.story-nav button { width: 48px; padding: 0; font-size: var(--text-xl); }
+.story-nav a { flex: 1; }
 #next { margin-left: auto; }
 .story-nav [hidden] { display: none; }
 
@@ -53,9 +54,14 @@
 
 /* Téléphones courts : l'essentiel d'abord */
 
-@media (max-height: 820px) {
+@media (max-height: 900px) {
   .stories .optional { display: none; }
-  .stories .photo { width: 64px; height: 64px; }
+  .stories .photo { width: 56px; height: 56px; }
+  .stories .hero { grid-template-columns: 56px minmax(0, 1fr); gap: 0 var(--space-3); align-items: center; }
+  .stories .hero .photo { margin-bottom: var(--space-4); }
+  .stories .hero-text { display: contents; }
+  .stories .hero-text > :not(.kicker) { grid-column: 1 / -1; }
+  .stories .hero .kicker { margin: 0 0 var(--space-4); }
   .stories .lead { font-size: var(--text-base); line-height: var(--leading); }
   .stories :is(.entries, .choices) { gap: var(--space-2); margin-top: var(--space-4); }
   .stories :is(.entries, .choices) .entry { gap: var(--space-1); padding: var(--space-3) var(--space-4); }
@@ -65,11 +71,12 @@
   .stories .method-steps { gap: var(--space-4); }
 }
 
-@media (max-height: 900px) {
-  .stories #cas .optional { display: none; }
-}
-
 @media (max-height: 700px) {
+  .stories .flow { display: none; }
+  .stories .method-steps { gap: var(--space-3); }
+  .stories :is(.method-steps, #methode-dev) p { font-size: var(--text-sm); line-height: 1.5; }
+  .stories .recruiters h3:not(.kicker) { margin-top: var(--space-4); }
+  .stories #accueil .entry span { display: none; }
   .stories .board-shot img { max-height: 22vh; max-height: 22dvh; }
 }
 
@@ -77,7 +84,6 @@
   .stories { --top: calc(2 * var(--space-2) + 44px + env(safe-area-inset-top, 0px)); --bottom: calc(2 * var(--space-2) + 44px + env(safe-area-inset-bottom, 0px)); }
   .stories :is(.site-header, .story-nav) { padding-block: var(--space-2); }
   .stories .story-nav button { min-height: 44px; }
-  .stories #accueil .entry span { display: none; }
   .stories .board-shot img { max-height: 20vh; max-height: 20dvh; }
 }
 

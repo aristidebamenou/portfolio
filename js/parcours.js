@@ -7,9 +7,8 @@ const P={outil:['besoin','offre','cas',...C],site:['besoin','offre-site','sites'
 const seg=$('segments'),prev=$('prev'),next=$('next'),tc=$('top-contact'),rm=matchMedia('(prefers-reduced-motion: reduce)'),mq=matchMedia('(max-width: 639px)');
 let on=0,path=null,i=-1,cur=null,swiped=0;
 const title=id=>$(id).querySelector('h1,h2').textContent;
-// Bouton plein dans les stories pour agir sans quitter le parcours ; Suivant passe alors à contour
-{const add=(a,ids)=>ids.forEach(id=>{const e=$(id),p=d.createElement('p'),c=a.cloneNode(1);p.className='story-cta';p.append(c);(e.querySelector('.showcase-body')||e.firstElementChild).append(p)});
-add(d.querySelector('#contact .btn'),['cas','sites','offre','offre-site','offre-suivi','offre-identite','deroule']);add(d.querySelector('#cv .btn-light'),['impact','parcours-pro','methode-dev'])}
+// Barre du bas : l'action du parcours, toujours visible à la même place, entre Précédent et Suivant
+const act=d.createElement('a'),A={c:d.querySelector('#contact .btn'),r:d.querySelector('#cv .btn-light')};next.before(act);
 // Années d'expérience depuis mars 2021, recalculées à chaque visite (le texte écrit reste si le JS manque)
 {const t=new Date(),n=t.getFullYear()-2021-(t.getMonth()<2?1:0);d.querySelectorAll('[data-xp]').forEach(e=>e.textContent=n)}
 const fmt=v=>String(v).replace(/\B(?=(\d{3})+$)/g,en?',':' ');
@@ -22,7 +21,7 @@ function go(p,n,dir,focus){
   b.dataset.tone=el.dataset.tone||'';b.classList.toggle('at-home',!p);
   seg.innerHTML=p?P[p].map((id,k)=>`<button type="button" data-k="${k}"${k<i?' class="done"':''}${k==i?' aria-current="step"':''} aria-label="${title(id)}, ${en?'screen':'écran'} ${k+1} ${en?'of':'sur'} ${P[p].length}"></button>`).join(''):'';
   next.hidden=!!p&&(i==P[p].length-1||el.id=='besoin');
-  next.className=el.querySelector('.btn,.btn-light')?'btn-ghost':'btn';
+  {const a=A[p=='recrutement'?'r':'c'];act.hidden=['contact','cv','recrutement'].includes(el.id);act.className=a.className;act.href=a.href;act.textContent=a.textContent;act.target=a.target;act.rel=a.rel}
   end?tc.setAttribute('aria-current','location'):tc.removeAttribute('aria-current');tc.href=p=='recrutement'?'#recrutement':'#contact';
   history.replaceState(null,'','#'+el.id);
   if(el.id=='impact')count(el);
