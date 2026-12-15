@@ -116,7 +116,7 @@ a:not([class]):focus-visible { border-radius: var(--radius-sm); }
 /* Offres */
 .alt { background: var(--color-card); border-block: 1px solid var(--color-line); }
 .choices { display: grid; gap: var(--space-3); margin-top: var(--space-5); }
-.offers { display: none; }
+.offers, .offers-cta { display: none; }
 .offers p { font-size: var(--text-md); line-height: 1.6; color: var(--color-muted); margin-bottom: var(--space-3); }
 .offers .delay { font-size: var(--text-sm); color: var(--color-text); margin: 0; }
 .checks { margin: var(--space-4) 0 0; padding: 0; list-style: none; }
@@ -176,6 +176,7 @@ a:not([class]):focus-visible { border-radius: var(--radius-sm); }
   .entries, .compare, .offers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #accueil { padding-block: var(--space-9) var(--space-8); }
   .offers { display: grid; gap: var(--space-6) var(--space-7); margin-top: var(--space-6); }
+  .offers-cta { display: flex; margin-top: var(--space-7); }
   .offers > div { padding-top: var(--space-5); border-top: 1px solid var(--color-line); }
   .panels > .container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .method-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
