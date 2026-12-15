@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aristide B. · Développeur Fullstack à Paris</title>
-<meta name="description" content="Aristide B., développeur fullstack à Paris : outils sur mesure, sites légers et suivi pour les artisans, les entrepreneurs et les associations.">
+<meta name="description" content="Aristide B., développeur fullstack à Paris : outils sur mesure, sites vitrines et identités visuelles pour les artisans, les entrepreneurs et les associations.">
 <!-- Aperçu de partage : adresses complètes à changer si le site passe sur un nom de domaine -->
 <link rel="canonical" href="https://aristidebamenou.github.io/portfolio/">
 <link rel="alternate" hreflang="fr" href="https://aristidebamenou.github.io/portfolio/">
@@ -14,15 +14,18 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Aristide B. · Développeur Fullstack à Paris">
 <meta property="og:description" content="Outils sur mesure, sites vitrines et identités visuelles, pour les artisans, les entrepreneurs et les associations.">
-<meta property="og:image" content="https://aristidebamenou.github.io/portfolio/og-image.png?v=3">
+<meta property="og:image" content="https://aristidebamenou.github.io/portfolio/og-image.png?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Aristide B., développeur fullstack : son nom, sa photo et ses offres sur fond crème quadrillé">
+<meta property="og:image:alt" content="Aristide B., Développeur Fullstack : son nom, sa photo et ses offres sur fond crème">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFF1DE'/%3E%3Ctext x='27' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='44' fill='%232B2118'%3Ea%3C/text%3E%3Ccircle cx='50' cy='42' r='6' fill='%23E8833A'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/tokens.css?v=2026-12-13-2">
-<link rel="stylesheet" href="css/site.css?v=2026-12-13-2">
-<link rel="stylesheet" href="css/parcours.css?v=2026-12-13-2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/fraunces-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css?v=2026-12-15">
+<link rel="stylesheet" href="css/site.css?v=2026-12-15">
+<link rel="stylesheet" href="css/parcours.css?v=2026-12-15">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -32,7 +35,7 @@
     "@type": "Person",
     "name": "Aristide B.",
     "jobTitle": "Développeur Fullstack",
-    "description": "Développeur fullstack à Paris : outils sur mesure, sites légers et suivi pour les artisans, les entrepreneurs et les associations.",
+    "description": "Développeur fullstack à Paris : outils sur mesure, sites vitrines et identités visuelles pour les artisans, les entrepreneurs et les associations.",
     "url": "https://aristidebamenou.github.io/portfolio/",
     "image": "https://aristidebamenou.github.io/portfolio/aristide.webp",
     "email": "mailto:aristide.bamenou@proton.me",
@@ -49,29 +52,87 @@
 </head>
 <body>
 
-<!-- en-tête : la marque ramène à l'accueil, les segments montrent l'avancée, Contact reste toujours à portée -->
+<!-- Sur ordinateur : une page qui défile, avec des ancres. Sous 640 px, le script en fait des stories. -->
 <header class="site-header">
-  <a class="brand" href="#accueil" aria-label="Aristide Bamenou, retour à l'accueil">Aristide B<i>.</i></a>
+  <a class="brand" href="#accueil" aria-label="Aristide B., retour à l'accueil">Aristide B<i>.</i></a>
   <nav class="segments" id="segments" aria-label="Écrans du parcours"></nav>
+  <nav class="anchors" aria-label="Sections">
+    <a href="#realisations">Réalisations</a>
+    <a href="#besoin">Offres</a>
+    <a href="#cv">Vous recrutez</a>
+  </nav>
   <a class="lang" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>
-  <a class="top-contact" id="top-contact" href="#contact">Contact</a>
+  <a class="btn-ghost" id="top-contact" href="#contact">Contact</a>
 </header>
 
-<!-- Chaque section .screen est un écran ; sans JavaScript, elles se lisent à la suite -->
 <main id="parcours">
 
-<section class="screen band" id="accueil"><div class="container narrow">
-  <div class="identity"><img src="aristide.webp" width="112" height="112" alt="Portrait d'Aristide B." decoding="async"><span>Paris · <span data-xp>5</span> ans d'expérience</span></div>
-  <h1>Développeur Fullstack</h1>
-  <p class="lead">Moins de tâches répétitives, plus de clients qui vous trouvent : c'est ce que j'apporte aux artisans, aux entrepreneurs et aux associations.</p>
-  <div class="entries">
-    <a class="entry" href="#besoin"><b>Vous avez un projet</b><span>Outil métier, site vitrine, identité visuelle : sur mesure, et qui évolue avec vous.</span><i>Trouver la bonne offre</i></a>
-    <a class="entry" href="#cv"><b>Vous recrutez</b><span>Fullstack, du besoin métier à la mise en production : intégrations, automatisation, IA.</span><i>Voir mon profil</i></a>
+<section class="screen band" id="accueil"><div class="container hero">
+  <img class="photo" src="aristide.webp" width="320" height="320" alt="Portrait d'Aristide B." decoding="async" fetchpriority="high">
+  <div class="hero-text">
+    <p class="kicker">Paris · <span data-xp>5</span> ans d'expérience</p>
+    <h1 class="display">Développeur Fullstack</h1>
+    <p class="lead">Moins de tâches répétitives, plus de clients qui vous trouvent : c'est ce que j'apporte aux artisans, aux entrepreneurs et aux associations.</p>
+    <div class="entries">
+      <a class="entry" href="#besoin"><b>Vous avez un projet</b><span>Outil métier, site vitrine, identité visuelle : sur mesure, et qui évolue avec vous.</span><i>Trouver la bonne offre →</i></a>
+      <a class="entry" href="#cv"><b>Vous recrutez</b><span>Fullstack, du besoin métier à la mise en production : intégrations, automatisation, IA.</span><i>Voir mon profil →</i></a>
+    </div>
   </div>
 </div></section>
 
-<!-- client 1 : il se reconnaît dans une situation -->
-<section class="screen band" id="besoin"><div class="container narrow">
+<!-- Réalisations : la preuve, puis les chiffres en production -->
+<section class="band group" id="realisations" aria-labelledby="realisations-titre"><div class="container">
+  <div class="group-head"><p class="kicker">Réalisations</p><h2 id="realisations-titre">Ce qui tourne déjà en production</h2></div>
+  <div class="proofs">
+
+<section class="screen card proof" id="cas"><div class="container">
+  <p class="kicker">Déjà fait : <a href="https://1001mots.org/" target="_blank" rel="noopener">1001mots</a>, association</p>
+  <h2>Plus de 4 000 rendez-vous pris sans intervention</h2>
+  <p class="optional">L'équipe de 1001mots appelle et écrit chaque jour à des milliers de familles. J'ai construit sa plateforme interne.</p>
+  <div class="compare">
+    <div><h3>Avant</h3><ul><li>Appels et relances à la main</li><li>Rendez-vous notés à part</li><li>Des outils séparés</li></ul></div>
+    <div class="after"><h3>Après</h3><ul><li>Téléphonie reliée à la plateforme</li><li>Rendez-vous et rappels SMS automatiques</li><li>Une vingtaine de tâches qui tournent seules</li></ul></div>
+  </div>
+  <ol class="flow" aria-label="Chaîne technique"><li>Aircall et Calendly envoient</li><li>les webhooks reçoivent</li><li>Rails enregistre</li><li>Sidekiq planifie</li><li>les SMS partent</li></ol>
+  <p class="source">Rendez-vous comptés depuis février 2026 · chiffres internes de l'association</p>
+</div></section>
+
+<section class="screen panels" id="impact" data-tone="dark"><div class="container">
+  <h2 class="vh">Les chiffres en production</h2>
+  <div class="panel">
+    <p class="kicker live">En production depuis 2021</p>
+    <p>Rendez-vous Calendly avec rappels par SMS, et une vingtaine de tâches Sidekiq.</p>
+    <p class="figure"><strong>800 000</strong><span>SMS envoyés par an</span></p>
+  </div>
+  <div class="panel">
+    <p class="kicker">Téléphonie intégrée</p>
+    <p>J'ai intégré Aircall de zéro : webhooks, envois groupés, transcriptions.</p>
+    <p class="figure"><strong>13 000</strong><span>appels par an, environ 70 comptes</span></p>
+  </div>
+</div></section>
+
+<section class="screen card showcase" id="sites"><div class="container">
+  <div class="brandboard">
+    <a class="board-shot" href="https://alexandrajardin.fr" target="_blank" rel="noopener"><img src="wattsup-site.avif" alt="Carte de visite Watt's Up Électricité sur téléphone" width="520" height="784" loading="lazy" decoding="async"></a>
+    <div class="board-id">
+      <img class="board-logo" src="wattsup-logo.svg" alt="Logo Watt's Up Électricité, « Même énergie. Nouveau circuit. »" width="450" height="130" loading="lazy" decoding="async">
+      <div class="board-row"><svg class="board-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#1C1C1A"/><path d="M10 18h7l5.5 21L28.6 18h6.8l6.1 21L47 18h7l-9 28h-7l-6-20-6 20h-7z" fill="#fff"/></svg><ul class="swatches" aria-label="Palette"><li style="--c:#1C1C1A"><span>Anthracite #1C1C1A</span></li><li style="--c:#B5652B"><span>Cuivre #B5652B</span></li><li style="--c:#F5F4DC"><span>Beige #F5F4DC</span></li><li style="--c:#EAF3DC"><span>Vert #EAF3DC</span></li></ul></div>
+      <p class="board-fonts"><b>Syne</b> · <b>DM Sans</b></p>
+    </div>
+  </div>
+  <div class="showcase-body">
+    <p class="kicker">Déjà fait : Watt's Up</p>
+    <h2>Artisan, professionnel ou entrepreneur : joignable en un geste</h2>
+    <p>Son identité visuelle et sa carte de visite en ligne, pensée pour le téléphone : appel, devis par WhatsApp, contact à enregistrer.<span class="optional"> Rapide, accessible, sans traceur, sur son propre nom de domaine.</span></p>
+    <a class="tap-target" href="https://alexandrajardin.fr" target="_blank" rel="noopener">alexandrajardin.fr</a>
+  </div>
+</div></section>
+
+  </div>
+</div></section>
+
+<!-- Offres : sur ordinateur, les quatre d'un coup ; sur téléphone, un choix puis un écran par offre -->
+<section class="screen band alt" id="besoin"><div class="container">
   <p class="kicker">Vous avez un projet</p>
   <h2>De quoi avez-vous besoin ?</h2>
   <div class="choices">
@@ -80,70 +141,43 @@
     <a class="entry" href="#offre-suivi"><b>Faire évoluer un outil existant</b><span>Corrections et évolutions, réponse sous 48 h.</span></a>
     <a class="entry" href="#offre-identite"><b>Avoir une image pro</b><span>Logo, couleurs, typographies.</span></a>
   </div>
+  <div class="offers">
+    <div><h3>Gagner du temps</h3><p>Un outil sur mesure : suivi, espace client, logiciels connectés, tâches automatisées, IA là où elle fait gagner du temps.</p><p class="delay">Première version en 4 à 8 semaines</p></div>
+    <div><h3>Être trouvé en ligne</h3><p>Un site vitrine rapide à votre nom : design sur mesure, sans WordPress, accessible, sans traceur.</p><p class="delay">2 à 4 semaines</p></div>
+    <div><h3>Faire évoluer un outil existant</h3><p>Un forfait d'heures valable 12 mois, corrections et évolutions, réponse sous 48 h.</p><p class="delay">Forfait dès 10 heures</p></div>
+    <div><h3>Avoir une image pro</h3><p>Un logo et ses déclinaisons, une palette, des typographies et une mini-charte pour l'appliquer vous-même.</p><p class="delay">1 à 2 semaines</p></div>
+  </div>
 </div></section>
 
-<!-- client 2 : la solution qui répond à son besoin -->
-<section class="screen band" id="offre"><div class="container narrow">
+<section class="screen band phone" id="offre"><div class="container">
   <p class="kicker">Ma réponse · mon point fort</p>
   <h2>Un outil sur mesure, adapté à votre façon de travailler</h2>
   <ul class="checks"><li>Outil métier : suivi, espace client, configurateur</li><li>Connexion de vos logiciels : agenda, téléphonie, CRM, paiement</li><li>Automatisation des tâches répétitives</li><li>IA là où elle fait gagner du temps</li></ul>
-  <dl class="facts"><dt>Budget</dt><dd>À partir de 4 000 €, TVA non applicable</dd><dt>Délai</dt><dd>Première version en 4 à 8 semaines</dd><dt>Premier échange</dt><dd>Gratuit, puis un chiffrage</dd></dl>
+  <dl class="facts"><dt>Délai</dt><dd>Première version en 4 à 8 semaines</dd><dt>Échange</dt><dd>Gratuit, puis un chiffrage</dd></dl>
 </div></section>
 
-<section class="screen band" id="offre-site"><div class="container narrow">
+<section class="screen band phone" id="offre-site"><div class="container">
   <p class="kicker">Ma réponse</p>
   <h2>Un site vitrine rapide, pour qu'on vous trouve</h2>
   <ul class="checks"><li>Design sur mesure, sans WordPress</li><li>Votre nom de domaine</li><li>Rapide, accessible, bien référencé, sans traceur</li><li>Identité visuelle simple si besoin</li></ul>
-  <dl class="facts"><dt>Budget</dt><dd>À partir de 1 200 €, selon le nombre de pages, TVA non applicable</dd><dt>Délai</dt><dd>2 à 4 semaines</dd><dt>Premier échange</dt><dd>Gratuit, puis un chiffrage</dd></dl>
+  <dl class="facts"><dt>Délai</dt><dd>2 à 4 semaines</dd><dt>Échange</dt><dd>Gratuit, puis un chiffrage</dd></dl>
 </div></section>
 
-<section class="screen band" id="offre-suivi"><div class="container narrow">
+<section class="screen band phone" id="offre-suivi"><div class="container">
   <p class="kicker">Ma réponse</p>
   <h2>Un forfait de suivi, pour que l'outil reste utile</h2>
   <ul class="checks"><li>Forfait d'heures valable 12 mois</li><li>Réponse sous 48 h</li><li>Corrections et évolutions</li><li>Alerte avant la fin du forfait</li></ul>
-  <dl class="facts"><dt>Budget</dt><dd>55 € de l'heure, forfait à partir de 10 h, TVA non applicable</dd><dt>Premier échange</dt><dd>Gratuit</dd></dl>
+  <dl class="facts"><dt>Forfait</dt><dd>À partir de 10 heures</dd><dt>Échange</dt><dd>Gratuit</dd></dl>
 </div></section>
 
-<section class="screen band" id="offre-identite"><div class="container narrow">
+<section class="screen band phone" id="offre-identite"><div class="container">
   <p class="kicker">Ma réponse</p>
   <h2>Une image pro, cohérente partout</h2>
   <ul class="checks"><li>Un logo et ses déclinaisons</li><li>Une palette de couleurs et des typographies</li><li>Une mini-charte pour l'appliquer vous-même</li><li>Des fichiers prêts pour le web, l'impression et les réseaux</li></ul>
-  <dl class="facts"><dt>Budget</dt><dd>À partir de 450 €, TVA non applicable</dd><dt>Délai</dt><dd>1 à 2 semaines</dd><dt>Premier échange</dt><dd>Gratuit, puis un chiffrage</dd></dl>
+  <dl class="facts"><dt>Délai</dt><dd>1 à 2 semaines</dd><dt>Échange</dt><dd>Gratuit, puis un chiffrage</dd></dl>
 </div></section>
 
-<!-- client 3 : la preuve, en résultats -->
-<section class="screen band" id="cas"><div class="container narrow">
-  <p class="kicker">Déjà fait : <a href="https://1001mots.org/" target="_blank" rel="noopener">1001mots</a>, association</p>
-  <h2>Plus de 4 000 rendez-vous pris sans intervention</h2>
-  <p class="optional">L'équipe de 1001mots appelle et écrit chaque jour à des milliers de familles. J'ai construit sa plateforme interne.</p>
-  <div class="compare">
-    <div><h3>Avant</h3><ul><li>Appels et relances à la main</li><li>Rendez-vous notés à part</li><li>Des outils séparés</li></ul></div>
-    <div class="after"><h3>Après</h3><ul><li>Téléphonie reliée à la plateforme</li><li>Rendez-vous et rappels SMS automatiques</li><li>Une vingtaine de tâches qui tournent seules</li></ul></div>
-  </div>
-  <p class="source">Depuis février 2026 pour les rendez-vous. Chiffres internes de l'association.</p>
-</div></section>
-
-<section class="screen band" id="sites"><div class="container">
-  <article class="showcase">
-    <div class="showcase-media brandboard">
-      <a class="board-shot" href="https://alexandrajardin.fr" target="_blank" rel="noopener"><img src="wattsup-site.avif" alt="Carte de visite Watt's Up Électricité sur téléphone" width="520" height="784" loading="lazy" decoding="async"></a>
-      <div class="board-id">
-        <img class="board-logo" src="wattsup-logo.svg" alt="Logo Watt's Up Électricité, « Même énergie. Nouveau circuit. »" width="450" height="130" loading="lazy" decoding="async">
-        <div class="board-row"><svg class="board-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#1C1C1A"/><path d="M10 18h7l5.5 21L28.6 18h6.8l6.1 21L47 18h7l-9 28h-7l-6-20-6 20h-7z" fill="#fff"/></svg><ul class="swatches" aria-label="Palette"><li style="--c:#1C1C1A"><span>Anthracite #1C1C1A</span></li><li style="--c:#B5652B"><span>Cuivre #B5652B</span></li><li style="--c:#F5F4DC"><span>Beige #F5F4DC</span></li><li style="--c:#EAF3DC"><span>Vert #EAF3DC</span></li></ul></div>
-        <p class="board-fonts"><b>Syne</b> · <b>DM Sans</b></p>
-      </div>
-    </div>
-    <div class="showcase-body">
-      <p class="kicker">Déjà fait : Watt's Up</p>
-      <h2 class="title-lg">Artisan, professionnel ou entrepreneur : joignable en un geste</h2>
-      <p>Son identité visuelle et sa carte de visite en ligne, pensée pour le téléphone : appel, devis par WhatsApp, contact à enregistrer.<span class="optional"> Rapide, accessible, sans traceur, sur son propre nom de domaine.</span></p>
-      <a class="tap-target" href="https://alexandrajardin.fr" target="_blank" rel="noopener">alexandrajardin.fr</a>
-    </div>
-  </article>
-</div></section>
-
-<!-- client 4 : ce qu'il aura à faire -->
-<section class="screen band" id="deroule"><div class="container narrow">
+<section class="screen band" id="deroule"><div class="container">
   <h2>Comment ça se passe</h2>
   <div class="method-steps">
     <div><h3>On échange</h3><p>Vous me racontez votre quotidien, gratuitement. Vous recevez un chiffrage.</p></div>
@@ -153,101 +187,75 @@
   </div>
 </div></section>
 
-<!-- client 5 : les garanties -->
-<section class="screen band" id="engagements"><div class="container narrow">
-  <h2>Ce sur quoi vous pouvez compter</h2>
-  <ul class="checks">
-    <li><b>Une réponse sous 48 h</b>, du premier échange au suivi.</li>
-    <li><b>Un projet à la fois</b>, pour tenir les délais annoncés.</li>
-    <li><b>Des sites légers et accessibles :</b> polices de l'appareil, contrastes vérifiés, navigation au clavier. Celui-ci pèse <span id="kb">~41 Ko</span> de code.</li>
-    <li><b>Votre vie privée :</b> aucun traceur ni cookie tiers.</li>
-    <li><b>Une IA maîtrisée :</b> elle propose, une personne décide. Vos données n'entraînent aucun modèle, et les données sensibles n'y passent pas.</li>
-  </ul>
-  <details class="charter">
-    <summary>Lire ma charte IA</summary>
-    <ol class="rules">
-      <li>L'IA seulement là où elle apporte quelque chose, du code classique ailleurs.</li>
-      <li>Le plus petit modèle qui suffit, et des résultats mis en cache.</li>
-      <li>Vous savez quels outils d'IA ont servi, et vous pouvez vous en passer.</li>
-    </ol>
-  </details>
-</div></section>
-
-<!-- client 6 : un seul geste -->
-<section class="screen band" id="contact"><div class="container narrow">
-  <h2>Parlons de votre projet</h2>
-  <p>Décrivez votre besoin en quelques lignes. Je réponds sous 48 h, avec une première idée de solution.</p>
-  <div class="cta-row"><a class="btn" href="mailto:aristide.bamenou@proton.me?subject=Mon%20projet">Décrire mon projet</a></div>
-  <p class="muted">aristide.bamenou@proton.me</p>
-  <p>Vous préférez passer par une plateforme ? <a href="https://www.malt.fr/profile/aristidebamenou" target="_blank" rel="noopener">Mon profil Malt</a></p>
+<section class="screen band" id="contact"><div class="container contact-card">
+  <div>
+    <h2>Parlons de votre projet</h2>
+    <p>Décrivez votre besoin en quelques lignes. Je réponds sous 48 h, avec une première idée de solution et un chiffrage, gratuitement.</p>
+    <p class="mail">aristide.bamenou@proton.me</p>
+  </div>
+  <a class="btn" href="mailto:aristide.bamenou@proton.me?subject=Mon%20projet">Décrire mon projet</a>
   <p class="switch">Vous recrutez ? <a href="#cv">Voir mon profil</a></p>
 </div></section>
 
-<!-- recruteur 1 : le profil en 10 secondes, et le CV tout de suite -->
-<section class="screen band recruiters" id="cv" data-tone="pro"><div class="container narrow">
-  <p class="kicker optional">Vous recrutez</p>
-  <h2>Développeur Fullstack</h2>
-  <dl class="facts"><dt>Profil</dt><dd><span data-xp>5</span> ans d'expérience, Paris</dd><dt>Statut</dt><dd>Ouvert aux propositions, à Paris ou en remote</dd></dl>
-  <ul class="tags" aria-label="Stack principale"><li>Ruby on Rails</li><li>PostgreSQL</li><li>Redis</li><li>Sidekiq</li><li>RSpec</li><li>API et webhooks</li><li>CI</li></ul>
-  <div class="cta-row"><a class="btn" href="cv-aristide-bamenou.pdf" target="_blank" rel="noopener">Télécharger mon CV</a></div>
-</div></section>
+<!-- Vous recrutez : l'écran vert -->
+<div class="recruiters">
 
-<!-- recruteur 2 : ce qu'il a porté en production -->
-<section class="screen band dark" id="impact" data-tone="dark"><div class="container narrow">
-  <p class="kicker live">En production chez 1001mots depuis 2021</p>
-  <h2>La plateforme que je développe</h2>
-  <ol class="flow" aria-label="Chaîne technique"><li>Aircall, Calendly</li><li>Webhooks</li><li>Rails, PostgreSQL</li><li>Sidekiq</li><li>SMS et rappels</li></ol>
-  <div class="figures">
-    <div><strong>800 000</strong><span>SMS envoyés par an</span></div>
-    <div><strong>13 000</strong><span>appels par an</span></div>
+<section class="screen band" id="cv" data-tone="pro"><div class="container">
+  <p class="kicker">Vous recrutez</p>
+  <h2>Développeur Fullstack, du besoin métier à la production</h2>
+  <p><span data-xp>5</span> ans d'expérience, Paris. Ouvert aux propositions, à Paris ou en remote.</p>
+  <ul class="stack" aria-label="Stack principale"><li>Ruby on Rails</li><li>PostgreSQL</li><li>Redis</li><li>Sidekiq</li><li>RSpec</li><li>API et webhooks</li><li>CI</li></ul>
+  <div class="cta-row">
+    <a class="btn-light" href="cv-aristide-bamenou.pdf" target="_blank" rel="noopener">Télécharger mon CV</a>
+    <a class="btn-ghost" href="https://www.linkedin.com/in/aristide-bamenou" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn-ghost" href="https://github.com/aristidebamenou" target="_blank" rel="noopener">GitHub</a>
   </div>
-  <p>J'ai intégré Aircall de zéro (webhooks, envois groupés, transcriptions), les rendez-vous Calendly avec rappels par SMS et une vingtaine de tâches Sidekiq. Environ 70 comptes l'utilisent.</p>
 </div></section>
 
-<!-- recruteur 3 -->
-<section class="screen band recruiters" id="parcours-pro" data-tone="pro"><div class="container narrow">
-  <h2>Mon parcours</h2>
+<section class="screen band" id="parcours-pro" data-tone="pro"><div class="container">
+  <h2 class="vh">Mon parcours</h2>
+  <h3 class="kicker">Expériences</h3>
   <ul class="timeline">
     <li><time>2021 à auj.</time><span><b>1001mots</b>, développeur fullstack Rails, en alternance puis en CDI.</span></li>
     <li><time>2020</time><span><b>C-Ways</b>, alternance, Python et Flask.</span></li>
     <li><time>2019 à 2020</time><span><b>Cour des comptes</b>, alternance, Django, Angular et Docker.</span></li>
+  </ul>
+  <h3 class="kicker">Formation</h3>
+  <ul class="timeline">
     <li><time>2020 à 2022</time><span><b>ESGI</b>, master Architecture des logiciels.</span></li>
   </ul>
 </div></section>
 
-<!-- recruteur 4 : ce qui le distingue -->
-<section class="screen band recruiters" id="methode-dev" data-tone="pro"><div class="container narrow">
+<section class="screen band" id="methode-dev" data-tone="pro"><div class="container">
   <h2>Ma façon de travailler</h2>
   <h3>Qualité</h3>
   <p>Tests RSpec, code relu, déploiement en intégration continue, à partir des besoins de l'équipe terrain.</p>
   <h3>En ce moment</h3>
   <p>Je pars de scénarios Gherkin écrits en français (BDD). Claude Code travaille ensuite dans un cadre que j'ai construit : skills, commandes et garde-fous, de la spécification à la revue.</p>
   <h3>Aussi</h3>
-  <ul class="tags" aria-label="Autres technologies"><li>Python, Django, Flask</li><li>JavaScript, TypeScript</li><li>React, Angular</li><li>Astro, Tailwind CSS</li></ul>
+  <ul class="stack" aria-label="Autres technologies"><li>Python, Django, Flask</li><li>JavaScript, TypeScript</li><li>React, Angular</li><li>Astro, Tailwind CSS</li></ul>
 </div></section>
 
-<!-- recruteur 5 -->
-<section class="screen band recruiters" id="recrutement" data-tone="pro"><div class="container narrow">
+<section class="screen band" id="recrutement" data-tone="pro"><div class="container">
   <h2>Me contacter</h2>
   <p>Vous avez une proposition, à Paris ou en remote ? Écrivez-moi : aristide.bamenou@proton.me</p>
-  <div class="cta-row"><a class="btn" href="cv-aristide-bamenou.pdf" target="_blank" rel="noopener">Télécharger mon CV</a><a class="tap-target" href="mailto:aristide.bamenou@proton.me?subject=Candidature">M'écrire</a></div>
-  <div class="recruiters-links">
-    <a class="btn-outline" href="https://www.linkedin.com/in/aristide-bamenou" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn-outline" href="https://github.com/aristidebamenou" target="_blank" rel="noopener">GitHub</a>
-    <a class="btn-outline" href="https://www.malt.fr/profile/aristidebamenou" target="_blank" rel="noopener">Malt</a>
+  <div class="cta-row">
+    <a class="btn-light" href="mailto:aristide.bamenou@proton.me?subject=Candidature">M'écrire</a>
+    <a class="btn-ghost" href="https://www.malt.fr/profile/aristidebamenou" target="_blank" rel="noopener">Malt</a>
   </div>
   <p class="switch">Vous avez un projet ? <a href="#besoin">Voir mes offres</a></p>
 </div></section>
+
+</div>
 </main>
 
-<!-- boutons du parcours, montrés par le script -->
 <nav class="story-nav" aria-label="Avancer dans le parcours">
   <button type="button" class="btn-ghost" id="prev">Précédent</button>
   <button type="button" class="btn" id="next">Suivant</button>
 </nav>
 
-<footer class="band site-footer"><div class="container">Aristide B. · Développeur Fullstack · Paris</div></footer>
+<footer class="site-footer"><div class="container"><span>Aristide B. · Développeur Fullstack · Paris</span><span class="mono">3 polices, 62 Ko · aucun traceur</span></div></footer>
 
-<script src="js/parcours.js?v=2026-12-13-2"></script>
+<script src="js/parcours.js?v=2026-12-15"></script>
 </body>
 </html>

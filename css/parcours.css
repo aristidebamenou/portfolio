@@ -1,116 +1,72 @@
-/* Parcours en écrans, comme des stories : le script pose .stories sur body. Un écran visible à la fois.
-   Sans JavaScript, ces règles ne s'appliquent pas et les écrans se lisent à la suite. */
+/* Stories sur téléphone : le script pose .stories sur body sous 640 px. Un écran visible à la fois.
+   Sans JavaScript, ou dès 640 px, ces règles ne s'appliquent pas et la page défile. */
 .segments, .story-nav { display: none; }
-.stories { --top: calc(68px + env(safe-area-inset-top, 0px)); --bottom: calc(76px + env(safe-area-inset-bottom, 0px)); height: 100vh; height: 100dvh; overflow: hidden; }
-.stories .site-footer { display: none; }
+.stories { --top: calc(2 * var(--space-3) + 44px + env(safe-area-inset-top, 0px)); --bottom: calc(2 * var(--space-3) + 48px + env(safe-area-inset-bottom, 0px)); height: 100vh; height: 100dvh; overflow: hidden; }
+.stories :is(.site-footer, .group-head) { display: none; }
+.stories :is(.group, .recruiters) { padding: 0; background: none; }
 
 /* Barres du haut et du bas : leur couleur suit le ton de l'écran */
-.stories .site-header, .stories .story-nav { position: fixed; left: 0; right: 0; z-index: 3; display: flex; align-items: center; gap: var(--space-4); padding-inline: max(5vw, var(--space-4)); color: var(--color-text); }
-.stories .site-header { top: 0; flex-wrap: nowrap; padding-top: calc(var(--space-3) + env(safe-area-inset-top, 0px)); border: 0; }
-.stories .brand { color: inherit; }
+.stories :is(.site-header, .story-nav) { position: fixed; left: 0; right: 0; z-index: 3; display: flex; align-items: center; gap: var(--space-3); padding-inline: var(--space-4); color: var(--color-text); background: none; border: 0; }
+.stories .site-header { top: 0; padding-top: calc(var(--space-3) + env(safe-area-inset-top, 0px)); }
+.stories .brand { color: inherit; margin-right: 0; }
 .stories .story-nav { bottom: 0; justify-content: space-between; padding-block: var(--space-3) calc(var(--space-3) + env(safe-area-inset-bottom, 0px)); }
 [data-tone=dark] :is(.site-header, .story-nav) { color: var(--color-panel-text); }
 [data-tone=pro] :is(.site-header, .story-nav) { color: var(--color-pro-text); }
-.at-home .story-nav, .at-home .segments { visibility: hidden; }
-.stories .lang { margin-left: 0; }
+.at-home :is(.story-nav, .segments) { visibility: hidden; }
 
-/* Contact, toujours à portée */
-.top-contact { display: none; }
-.stories .top-contact { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-3); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-on-accent); font-size: var(--text-sm); font-weight: 650; text-decoration: none; }
-.stories .top-contact:hover { filter: brightness(1.05); }
+/* Sur l'écran de contact, Contact est masqué mais garde sa place */
+.stories #top-contact[aria-current] { visibility: hidden; }
 
-/* Sur l'écran de contact, masqué mais à sa place : la barre ne bouge pas */
-.stories .top-contact[aria-current] { visibility: hidden; }
+/* Segments : celui en cours en encre (la couleur du texte), les autres estompés */
+.stories .segments { display: flex; flex: 1; gap: var(--space-1); }
+.segments button { flex: 1; display: flex; align-items: center; height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.segments button::before { content: ""; flex: 1; height: 4px; border-radius: var(--radius-pill); background: currentColor; opacity: .2; transition: opacity .2s; }
+.segments .done::before { opacity: .5; }
+.segments [aria-current]::before { opacity: 1; }
 
-/* Segments de progression : un par écran du parcours choisi */
-.stories .segments { display: flex; flex: 1; gap: var(--space-1); margin-left: auto; max-width: 480px; }
-.segments button { flex: 1; height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; position: relative; }
-.segments button::before { content: ""; position: absolute; inset: 20px 0; border-radius: 2px; background: currentColor; opacity: .25; transition: opacity .2s; }
-.segments .done::before { opacity: .8; }
-.segments [aria-current]::before { opacity: 1; background: var(--color-accent); }
-
-/* Boutons Précédent et Suivant */
-.story-nav button { min-height: 48px; padding: 0 var(--space-6); border-radius: var(--radius-pill); font: inherit; font-weight: 650; cursor: pointer; }
-.story-nav .btn { border: 0; margin-left: auto; }
+/* Précédent en contour, Suivant en orange plein */
+.story-nav button { min-width: 128px; }
+.story-nav .btn { margin-left: auto; }
 .story-nav [hidden] { display: none; }
-.btn-ghost { border: 1px solid currentColor; background: none; color: inherit; }
-:is(.segments, .story-nav) button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-
-@media (hover: hover) {
-  .story-nav button:active { transform: scale(.97); }
-}
 
 /* Les écrans : plein format, un seul visible */
-.stories .screen { position: fixed; inset: 0; display: flex; flex-direction: column; padding: var(--top) max(5vw, var(--space-4)) var(--bottom); overflow-y: auto; touch-action: pan-y; visibility: hidden; background-color: var(--color-bg); }
-.stories .screen.dark { background-color: var(--color-panel); }
-.stories .screen.recruiters { background-color: var(--color-pro); }
+.stories .screen { position: fixed; inset: 0; display: flex; flex-direction: column; padding: var(--top) var(--space-4) var(--bottom); overflow-y: auto; touch-action: pan-y; visibility: hidden; background: var(--color-bg); color: var(--color-text); }
 .stories .screen > .container { margin-block: auto; width: 100%; }
 .stories .screen.is-in { visibility: visible; z-index: 1; }
 .stories .screen.is-out { visibility: visible; }
+.stories [data-tone=pro] { background: var(--color-pro); color: var(--color-pro-text); }
+.stories #impact { background: var(--color-panel); }
 
-/* Sur téléphone, tout se resserre pour tenir dans l'écran */
-.stories .showcase-media { padding: var(--space-4); }
+/* Cartes et panneaux : sur un écran entier, leur cadre ne sert plus */
+.stories :is(.card, .panels, #contact) > .container { padding: 0; border: 0; background: none; height: auto; }
+.stories .panel { padding: 0; background: none; }
+.stories .panels > .container { gap: var(--space-7); }
+.stories .brandboard { border-radius: var(--radius-md); padding: var(--space-4); }
 .stories .board-shot img { max-height: 30vh; max-height: 30dvh; width: auto; }
+.stories .showcase-body { padding: var(--space-5) 0 0; }
 
 /* L'accueil n'a pas de boutons en bas : il récupère leur place */
 .stories #accueil { padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px)); }
-.stories #accueil .identity { margin-bottom: var(--space-5); }
 
-/* Accueil sur la plupart des téléphones */
-
-@media (max-height: 820px) {
-  .stories #accueil .lead { font-size: var(--text-base); }
-  .stories #accueil .entries { gap: var(--space-3); margin-top: var(--space-5); }
-  .stories #accueil .entry { gap: var(--space-1); padding: var(--space-4); }
-  .stories #accueil .entry b { font-size: var(--text-lg); }
-  .stories #accueil .identity img { width: 100px; height: 100px; }
-}
+/* Téléphones courts : l'essentiel d'abord */
 
 @media (max-height: 720px) {
-  .stories { --text-h1: 30px; --text-h2: 24px; --text-stat: 30px; }
-  .stories .identity { margin-bottom: var(--space-2); }
-  .stories .identity img { width: 64px; height: 64px; }
-  .stories .lead { font-size: var(--text-base); }
-  .stories :is(.checks, .rules, .timeline, .method-steps p, .screen p) { font-size: var(--text-sm); }
-  .stories .board-shot img { max-height: 24vh; max-height: 24dvh; }
-  .stories #accueil .lead { font-size: var(--text-sm); }
-  .stories #accueil .identity img { width: 84px; height: 84px; }
-}
-
-/* Téléphones étroits et courts */
-
-@media (max-height: 720px) and (max-width: 380px) {
-  .stories #accueil h1 { font-size: 24px; }
-  .stories #accueil .lead { margin-top: var(--space-3); }
-  .stories #accueil .identity img { width: 76px; height: 76px; }
   .stories .optional { display: none; }
-  .stories .choices { gap: var(--space-2); margin-top: var(--space-4); }
-  .stories .choices .entry { gap: 2px; padding: var(--space-3) var(--space-4); }
+  .stories .photo { width: 64px; height: 64px; }
+  .stories .lead { font-size: var(--text-base); line-height: var(--leading); }
+  .stories :is(.entries, .choices) { gap: var(--space-2); margin-top: var(--space-4); }
+  .stories :is(.entries, .choices) .entry { gap: var(--space-1); padding: var(--space-3) var(--space-4); }
+  .stories .compare { margin-top: var(--space-4); }
+  .stories .flow { margin-top: var(--space-4); }
+  .stories .method-steps { gap: var(--space-4); }
 }
-
-/* Petits téléphones (iPhone SE) */
 
 @media (max-height: 600px) {
-  .stories { --top: calc(52px + env(safe-area-inset-top, 0px)); --bottom: calc(64px + env(safe-area-inset-bottom, 0px)); --text-h2: 22px; --space-5: 14px; font-size: var(--text-md); }
-  .stories .site-header { padding-top: calc(var(--space-2) + env(safe-area-inset-top, 0px)); }
-  .stories .story-nav { padding-block: var(--space-2) calc(var(--space-2) + env(safe-area-inset-bottom, 0px)); }
-  .story-nav button { min-height: 44px; }
-  .stories :is(.offer, .showcase-body) { padding: var(--space-4); }
+  .stories { --top: calc(2 * var(--space-2) + 44px + env(safe-area-inset-top, 0px)); --bottom: calc(2 * var(--space-2) + 44px + env(safe-area-inset-bottom, 0px)); }
+  .stories :is(.site-header, .story-nav) { padding-block: var(--space-2); }
+  .stories .story-nav button { min-height: 44px; }
+  .stories #accueil .entry span { display: none; }
   .stories .board-shot img { max-height: 20vh; max-height: 20dvh; }
-  .stories .optional { display: none; }
-  .stories :is(.choices, #accueil) .entry span { font-size: var(--text-xs); }
-  .stories #accueil .identity img { width: 68px; height: 68px; }
-  .stories .flow { margin: var(--space-3) 0; }
-  .stories .checks li { margin-bottom: var(--space-1); }
-  /* La carte entière reste le lien : son libellé d'action s'efface */
-  .stories #accueil .entry i { display: none; }
-  .stories .choices .entry b { font-size: var(--text-md); }
-  .stories .compare ul { font-size: var(--text-xs); }
-  .stories .compare li + li { margin-top: var(--space-1); }
-  .stories .facts { margin-top: var(--space-3); padding-top: var(--space-3); }
-  .stories .timeline li { padding: var(--space-2) 0; line-height: 1.45; }
-  .stories .recruiters h3:not(:first-child) { margin-top: var(--space-3); }
-  .stories .tags li { padding: 2px var(--space-2); }
 }
 
 /* Mouvements : l'écran glisse dans le sens de la marche */
@@ -122,18 +78,16 @@
   .stories .screen.is-in > .container > * { animation: rise .5s cubic-bezier(.23, 1, .32, 1) both; }
   .stories .screen.is-in > .container > :nth-child(2) { animation-delay: 40ms; }
   .stories .screen.is-in > .container > :nth-child(3) { animation-delay: 80ms; }
-  .stories .screen.is-in > .container > :nth-child(4) { animation-delay: 120ms; }
-  .stories .screen.is-in > .container > :nth-child(5) { animation-delay: 160ms; }
-  .stories .screen.is-in > .container > :nth-child(n+6) { animation-delay: 200ms; }
+  .stories .screen.is-in > .container > :nth-child(n+4) { animation-delay: 120ms; }
   .live::before { animation: pulse 2.4s cubic-bezier(.23, 1, .32, 1) infinite; }
 }
 
 @keyframes enter {
-  from { opacity: 0; transform: translateX(var(--space-6)); }
+  from { opacity: 0; transform: translateX(var(--space-5)); }
 }
 
 @keyframes enter-back {
-  from { opacity: 0; transform: translateX(calc(-1 * var(--space-6))); }
+  from { opacity: 0; transform: translateX(calc(-1 * var(--space-5))); }
 }
 
 @keyframes leave {
@@ -145,7 +99,7 @@
 }
 
 @keyframes pulse {
-  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 70%, transparent); }
+  from { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 60%, transparent); }
   to { box-shadow: 0 0 0 8px transparent; }
 }
 
