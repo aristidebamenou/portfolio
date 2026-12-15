@@ -146,8 +146,10 @@ a:not([class]):focus-visible { border-radius: var(--radius-sm); }
 .recruiters h3:not(.kicker) { margin-top: var(--space-5); }
 .recruiters h3.kicker { margin-top: var(--space-6); }
 .recruiters h3.kicker:first-of-type { margin-top: 0; }
-.stack { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: var(--space-4) 0 0; padding: 0; list-style: none; font: 500 var(--text-xs)/1.8 var(--font-mono); }
-.stack li:not(:last-child)::after { content: " ·"; }
+.stack { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-5) 0 0; padding: 0; list-style: none; font: 500 var(--text-xs)/1.5 var(--font-mono); }
+.stack li { padding: var(--space-1) var(--space-3); border: 1px solid var(--color-pro-line); border-radius: var(--radius-pill); }
+.recruiters .facts { border-color: var(--color-pro-line); }
+.recruiters .facts dt { color: var(--color-pro-muted); }
 .recruiters .cta-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .recruiters .cta-row > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }
 .timeline { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-pro-line); }
