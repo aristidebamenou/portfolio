@@ -27,6 +27,8 @@ function go(p,n,dir,focus){
 const fwd=()=>{if(path&&!next.hidden)go(path,i+1,1,1)};
 const back=()=>{if(!path)return;i>0?go(path,i-1,-1,1):go(null,-1,-1,1)};
 const open=id=>{if(id=='accueil')return go(null,-1,-1,1);for(const p of path&&P[path].includes(id)?[path]:Object.keys(P)){const k=P[p].indexOf(id);if(k>=0)return go(p,k,k<i&&p==path?-1:1,1)}};
+// Sur ordinateur (souris, écran large), la page défile comme d'habitude ; les écrans sont pour le tactile
+if(matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)').matches){b.classList.add('scroll');new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){count($('impact'));o.disconnect()}}).observe($('impact'))}else{
 b.classList.add('stories');
 next.onclick=fwd;prev.onclick=back;
 seg.onclick=e=>{const k=e.target.dataset.k;if(k!=null)go(path,+k,+k<i?-1:1,1)};
@@ -37,7 +39,7 @@ let x0,y0;
 $('parcours').addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});
 $('parcours').addEventListener('pointerup',e=>{const dx=e.clientX-x0,dy=e.clientY-y0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){swiped=1;setTimeout(()=>swiped=0,50);dx<0?fwd():back()}});
 d.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key=='ArrowRight'||e.key=='PageDown'){e.preventDefault();fwd()}else if(e.key=='ArrowLeft'||e.key=='PageUp'){e.preventDefault();back()}else if(e.key=='Escape')go(null,-1,-1,1)});
-const h=location.hash.slice(1);h&&$(h)&&h!='accueil'?open(h):go(null,-1,0);
+const h=location.hash.slice(1);h&&$(h)&&h!='accueil'?open(h):go(null,-1,0);}
 // Poids réel du code de la page (HTML, CSS et script), affiché dans les engagements
 const kb=$('kb');
 addEventListener('load',()=>{try{const p=performance,n=p.getEntriesByType('navigation')[0].decodedBodySize+p.getEntriesByType('resource').filter(r=>/\.(css|js)(\?|$)/.test(r.name)).reduce((t,r)=>t+r.decodedBodySize,0);if(kb&&n)kb.textContent=Math.round(n/1024)+(en?' KB':' Ko')}catch(e){}});

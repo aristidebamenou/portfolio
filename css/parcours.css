@@ -16,8 +16,11 @@
 
 /* Contact, toujours à portée */
 .top-contact { display: none; }
-.stories .top-contact { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-3); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-on-accent); font-size: var(--text-sm); font-weight: 650; text-decoration: none; }
-.stories .top-contact:hover { filter: brightness(1.05); }
+:is(.stories, .scroll) .top-contact { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-3); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-on-accent); font-size: var(--text-sm); font-weight: 650; text-decoration: none; }
+:is(.stories, .scroll) .top-contact:hover { filter: brightness(1.05); }
+
+/* Sur ordinateur, la page défile : l'en-tête reste en haut */
+.scroll .site-header { position: sticky; top: 0; z-index: 3; background: color-mix(in srgb, var(--color-bg) 92%, transparent); backdrop-filter: blur(8px); }
 
 /* Sur l'écran de contact, masqué mais à sa place : la barre ne bouge pas */
 .stories .top-contact[aria-current] { visibility: hidden; }
