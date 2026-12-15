@@ -38,6 +38,7 @@
 .stories .screen.is-out { visibility: visible; }
 .stories [data-tone=pro] { background: var(--color-pro); color: var(--color-pro-text); }
 .stories #impact { background: var(--color-panel); }
+.stories #impact .live { color: var(--color-panel-link); }
 
 /* Cartes et panneaux : sur un écran entier, leur cadre ne sert plus */
 .stories :is(.card, .panels, #contact) > .container { padding: 0; border: 0; background: none; height: auto; }

@@ -87,6 +87,7 @@ a:not([class]):focus-visible { border-radius: var(--radius-sm); }
 
 /* Panneaux sombres des chiffres */
 .panels > .container { display: grid; gap: var(--space-block); height: 100%; }
+.panels .live { grid-column: 1 / -1; margin: 0; }
 .panel { display: flex; flex-direction: column; padding: var(--space-5); border-radius: var(--radius-md); background: var(--color-panel); color: var(--color-panel-text); }
 .panel .kicker { color: var(--color-panel-link); }
 .panel p { font-size: var(--text-sm); line-height: 1.6; color: var(--color-panel-muted); }
