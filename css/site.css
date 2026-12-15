@@ -134,6 +134,7 @@ a:not([class]):focus-visible { border-radius: var(--radius-sm); }
 .contact-card { display: grid; gap: var(--space-5); align-items: center; padding: var(--space-6) var(--space-5); }
 .contact-card p { color: var(--color-muted); }
 .mail { font-size: var(--text-sm); margin: 0; color: var(--color-text) !important; }
+.recruiters .mail { color: var(--color-pro-text) !important; }
 .contact-card .btn { justify-self: start; }
 .contact-card .switch { margin: 0; }
 
