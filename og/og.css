@@ -1,0 +1,12 @@
+/* Image de partage 1200 × 630, rendue par og/build.js avec les polices du site */
+@import url("../css/tokens.css");
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { width: 1200px; height: 630px; overflow: hidden; display: grid; grid-template-rows: 1fr auto; background: var(--ink-100); color: var(--ink-900); font-family: var(--font-body); color-scheme: light; }
+main { display: grid; grid-template-columns: 1fr 288px; gap: var(--space-7); align-items: center; padding: 0 var(--space-8); }
+h1 { margin: 0; font: 700 var(--text-6xl)/1 var(--font-title); letter-spacing: -.02em; }
+h1 i { font-style: normal; color: var(--orange-500); }
+.role { margin: var(--space-5) 0 0; font-size: var(--text-2xl); font-weight: 600; color: var(--ink-600); }
+.offers { margin: var(--space-6) 0 0; font: 500 var(--text-lg)/1.4 var(--font-mono); color: var(--green-500); }
+img { width: 288px; height: 288px; border-radius: var(--radius-lg); object-fit: cover; display: block; }
+footer { padding: var(--space-6) var(--space-8); background: var(--ink-900); color: var(--ink-100); font-size: var(--text-xl); }
