@@ -7,14 +7,15 @@ En ligne : https://aristidebamenou.github.io/portfolio/
 ## Principes
 
 - Une seule page statique, en HTML et CSS, sans framework ni étape de build.
-- Un parcours en écrans, comme des stories : rien à faire défiler, un message par écran, Contact toujours visible.
+- Sur ordinateur (dès 640 px) : une page qui défile, avec une navigation par ancres (Réalisations, Offres, Vous recrutez, EN, Contact).
+- Sur téléphone (sous 640 px) : un parcours en écrans, comme des stories, un message par écran, Contact toujours visible. Sans JavaScript, la page défile à toutes les tailles.
   - Client, 6 écrans : son besoin (au choix parmi quatre : gagner du temps, être trouvé en ligne, faire évoluer un outil, avoir une image pro), la réponse, la preuve, le déroulé, les engagements, le contact. La réponse et la preuve suivent le besoin choisi.
   - Recruteur, 5 écrans : le profil et le CV, l'impact en production, le parcours, la façon de travailler, le contact.
 - Deux langues : le français à la racine, l'anglais dans `en/`. Les deux pages ont les mêmes écrans et les mêmes identifiants, et partagent les CSS et le script.
 - Moins de 50 Ko de code, images à part.
-- Aucun traceur, aucun cookie, aucune police téléchargée.
+- Aucun traceur, aucun cookie, aucun service tiers. Trois polices hébergées avec le site (`fonts/`, 62 Ko, licence OFL).
 - Mode sombre automatique, contrastes WCAG AA, page lisible sans JavaScript.
-- Identité « Structure claire, lumière vivante » : fond crème quadrillé, texte encre, liens en vert écorce, accent orange. Titres en serif et étiquettes en police à chasse fixe, prises parmi les polices de l'appareil.
+- Identité « Structure claire, lumière vivante » : fond crème uni, texte encre, vert pour les liens et les étiquettes, orange seulement pour le point du nom, le point final des titres et les boutons d'action. Titres en Fraunces 700, texte en Instrument Sans, étiquettes, dates et chiffres en IBM Plex Mono 500.
 
 ## Aperçu local
 
@@ -22,7 +23,7 @@ En ligne : https://aristidebamenou.github.io/portfolio/
 python3 -m http.server 8000
 ```
 
-Puis ouvrir http://localhost:8000. Pour avancer : toucher la droite de l'écran, balayer, le bouton Suivant ou la flèche droite ; Échap revient à l'accueil. Un écran s'ouvre directement par son adresse, par exemple `#cv` ou `#besoin`. Si vous ouvrez `index.html` directement depuis le disque, les feuilles CSS risquent de ne pas se charger.
+Puis ouvrir http://localhost:8000. Les stories ne s'affichent que sous 640 px de large (réduisez la fenêtre ou passez en vue téléphone). Pour avancer : toucher la droite de l'écran, balayer, le bouton Suivant ou la flèche droite ; Échap revient à l'accueil. Un écran s'ouvre directement par son adresse, par exemple `#cv` ou `#besoin`. Si vous ouvrez `index.html` directement depuis le disque, les feuilles CSS risquent de ne pas se charger.
 
 ## Fichiers
 
@@ -30,14 +31,17 @@ Puis ouvrir http://localhost:8000. Pour avancer : toucher la droite de l'écran,
 - `js/parcours.js` : le script du parcours, commun aux deux langues (les écrans de chaque chemin sont listés dans l'objet `P` : `outil`, `site`, `suivi`, `identite`, `recrutement`).
 - `cv/` : les sources du CV (`cv-fr.html`, `cv-en.html`, `cv.css`). Après une modification, `node cv/build.js` régénère `cv-aristide-bamenou.pdf` et `cv-aristide-bamenou-en.pdf` à la racine (Playwright requis).
 - Les années d'expérience du site (balises `data-xp`) se calculent depuis mars 2021, à chaque visite. Celles des CV sont écrites à la main.
-- `css/tokens.css` : les valeurs de la charte (couleurs, tailles de texte, espacements, rayons).
-- `css/site.css` : la mise en page, conçue d'abord pour le téléphone ; c'est aussi la page lue à la suite sans JavaScript.
-- `css/parcours.css` : le mode écrans (segments, boutons Précédent et Suivant, transitions).
+- `css/tokens.css` : les polices et les valeurs de la charte (gammes de couleurs, rôles en `light-dark()`, tailles de texte en pixels entiers par paliers, espacements, rayons, ombres). Aucune valeur en dur ailleurs.
+- `fonts/` : les trois polices en woff2, sous-ensemble latin, avec leurs licences.
+- `og/` : la source des images de partage (`og-fr.html`, `og-en.html`). `node og/build.js` régénère `og-image.png` et `og-image-en.png` (Playwright requis).
+- `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` : le point orange sur carré encre.
+- `css/site.css` : la mise en page, conçue d'abord pour le téléphone, puis la page d'ordinateur dès 640 px ; c'est aussi la page lue à la suite sans JavaScript.
+- `css/parcours.css` : le mode stories du téléphone (segments, boutons Précédent et Suivant, transitions).
 - `aristide.webp`, `wattsup-site.avif`, `og-image.png` : les images.
 
 ## Mise en ligne
 
-Chaque push sur `main` publie le site sur GitHub Pages en 1 à 2 minutes, via `.github/workflows/static.yml`. Le workflow ne publie que `index.html`, les dossiers `css/`, `js/` et `en/`, les images de la racine (`.webp`, `.avif`, `.png`) et les CV (`.pdf`). Tout nouveau fichier du site doit être ajouté à son étape « Prepare site files ».
+Chaque push sur `main` publie le site sur GitHub Pages en 1 à 2 minutes, via `.github/workflows/static.yml`. Le workflow ne publie que `index.html`, les dossiers `css/`, `js/`, `en/` et `fonts/`, les images de la racine (`.webp`, `.avif`, `.png`, `.svg`) et les CV (`.pdf`). Tout nouveau fichier du site doit être ajouté à son étape « Prepare site files ».
 
 Pour vérifier le poids du code d'une page :
 
