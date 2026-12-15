@@ -28,7 +28,7 @@
 
 /* Précédent en contour, Suivant en orange plein */
 .story-nav button { min-width: 128px; }
-.story-nav .btn { margin-left: auto; }
+#next { margin-left: auto; }
 .story-nav [hidden] { display: none; }
 
 /* Les écrans : plein format, un seul visible */
@@ -37,7 +37,7 @@
 .stories .screen.is-in { visibility: visible; z-index: 1; }
 .stories .screen.is-out { visibility: visible; }
 .stories [data-tone=pro] { background: var(--color-pro); color: var(--color-pro-text); }
-.stories #impact { background: var(--color-panel); }
+.stories #impact { background: var(--color-panel); color: var(--color-panel-text); }
 .stories #impact .live { color: var(--color-panel-link); }
 
 /* Cartes et panneaux : sur un écran entier, leur cadre ne sert plus */
@@ -63,6 +63,14 @@
   .stories .compare { margin-top: var(--space-4); }
   .stories .flow { margin-top: var(--space-4); }
   .stories .method-steps { gap: var(--space-4); }
+}
+
+@media (max-height: 900px) {
+  .stories #cas .optional { display: none; }
+}
+
+@media (max-height: 700px) {
+  .stories .board-shot img { max-height: 22vh; max-height: 22dvh; }
 }
 
 @media (max-height: 600px) {

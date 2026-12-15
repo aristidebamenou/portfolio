@@ -214,3 +214,9 @@ a:not([class]):focus-visible { border-radius: var(--radius-sm); }
 @keyframes lift {
   to { box-shadow: var(--shadow-2); border-color: transparent; }
 }
+
+/* Appels à l'action */
+.group-cta { margin-top: var(--space-7); }
+.story-cta, .stories :is(.group-cta, .to-contact) { display: none; }
+.stories .story-cta { display: block; margin: var(--space-5) 0 0; }
+.panels .story-cta { grid-column: 1 / -1; }
