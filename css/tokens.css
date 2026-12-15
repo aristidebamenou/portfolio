@@ -1,76 +1,101 @@
-/* Tokens de la charte « Structure claire, lumière vivante ». Aucune couleur en dur ailleurs.
-   L'orange ne sert jamais pour du texte sur la crème : boutons, points et accents seulement. */
-:root[data-theme=light] { color-scheme: light; }
-:root[data-theme=dark] { color-scheme: dark; }
+/* Charte « Structure claire, lumière vivante ». Aucune valeur en dur ailleurs.
+   Orange : point du nom, point des H1, boutons d'action. Jamais du texte. */
+@font-face { font-family: "Fraunces"; src: url("../fonts/fraunces-700-latin.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("../fonts/instrument-sans-wght-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../fonts/ibm-plex-mono-500-latin.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 
 :root {
   color-scheme: light dark;
 
-  /* Base : crème le jour, encre la nuit */
-  --color-bg: light-dark(#FFF1DE, #2B2118);
-  --color-text: light-dark(#2B2118, #FFF1DE);
-  --color-muted: light-dark(#6A5A49, #CDBFAE);
-  --color-line: light-dark(#EAD7BC, #4A3B2D);
-  --color-card: light-dark(#FFF8EE, #362A1F);
-  --color-accent: #E8833A;
-  --color-on-accent: #2B2118;
-  --color-link: light-dark(#4F7247, #A8C3A0);
-  --color-label: light-dark(#4F7247, #A8C3A0);
-  --color-grid: light-dark(rgb(168 195 160 / .3), rgb(168 195 160 / .07));
+  /* Gammes */
+  --ink-50: #FFF8EE; --ink-100: #FFF1DE; --ink-200: #EAD7BC; --ink-300: #CDBFAE; --ink-400: #A4937F; --ink-500: #7B6C5B; --ink-600: #6A5A49; --ink-700: #4A3B2D; --ink-800: #362A1F; --ink-900: #2B2118; --ink-950: #1F1811;
+  --green-100: #E3EDDF; --green-200: #C9DBC2; --green-300: #A8C3A0; --green-400: #80A276; --green-500: #4F7247; --green-600: #3D5E36; --green-700: #2E4C29; --green-800: #203A1D; --green-900: #152A13;
+  --orange-100: #FFE7D1; --orange-200: #FCD1AB; --orange-300: #F7B782; --orange-400: #F19C5B; --orange-500: #E8833A; --orange-600: #C76223; --orange-700: #A04B1C; --orange-800: #7B3514; --orange-900: #59230D;
+  --ocre-100: #FCF2BF; --ocre-200: #F7E192; --ocre-300: #EFCC61; --ocre-400: #E5B12E; --ocre-500: #CA9116; --ocre-600: #A36F14; --ocre-700: #7C5013; --ocre-800: #5C390F; --ocre-900: #41270B;
+  --red-100: #FDE6E2; --red-200: #F9C4BE; --red-300: #EE9890; --red-400: #DF6B62; --red-500: #CC3B33; --red-600: #AE2D29; --red-700: #8E1F1F; --red-800: #6E1719; --red-900: #511014;
 
-  /* Écran des chiffres et pied de page */
-  --color-panel: light-dark(#2B2118, #1F1811);
-  --color-panel-text: #FFF1DE;
-  --color-panel-muted: #CDBFAE;
-  --color-panel-line: #4A3B2D;
-  --color-panel-link: #A8C3A0;
-
-  /* Parcours recruteur */
-  --color-pro: #4F7247;
-  --color-pro-text: #FFF1DE;
-  --color-pro-muted: #E3EDDF;
-  --color-pro-link: #FFF1DE;
+  /* Rôles, light-dark(clair, sombre) */
+  --color-bg: light-dark(var(--ink-100), var(--ink-900));
+  --color-card: light-dark(var(--ink-50), var(--ink-800));
+  --color-line: light-dark(var(--ink-200), var(--ink-700));
+  --color-text: light-dark(var(--ink-900), var(--ink-100));
+  --color-muted: light-dark(var(--ink-600), var(--ink-300));
+  --color-faint: light-dark(var(--ink-500), var(--ink-400));
+  --color-link: light-dark(var(--green-500), var(--green-300));
+  --color-link-hover: light-dark(var(--green-700), var(--green-200));
+  --color-accent: var(--orange-500);
+  --color-accent-hover: var(--orange-400);
+  --color-on-accent: var(--ink-900);
+  --color-panel: light-dark(var(--ink-900), var(--ink-950));
+  --color-panel-text: var(--ink-100);
+  --color-panel-muted: var(--ink-300);
+  --color-panel-line: var(--ink-700);
+  --color-panel-link: var(--green-300);
+  --color-pro: var(--green-500);
+  --color-pro-text: var(--ink-100);
+  --color-pro-muted: var(--green-100);
   --color-pro-line: #6B8A63;
-  --color-pro-edge: #E3EDDF;
+  --color-success-bg: light-dark(var(--green-100), var(--green-900));
+  --color-success-line: light-dark(var(--green-200), var(--green-700));
+  --color-success-text: light-dark(var(--green-800), var(--green-100));
+  --color-warning-bg: light-dark(var(--ocre-100), var(--ocre-900));
+  --color-warning-line: light-dark(var(--ocre-300), var(--ocre-700));
+  --color-warning-text: light-dark(var(--ocre-800), var(--ocre-100));
+  --color-danger-bg: light-dark(var(--red-100), var(--red-900));
+  --color-danger-line: light-dark(var(--red-300), var(--red-700));
+  --color-danger-text: light-dark(var(--red-800), var(--red-100));
+  --color-danger: light-dark(var(--red-700), var(--red-300));
 
-  /* Couleur de fond du logo Watt's Up (charte de la cliente) */
+  /* Charte de la cliente Watt's Up, montrée telle quelle dans son bloc */
   --color-wattsup-bg: #F5F4DC;
   --color-wattsup-edge: #D8D3B4;
+  --color-wattsup-ink: #1C1C1A;
+  --color-wattsup-muted: #6B665C;
 
-  /* Polices de l'appareil : rien n'est téléchargé */
-  --font-body: "Instrument Sans", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-title: Fraunces, Charter, "Bitstream Charter", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  /* 3 polices hébergées, sous-ensemble latin */
+  --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-title: Fraunces, Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  /* Échelle de texte */
-  --text-xs: 13.5px;
-  --text-sm: 14.5px;
-  --text-md: 15.5px;
-  --text-base: 16.5px;
-  --text-lg: 18.5px;
-  --text-xl: 22px;
-  --text-stat: clamp(30px, 4vw, 44px);
-  --text-h2: clamp(26px, 3vw, 32px);
-  --text-h1: clamp(32px, 4.6vw, 50px);
+  /* Texte : pixels entiers */
+  --text-xs: 13px; --text-sm: 14px; --text-md: 16px; --text-base: 17px; --text-lg: 20px; --text-xl: 24px;
+  --text-2xl: 30px; --text-3xl: 36px; --text-4xl: 48px; --text-5xl: 60px; --text-6xl: 72px;
+  --leading: 28px;
+  --text-display: var(--text-4xl);
+  --text-h1: var(--text-2xl);
+  --text-h2: var(--text-xl);
+  --text-stat: var(--text-2xl);
 
-  /* Échelle d'espacement, par pas de 4 px */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
-  --space-block: clamp(20px, 3vw, 32px);
-  --space-section: clamp(36px, 5vw, 72px);
+  /* Espacement */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px; --space-10: 128px;
+  --space-block: var(--space-5);
+  --space-section: var(--space-7);
+
+  /* Ombres : seulement ce qui flotte */
+  --shadow-a: light-dark(rgb(43 33 24 / .08), rgb(0 0 0 / .24));
+  --shadow-b: light-dark(rgb(43 33 24 / .12), rgb(0 0 0 / .36));
+  --shadow-c: light-dark(rgb(43 33 24 / .18), rgb(0 0 0 / .54));
+  --shadow-edge: light-dark(transparent, rgb(255 241 222 / .06));
+  --shadow-1: 0 1px 3px var(--shadow-b), 0 1px 2px var(--shadow-c), inset 0 1px 0 var(--shadow-edge);
+  --shadow-2: 0 4px 8px light-dark(rgb(43 33 24 / .10), rgb(0 0 0 / .30)), 0 2px 4px var(--shadow-b), inset 0 1px 0 var(--shadow-edge);
+  --shadow-3: 0 12px 24px var(--shadow-b), 0 4px 8px var(--shadow-a), inset 0 1px 0 var(--shadow-edge);
+  --shadow-4: 0 20px 32px light-dark(rgb(43 33 24 / .14), rgb(0 0 0 / .42)), 0 6px 12px light-dark(rgb(43 33 24 / .06), rgb(0 0 0 / .18)), inset 0 1px 0 var(--shadow-edge);
+  --shadow-5: 0 32px 64px light-dark(rgb(43 33 24 / .20), rgb(0 0 0 / .60)), inset 0 1px 0 var(--shadow-edge);
+  --shadow-inset: inset 0 2px 2px var(--shadow-a);
+  --shadow-halo: 0 0 0 4px rgb(232 131 58 / .28);
 
   /* Rayons */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-pill: 999px;
-
-  /* Grille fine de la charte */
-  --grid-step: 24px;
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-pill: 999px;
 
   --max-width: 1180px;
+}
+
+/* Paliers, jamais de clamp() */
+@media (min-width: 640px) {
+  :root { --text-display: var(--text-5xl); --text-h1: var(--text-3xl); }
+}
+
+@media (min-width: 1024px) {
+  :root { --text-display: var(--text-6xl); --text-h1: var(--text-4xl); --text-h2: var(--text-2xl); --text-stat: var(--text-3xl); --space-block: var(--space-6); --space-section: var(--space-8); }
 }
