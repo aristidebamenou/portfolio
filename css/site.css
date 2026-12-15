@@ -220,4 +220,3 @@ a:not([class]):focus-visible { border-radius: var(--radius-sm); }
 .story-cta, .stories :is(.group-cta, .to-contact) { display: none; }
 .stories .story-cta { display: block; margin: var(--space-5) 0 0; }
 .panels .story-cta { grid-column: 1 / -1; }
-.showcase-body .story-cta { color: var(--color-text); }

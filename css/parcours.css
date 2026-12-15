@@ -28,7 +28,7 @@
 
 /* Précédent en contour, Suivant en orange plein */
 .story-nav button { min-width: 128px; }
-.story-nav .btn { margin-left: auto; }
+#next { margin-left: auto; }
 .story-nav [hidden] { display: none; }
 
 /* Les écrans : plein format, un seul visible */

@@ -7,8 +7,8 @@ const P={outil:['besoin','offre','cas',...C],site:['besoin','offre-site','sites'
 const seg=$('segments'),prev=$('prev'),next=$('next'),tc=$('top-contact'),rm=matchMedia('(prefers-reduced-motion: reduce)'),mq=matchMedia('(max-width: 639px)');
 let on=0,path=null,i=-1,cur=null,swiped=0;
 const title=id=>$(id).querySelector('h1,h2').textContent;
-// Bouton à contour dans les stories : agir sans quitter le parcours, Suivant reste le seul bouton plein
-{const add=(a,ids)=>ids.forEach(id=>{const e=$(id),p=d.createElement('p'),c=a.cloneNode(1);p.className='story-cta';c.className='btn-ghost';p.append(c);(e.querySelector('.showcase-body')||e.firstElementChild).append(p)});
+// Bouton plein dans les stories pour agir sans quitter le parcours ; Suivant passe alors à contour
+{const add=(a,ids)=>ids.forEach(id=>{const e=$(id),p=d.createElement('p'),c=a.cloneNode(1);p.className='story-cta';p.append(c);(e.querySelector('.showcase-body')||e.firstElementChild).append(p)});
 add(d.querySelector('#contact .btn'),['cas','sites','offre','offre-site','offre-suivi','offre-identite','deroule']);add(d.querySelector('#cv .btn-light'),['impact','parcours-pro','methode-dev'])}
 // Années d'expérience depuis mars 2021, recalculées à chaque visite (le texte écrit reste si le JS manque)
 {const t=new Date(),n=t.getFullYear()-2021-(t.getMonth()<2?1:0);d.querySelectorAll('[data-xp]').forEach(e=>e.textContent=n)}
@@ -22,6 +22,7 @@ function go(p,n,dir,focus){
   b.dataset.tone=el.dataset.tone||'';b.classList.toggle('at-home',!p);
   seg.innerHTML=p?P[p].map((id,k)=>`<button type="button" data-k="${k}"${k<i?' class="done"':''}${k==i?' aria-current="step"':''} aria-label="${title(id)}, ${en?'screen':'écran'} ${k+1} ${en?'of':'sur'} ${P[p].length}"></button>`).join(''):'';
   next.hidden=!!p&&(i==P[p].length-1||el.id=='besoin');
+  next.className=el.querySelector('.btn,.btn-light')?'btn-ghost':'btn';
   end?tc.setAttribute('aria-current','location'):tc.removeAttribute('aria-current');tc.href=p=='recrutement'?'#recrutement':'#contact';
   history.replaceState(null,'','#'+el.id);
   if(el.id=='impact')count(el);
