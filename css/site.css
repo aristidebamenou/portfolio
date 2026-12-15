@@ -20,7 +20,8 @@ p { margin: 0 0 var(--space-4); max-width: 66ch; text-wrap: pretty; }
 b, strong { font-weight: 600; }
 a { color: var(--color-link); text-underline-offset: 3px; }
 a:hover { color: var(--color-link-hover); }
-:is(a, button, summary):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: var(--radius-sm); }
+:is(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+a:not([class]):focus-visible { border-radius: var(--radius-sm); }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Cadre */
