@@ -30,6 +30,7 @@
 .story-nav button { width: 48px; padding: 0; font-size: var(--text-xl); }
 .story-nav a { flex: 1; }
 #next { margin-left: auto; }
+.stories #cv .cta-row .btn-light { display: none; }
 .story-nav [hidden] { display: none; }
 
 /* Les écrans : plein format, un seul visible */
