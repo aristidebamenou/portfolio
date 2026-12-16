@@ -79,6 +79,11 @@
   .stories .method-steps { gap: var(--space-4); }
 }
 
+@media (max-height: 760px) {
+  .stories #methode-dev p { font-size: var(--text-sm); line-height: 1.5; }
+  .stories #methode-dev h3:not(.kicker) { margin-top: var(--space-4); }
+}
+
 @media (max-height: 700px) {
   .stories .flow { display: none; }
   .stories .method-steps { gap: var(--space-3); }
