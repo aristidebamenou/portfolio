@@ -5,7 +5,7 @@ const d=document,b=d.body,$=i=>d.getElementById(i),en=d.documentElement.lang=='e
 const C=['deroule','contact'];
 const P={outil:['besoin','offre','cas',...C],site:['besoin','offre-site','sites',...C],suivi:['besoin','offre-suivi','cas',...C],identite:['besoin','offre-identite','sites',...C],recrutement:['cv','impact','parcours-pro','methode-dev','recrutement']};
 const seg=$('segments'),prev=$('prev'),next=$('next'),tc=$('top-contact'),rm=matchMedia('(prefers-reduced-motion: reduce)'),mq=matchMedia('(max-width: 639px)');
-let on=0,path=null,i=-1,cur=null,swiped=0;
+let on=0,path=null,i=-1,cur=null,swiped=0,hinted=0,ht;
 const title=id=>$(id).querySelector('h1,h2').textContent;
 // Barre du bas : l'action du parcours, toujours à la même place
 const act=d.createElement('a'),A={c:d.querySelector('#contact .btn'),r:d.querySelector('#cv .btn-light')};next.before(act);
@@ -25,6 +25,9 @@ function go(p,n,dir,focus){
   end?tc.setAttribute('aria-current','location'):tc.removeAttribute('aria-current');tc.href=p=='recrutement'?'#recrutement':'#contact';
   history.replaceState(null,'','#'+el.id);
   if(el.id=='impact')count(el);
+  // Le premier écran qu'on peut passer montre une fois qu'on peut glisser
+  clearTimeout(ht);d.querySelectorAll('.hint').forEach(s=>s.classList.remove('hint'));
+  if(!hinted&&p&&!next.hidden&&!rm.matches){hinted=1;ht=setTimeout(()=>el.classList.add('hint'),1400)}
   if(focus){const h=el.querySelector('h1,h2');h.tabIndex=-1;h.focus({preventScroll:true})}
 }
 const fwd=()=>{if(path&&!next.hidden)go(path,i+1,1,1)};
@@ -40,10 +43,12 @@ next.onclick=fwd;prev.onclick=back;
 seg.onclick=e=>{const k=e.target.dataset.k;if(k!=null)go(path,+k,+k<i?-1:1,1)};
 d.addEventListener('click',e=>{if(!on)return;const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();open(a.getAttribute('href').slice(1));return}
   if(swiped||!e.target.closest('main')||e.target.closest('a,button')||getSelection().toString())return;
-  e.clientX<innerWidth*.3?back():fwd()});
+  hinted=1;const l=e.clientX<innerWidth*.3;if(path&&(l||!next.hidden))flash(l);l?back():fwd()});
+const fl=d.createElement('div');fl.setAttribute('aria-hidden','true');b.append(fl);
+const flash=l=>{fl.className='tap-flash '+(l?'left':'right');void fl.offsetWidth;fl.classList.add('on')};
 let x0,y0;
 $('parcours').addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});
-$('parcours').addEventListener('pointerup',e=>{if(!on)return;const dx=e.clientX-x0,dy=e.clientY-y0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){swiped=1;setTimeout(()=>swiped=0,50);dx<0?fwd():back()}});
+$('parcours').addEventListener('pointerup',e=>{if(!on)return;const dx=e.clientX-x0,dy=e.clientY-y0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){swiped=hinted=1;setTimeout(()=>swiped=0,50);dx<0?fwd():back()}});
 d.addEventListener('keydown',e=>{if(!on||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key=='ArrowRight'||e.key=='PageDown'){e.preventDefault();fwd()}else if(e.key=='ArrowLeft'||e.key=='PageUp'){e.preventDefault();back()}else if(e.key=='Escape')go(null,-1,-1,1)});
 mq.addEventListener('change',set);set();
 }
