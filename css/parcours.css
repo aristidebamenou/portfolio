@@ -1,7 +1,7 @@
 /* Stories sur téléphone : le script pose .stories sur body sous 640 px. Un écran visible à la fois.
    Sans JavaScript, ou dès 640 px, ces règles ne s'appliquent pas et la page défile. */
 .segments, .story-nav { display: none; }
-.stories { --top: calc(2 * var(--space-3) + 44px + env(safe-area-inset-top, 0px)); --bottom: calc(2 * var(--space-3) + 48px + env(safe-area-inset-bottom, 0px)); height: 100vh; height: 100dvh; overflow: hidden; }
+.stories { --top: calc(2 * var(--space-3) + 44px + env(safe-area-inset-top, 0px)); --bottom: calc(2 * var(--space-2) + 44px + env(safe-area-inset-bottom, 0px)); height: 100vh; height: 100dvh; overflow: hidden; }
 .stories :is(.site-footer, .group-head) { display: none; }
 .stories :is(.group, .recruiters) { padding: 0; background: none; }
 
@@ -9,7 +9,7 @@
 .stories :is(.site-header, .story-nav) { position: fixed; left: 0; right: 0; z-index: 3; display: flex; align-items: center; gap: var(--space-3); padding-inline: var(--space-4); color: var(--color-text); border: 0; }
 .stories .site-header { top: 0; padding-top: calc(var(--space-3) + env(safe-area-inset-top, 0px)); }
 .stories .brand { color: inherit; margin-right: 0; }
-.stories .story-nav { bottom: 0; justify-content: space-between; padding-block: var(--space-3) calc(var(--space-3) + env(safe-area-inset-bottom, 0px)); }
+.stories .story-nav { bottom: 0; justify-content: space-between; padding-block: var(--space-2) calc(var(--space-2) + env(safe-area-inset-bottom, 0px)); }
 /* Elles ont le fond de l'écran : un écran qu'on fait défiler passe dessous sans se voir */
 .stories :is(.site-header, .story-nav) { background: var(--color-bg); }
 [data-tone=dark] :is(.site-header, .story-nav) { color: var(--color-panel-text); background: var(--color-panel); }
@@ -26,10 +26,17 @@
 .segments .done::before { opacity: .5; }
 .segments [aria-current]::before { opacity: 1; }
 
-/* Précédent en contour, Suivant en orange plein */
-.story-nav button { width: 48px; padding: 0; font-size: var(--text-xl); }
-.story-nav a { flex: 1; }
-#next { margin-left: auto; }
+/* Flèches sur un disque léger aux deux bords, l'action à la largeur de son texte au centre */
+.story-nav button { width: 44px; min-height: 44px; padding: 0; border: 0; background: color-mix(in srgb, currentColor 10%, transparent); font-size: var(--text-lg); }
+.story-nav a { flex: none; min-height: 44px; margin-inline: auto; font-size: var(--text-md); }
+
+/* Toucher un bord : ce côté s'éclaire un instant, pour confirmer le geste */
+.tap-flash { position: fixed; top: var(--top); bottom: var(--bottom); width: 30%; z-index: 2; pointer-events: none; opacity: 0; color: var(--color-text); }
+[data-tone=dark] .tap-flash { color: var(--color-panel-text); }
+[data-tone=pro] .tap-flash { color: var(--color-pro-text); }
+.tap-flash.left { left: 0; background: linear-gradient(to right, color-mix(in srgb, currentColor 12%, transparent), transparent); }
+.tap-flash.right { right: 0; background: linear-gradient(to left, color-mix(in srgb, currentColor 12%, transparent), transparent); }
+.tap-flash.on { animation: flash .4s ease-out; }
 .stories #cv .cta-row .btn-light { display: none; }
 .story-nav [hidden] { display: none; }
 
@@ -99,6 +106,16 @@
   .stories .screen.is-in > .container > :nth-child(3) { animation-delay: 80ms; }
   .stories .screen.is-in > .container > :nth-child(n+4) { animation-delay: 120ms; }
   .live::before { animation: pulse 2.4s cubic-bezier(.23, 1, .32, 1) infinite; }
+  /* Premier écran qu'on peut passer : le contenu glisse un peu vers la gauche et revient, une fois par visite */
+  .stories .screen.is-in.hint > .container { animation: nudge .9s cubic-bezier(.23, 1, .32, 1) both; }
+}
+
+@keyframes nudge {
+  30% { transform: translateX(calc(-1 * var(--space-5))); }
+}
+
+@keyframes flash {
+  from { opacity: 1; }
 }
 
 @keyframes enter {
