@@ -43,6 +43,7 @@ a:not([class]):focus-visible { border-radius: var(--radius-sm); }
 .kicker { font-size: var(--text-xs); line-height: 1.5; letter-spacing: .02em; color: var(--color-link); margin: 0 0 var(--space-3); }
 .lead { font-size: var(--text-lg); line-height: 1.5; max-width: 48ch; }
 .switch { margin: var(--space-5) 0 0; font-size: var(--text-md); }
+.switch + .switch { margin-top: var(--space-2); }
 
 /* Boutons : une pilule orange pleine par écran, les autres en contour */
 .btn, .btn-ghost, .btn-light { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-5); border-radius: var(--radius-pill); font: 600 var(--text-base)/1 var(--font-body); text-decoration: none; cursor: pointer; transition: background-color .15s, box-shadow .15s; }
