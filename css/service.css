@@ -32,8 +32,10 @@
 
 /* À quoi ça ressemble chez vous */
 .svc-cases { display: grid; gap: var(--space-3); margin-top: var(--space-5); }
-.svc-case { padding: var(--space-5); border: 1px solid var(--color-line); border-radius: var(--radius-md); background: var(--color-card); }
-.svc-case p:last-child { margin: 0; font-size: var(--text-md); line-height: 1.6; color: var(--color-muted); }
+.svc-case { display: flex; flex-direction: column; padding: var(--space-5); border: 1px solid var(--color-line); border-radius: var(--radius-md); background: var(--color-card); }
+.svc-case > p:not(.kicker) { margin: 0; font-size: var(--text-md); line-height: 1.6; color: var(--color-muted); }
+.svc-case > p.svc-case-cta { margin-top: auto; padding-top: var(--space-3); }
+.svc-case-cta a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 
 /* Ce que je peux mettre en place, et la sécurité incluse */
 .svc-split > .container { display: grid; gap: var(--space-6); align-items: start; }
