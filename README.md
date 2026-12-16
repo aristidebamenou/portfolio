@@ -39,6 +39,7 @@ Puis ouvrir http://localhost:8000. Les stories ne s'affichent que sous 640 px de
 - `css/parcours.css` : le mode stories du téléphone (segments, boutons Précédent et Suivant, transitions).
 - `aristide.webp`, `wattsup-site.avif`, `og-image.png` : les images.
 - `services/<service>/index.html` : une page détaillée par offre (pour l'instant `visibilite-locale`, `site-vitrine`, `identite-visuelle`, `diagnostic`, `outil-sur-mesure` et `suivi-mensuel`), ouverte depuis un lien « Nom du service → » dans l'offre correspondante de l'accueil. Même structure partout : en-tête, illustration animée, exemples, contenu, déroulé, questions, contact.
+- `en/services/<service>/index.html` : la version anglaise de chaque page, à une adresse en anglais (`local-visibility`, `showcase-website`, `visual-identity`, `workflow-audit`, `custom-tool`, `monthly-support`). Le lien FR / EN de l'en-tête mène d'une version à l'autre de la même page.
 - `css/service.css` et `js/service.js` : la mise en page commune des pages de service et le bouton « Revoir l'exemple ». Les styles propres à une page sont dans son `<style>`, préfixés `svc-`.
 
 ## Mise en ligne
@@ -51,4 +52,5 @@ Pour vérifier le poids du code d'une page :
 cat index.html css/tokens.css css/site.css css/parcours.css js/parcours.js | wc -c
 cat en/index.html css/tokens.css css/site.css css/parcours.css js/parcours.js | wc -c
 cat services/visibilite-locale/index.html css/tokens.css css/site.css css/service.css js/service.js | wc -c
+cat en/services/local-visibility/index.html css/tokens.css css/site.css css/service.css js/service.js | wc -c
 ```
