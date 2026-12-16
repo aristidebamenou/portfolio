@@ -38,14 +38,17 @@ Puis ouvrir http://localhost:8000. Les stories ne s'affichent que sous 640 px de
 - `css/site.css` : la mise en page, conçue d'abord pour le téléphone, puis la page d'ordinateur dès 640 px ; c'est aussi la page lue à la suite sans JavaScript.
 - `css/parcours.css` : le mode stories du téléphone (segments, boutons Précédent et Suivant, transitions).
 - `aristide.webp`, `wattsup-site.avif`, `og-image.png` : les images.
+- `services/<service>/index.html` : une page détaillée par offre (pour l'instant `visibilite-locale`), ouverte depuis un lien « Exemple : … → » de l'accueil. Même structure partout : en-tête, illustration animée, exemples, contenu, déroulé, questions, contact.
+- `css/service.css` et `js/service.js` : la mise en page commune des pages de service et le bouton « Revoir l'exemple ». Les styles propres à une page sont dans son `<style>`, préfixés `svc-`.
 
 ## Mise en ligne
 
-Chaque push sur `main` publie le site sur GitHub Pages en 1 à 2 minutes, via `.github/workflows/static.yml`. Le workflow ne publie que `index.html`, les dossiers `css/`, `js/`, `en/` et `fonts/`, les images de la racine (`.webp`, `.avif`, `.png`, `.svg`) et les CV (`.pdf`). Tout nouveau fichier du site doit être ajouté à son étape « Prepare site files ».
+Chaque push sur `main` publie le site sur GitHub Pages en 1 à 2 minutes, via `.github/workflows/static.yml`. Le workflow ne publie que `index.html`, les dossiers `css/`, `js/`, `en/`, `fonts/` et `services/`, les images de la racine (`.webp`, `.avif`, `.png`, `.svg`) et les CV (`.pdf`). Tout nouveau fichier du site doit être ajouté à son étape « Prepare site files ».
 
 Pour vérifier le poids du code d'une page :
 
 ```bash
-cat index.html css/*.css js/*.js | wc -c
-cat en/index.html css/*.css js/*.js | wc -c
+cat index.html css/tokens.css css/site.css css/parcours.css js/parcours.js | wc -c
+cat en/index.html css/tokens.css css/site.css css/parcours.css js/parcours.js | wc -c
+cat services/visibilite-locale/index.html css/tokens.css css/site.css css/service.css js/service.js | wc -c
 ```
