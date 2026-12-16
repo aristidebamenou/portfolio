@@ -86,6 +86,8 @@
   .stories .recruiters h3:not(.kicker) { margin-top: var(--space-4); }
   .stories #accueil .entry span { display: none; }
   .stories .board-shot img { max-height: 22vh; max-height: 22dvh; }
+  .stories .phone .checks li { margin-bottom: var(--space-1); font-size: var(--text-md); line-height: 1.5; }
+  .stories .phone :is(.facts, .switch) { margin-top: var(--space-4); }
 }
 
 @media (max-height: 600px) {

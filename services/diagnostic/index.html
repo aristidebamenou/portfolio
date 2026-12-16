@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagnostic de vos tâches répétitives · Aristide B.</title>
+<meta name="description" content="En un atelier de deux heures, je repère ce qui vous prend du temps et je vous dis quoi automatiser en premier. Compte rendu écrit et devis précis en une semaine.">
+<link rel="canonical" href="https://aristidebamenou.github.io/portfolio/services/diagnostic/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aristidebamenou.github.io/portfolio/services/diagnostic/">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Diagnostic de vos tâches répétitives · Aristide B.">
+<meta property="og:description" content="Un atelier de deux heures pour savoir quoi automatiser en premier, avec un compte rendu écrit.">
+<meta property="og:image" content="https://aristidebamenou.github.io/portfolio/og-image.png?v=4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aristide B., Développeur Fullstack : son nom, sa photo et ses offres sur fond crème">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/fraunces-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/tokens.css?v=2026-12-16">
+<link rel="stylesheet" href="../../css/site.css?v=2026-12-16">
+<link rel="stylesheet" href="../../css/service.css?v=2026-12-16">
+<style>
+/* Propre à cette page : la liste de tâches de l'illustration */
+.svc-tasks { display: grid; gap: var(--space-3); }
+.svc-tasks-head { display: flex; align-items: center; gap: var(--space-3); padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-line); }
+.svc-tasks-head svg { flex: none; width: 32px; height: 32px; fill: none; stroke: var(--color-link); stroke-width: 2.5; stroke-linecap: round; }
+.svc-tasks-head b { font: 700 var(--text-xl)/1.2 var(--font-title); }
+.svc-tasks ol { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.svc-tasks li { display: flex; align-items: center; gap: var(--space-3); min-height: 32px; }
+.svc-rank { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--color-link); border-radius: 50%; color: var(--color-link); font: 500 var(--text-sm)/1 var(--font-mono); }
+.svc-later { flex: none; padding: var(--space-1) var(--space-2); border: 1px solid var(--color-line); border-radius: var(--radius-pill); color: var(--color-muted); font: 500 var(--text-xs)/1.4 var(--font-mono); }
+.svc-tasks .svc-ok { justify-self: start; margin-top: var(--space-2); }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Diagnostic",
+  "serviceType": "Diagnostic des tâches répétitives et priorités d'automatisation",
+  "description": "En un atelier de deux heures, je repère ce qui vous prend du temps et je vous dis quoi automatiser en premier.",
+  "url": "https://aristidebamenou.github.io/portfolio/services/diagnostic/",
+  "audience": { "@type": "Audience", "audienceType": "Artisans, entrepreneurs et associations" },
+  "provider": {
+    "@type": "Person",
+    "name": "Aristide B.",
+    "jobTitle": "Développeur Fullstack",
+    "url": "https://aristidebamenou.github.io/portfolio/",
+    "email": "mailto:aristide.bamenou@proton.me"
+  }
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../../" aria-label="Aristide B., retour à l'accueil">Aristide B<i>.</i></a>
+  <nav class="anchors" aria-label="Sections">
+    <a href="../../#realisations">Réalisations</a>
+    <a href="../../#besoin">Offres</a>
+    <a href="../../#cv">Vous recrutez</a>
+  </nav>
+  <a class="lang" href="../../en/" hreflang="en" lang="en" aria-label="English version">EN</a>
+  <a class="btn-ghost" id="top-contact" href="#contact">Contact</a>
+</header>
+
+<main>
+
+<section class="band svc-hero"><div class="container">
+  <div>
+    <p class="kicker">Offres · Diagnostic</p>
+    <h1>Savoir quoi automatiser en premier</h1>
+    <p class="lead">Chaque semaine, vous refaites les mêmes tâches à la main ? Vous ne savez pas par où commencer ? En un atelier de deux heures, je repère ce qui vous prend du temps et je vous dis quoi automatiser en premier.</p>
+    <dl class="facts"><dt>Délai</dt><dd>1 semaine</dd><dt>Ensuite, si besoin</dt><dd>Une automatisation ou un outil sur mesure</dd><dt>Échange</dt><dd>Gratuit, puis un chiffrage</dd></dl>
+  </div>
+  <div>
+    <figure class="svc-demo svc-play" data-svc="diagnostic" role="img" aria-label="Une liste de tâches de la semaine reçoit des numéros de priorité : relancer les devis en premier, puis rappeler les rendez-vous, puis recopier les inscriptions. Classer les factures passe à plus tard. Le compte rendu écrit est coché.">
+      <div class="svc-tasks" aria-hidden="true">
+        <div class="svc-tasks-head" data-step="in" style="--delay: 0s"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M16 9v7l5 3"/></svg><b>Vos tâches de la semaine</b></div>
+        <ol data-step="in" style="--delay: .4s">
+          <li><span class="svc-rank" data-step="pop" style="--delay: 1.1s">1</span>Relancer les devis</li>
+          <li><span class="svc-rank" data-step="pop" style="--delay: 1.1s">2</span>Rappeler les rendez-vous</li>
+          <li><span class="svc-rank" data-step="pop" style="--delay: 1.1s">3</span>Recopier les inscriptions</li>
+          <li><span class="svc-later" data-step="pop" style="--delay: 1.7s">Plus tard</span>Classer les factures</li>
+        </ol>
+        <span class="svc-ok" data-step="in" style="--delay: 2.4s">Compte rendu écrit</span>
+      </div>
+    </figure>
+    <button class="btn-ghost svc-replay" type="button" hidden>Revoir l'exemple</button>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="container">
+  <h2>À quoi ça ressemble chez vous</h2>
+  <div class="svc-cases">
+    <div class="svc-case"><p class="kicker">Institut de beauté</p><h3>Les rappels de rendez-vous d'abord</h3><p>Chaque soir, vous écrivez aux clientes du lendemain. Le compte rendu met ces rappels en premier : ils sont simples à automatiser et vous font gagner du temps tous les jours.</p></div>
+    <div class="svc-case"><p class="kicker">Artisan</p><h3>Les devis qui restent sans réponse</h3><p>Vous n'avez pas le temps de relancer vos devis. Le compte rendu propose une relance automatique et laisse pour plus tard ce qui peut attendre.</p></div>
+    <div class="svc-case"><p class="kicker">Association</p><h3>Les inscriptions recopiées à la main</h3><p>Chaque inscription reçue par e-mail est recopiée dans un tableur. Le compte rendu propose un formulaire qui range les réponses tout seul.</p></div>
+  </div>
+</div></section>
+
+<section class="band svc-split"><div class="container">
+  <div>
+    <h2>Ce que je peux mettre en place</h2>
+    <ul class="checks">
+      <li>Un atelier de deux heures pour passer en revue votre semaine</li>
+      <li>La liste de vos tâches répétitives, avec le temps que chacune vous prend</li>
+      <li>Les priorités : ce qui fait gagner le plus de temps pour le moins d'effort</li>
+      <li>Ce qui peut attendre, et pourquoi</li>
+      <li>Un compte rendu écrit, qui reste à vous même sans suite</li>
+      <li>Un devis précis pour la première étape</li>
+    </ul>
+  </div>
+  <aside class="svc-safe" aria-labelledby="securite">
+    <h3 id="securite">Sécurité incluse</h3>
+    <p>Nous regardons vos outils ensemble, sans que vous me donniez vos mots de passe. Le compte rendu signale aussi les accès à protéger : comptes partagés, mots de passe recopiés, double authentification absente.</p>
+  </aside>
+</div></section>
+
+<section class="band alt"><div class="container">
+  <h2>Comment ça se passe</h2>
+  <div class="method-steps">
+    <div><h3>On échange</h3><p>Un premier échange gratuit, pour voir si le diagnostic vous sera utile.</p></div>
+    <div><h3>L'atelier</h3><p>Deux heures ensemble : vous me montrez votre semaine type et vos outils.</p></div>
+    <div><h3>Le compte rendu</h3><p>Vos tâches classées par priorité, et ce qui peut attendre.</p></div>
+    <div><h3>Vous décidez</h3><p>Avec un devis précis pour la suite. Si vous la commandez, le diagnostic en est déduit.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="container">
+  <h2>Vos questions</h2>
+  <div class="svc-faq">
+    <details><summary>Combien ça coûte ?</summary><p>Chaque projet est chiffré après le premier échange, qui est gratuit. Vous recevez un devis détaillé avant tout engagement. Si le diagnostic débouche sur un projet, son prix est déduit du devis.</p></details>
+    <details><summary>Et si je ne commande pas la suite ?</summary><p>Le compte rendu reste à vous. Vous pouvez le suivre seul, ou avec quelqu'un d'autre.</p></details>
+    <details><summary>Je ne suis pas à l'aise avec l'informatique. C'est pour moi ?</summary><p>Oui. Vous me montrez comment vous travaillez aujourd'hui, avec vos mots. C'est à moi d'en tirer les priorités.</p></details>
+    <details><summary>Dois-je changer d'outils ?</summary><p>Non, je pars de ce que vous utilisez déjà. Si un outil ne peut pas être relié, je vous le dis dès le départ.</p></details>
+  </div>
+</div></section>
+
+<section class="band" id="contact"><div class="container contact-card">
+  <div>
+    <h2>Parlons de votre semaine</h2>
+    <p>Dites-moi quelles tâches vous refaites chaque semaine. Je réponds sous 48 h, avec un premier avis et un chiffrage, gratuitement.</p>
+    <p class="mail">aristide.bamenou@proton.me</p>
+  </div>
+  <a class="btn" href="mailto:aristide.bamenou@proton.me?subject=Diagnostic">Décrire mon projet</a>
+  <p class="switch"><a href="../../#besoin">Voir toutes mes offres →</a></p>
+</div></section>
+
+</main>
+
+<footer class="site-footer"><div class="container"><span>Aristide B. · Développeur Fullstack · Paris</span><span class="mono">3 polices, 62 Ko · aucun traceur</span></div></footer>
+
+<script src="../../js/service.js?v=2026-12-16"></script>
+</body>
+</html>
