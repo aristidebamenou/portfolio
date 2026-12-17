@@ -17,8 +17,15 @@
     elegant: { t: ['DM Serif Display', 400], b: ['DM Sans', 600] }
   };
   const FIELDS = ['nom', 'metier', 'ville', 'accroche', 'p1', 'p2', 'p3', 'tel_site', 'adresse', 'horaires'];
-  const EXEMPLE = ['Menuiserie Morel', 'Menuisier', 'Lyon', 'Des meubles et agencements faits pour durer, dessinés avec vous.', 'Cuisines', 'Placards', 'Escaliers', '04 00 00 00 00', '12 rue des Artisans, Lyon', 'Du lundi au vendredi, 8 h à 18 h'];
-  const state = { photo: null, photoColors: [], phrases: [], token: null, stage: 99, colorsTouched: false, suggestion: null };
+  const TYPES = {
+    services: { s: 'Prestations', i: 'Prestation', b: 'Demander un devis', ex: ['Menuiserie Morel', 'Menuisier', 'Lyon', 'Des meubles et agencements faits pour durer, dessinés avec vous.', 'Cuisines', 'Placards', 'Escaliers', '04 00 00 00 00', '12 rue des Artisans, Lyon', 'Du lundi au vendredi, 8 h à 18 h'] },
+    rdv: { s: 'Séances', i: 'Séance', b: 'Prendre rendez-vous', ex: ['Cabinet Lina Diallo', 'Sophrologue', 'Nantes', 'Retrouver le calme et le sommeil, à votre rythme.', 'Gestion du stress', 'Sommeil', 'Examens', '02 00 00 00 00', '8 quai de la Fosse, Nantes', 'Du mardi au samedi, sur rendez-vous'] },
+    commerce: { s: 'À la carte', i: 'Spécialité', b: 'Réserver', ex: ['Le Petit Comptoir', 'Restaurant', 'Bordeaux', 'Une cuisine de saison, faite maison, à deux pas du marché.', 'Plat du jour', 'Planches à partager', 'Desserts maison', '05 00 00 00 00', '3 place du Marché, Bordeaux', 'Du mardi au samedi, 12 h à 22 h'] },
+    asso: { s: 'Nos actions', i: 'Action', b: 'Nous rejoindre', h: 'Permanences', ex: ['Les Jardins Partagés', 'Association', 'Lille', 'Cultiver ensemble un quartier plus vert et plus solidaire.', 'Ateliers jardinage', 'Repas partagés', 'Sorties nature', '03 00 00 00 00', 'Maison des associations, Lille', 'Le mercredi, 14 h à 18 h'] },
+    travail: { s: 'Réalisations', i: 'Projet', b: 'Écrire', a: 'Secteur', h: 'Disponibilités', ex: ['Studio Nour', 'Photographe', 'Marseille', 'Des portraits naturels, pour vos projets et vos grands moments.', 'Portraits', 'Mariages', 'Entreprises', '06 00 00 00 00', 'Marseille et alentours', 'En semaine et le week-end'] }
+  };
+  const T = () => TYPES[E.type.value] || TYPES.services;
+  const state = { photo: null, photoColors: [], phrases: [], token: null, stage: 99, colorsTouched: false, suggestion: null, boutonTouched: false };
   const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const hex = (c) => '#' + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('').toUpperCase();
   const lum = (h) => { const [r, g, b] = rgb(h).map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
@@ -61,17 +68,26 @@
   }
   const own = (f) => (E[f].value || '').trim();
   function fallback(f, i) {
-    if (!(own('nom') || own('metier'))) return EXEMPLE[i];
-    const neutral = { accroche: "Votre phrase d'accroche, en une ligne.", p1: 'Prestation 1', p2: 'Prestation 2', p3: 'Prestation 3',
-      tel_site: '00 00 00 00 00', adresse: own('ville') || 'Votre adresse', horaires: 'Vos horaires', metier: '', ville: '' };
-    return f in neutral ? neutral[f] : EXEMPLE[i];
+    const t = T();
+    if (!(own('nom') || own('metier'))) return t.ex[i];
+    const neutral = { accroche: "Votre phrase d'accroche, en une ligne.", p1: t.i + ' 1', p2: t.i + ' 2', p3: t.i + ' 3',
+      tel_site: '00 00 00 00 00', adresse: own('ville') || 'Votre ' + (t.a || 'adresse').toLowerCase(), horaires: 'Vos ' + (t.h || 'horaires').toLowerCase(), metier: '', ville: '' };
+    return f in neutral ? neutral[f] : t.ex[i];
+  }
+  const relabel = (el, txt) => { el.labels[0].firstChild.nodeValue = txt + ' '; };
+  function setType() {
+    const t = T();
+    ['p1', 'p2', 'p3'].forEach((f, i) => relabel(E[f], `${t.i} ${i + 1}`));
+    relabel(E.adresse, t.a || 'Adresse'); relabel(E.horaires, t.h || 'Horaires');
+    if (!state.boutonTouched) E.bouton.value = t.b;
+    placeholders();
   }
   function values() {
-    const v = { duo: E.duo.value || 'chaleureux', bouton: E.bouton.value };
+    const v = { duo: E.duo.value || 'chaleureux', type: E.type.value || 'services', bouton: E.bouton.value };
     FIELDS.forEach((f, i) => { v[f] = own(f) || fallback(f, i); });
     return v;
   }
-  function placeholders() { FIELDS.forEach((f, i) => { E[f].placeholder = fallback(f, i) || EXEMPLE[i]; }); }
+  function placeholders() { FIELDS.forEach((f, i) => { E[f].placeholder = fallback(f, i) || T().ex[i]; }); }
   const font = (fam, w, s) => `${w} ${s}px "${fam}", system-ui, sans-serif`;
   function box(x, y, w, h, r, fill, stroke) {
     ctx.beginPath(); ctx.roundRect(x, y, w, h, r);
@@ -119,7 +135,7 @@
   const kicker = (v) => [v.metier, v.ville].filter(Boolean).join(' à ').toUpperCase();
   const tracking = (px) => { if ('letterSpacing' in ctx) ctx.letterSpacing = px + 'px'; };
   function draw() {
-    const v = values(); const d = DUOS[v.duo]; const c = palette(); const st = state.stage;
+    const v = values(); const d = DUOS[v.duo]; const c = palette(); const st = state.stage; const t = T();
     const initial = (v.nom.match(/[A-Za-zÀ-ÿ0-9]/) || ['?'])[0].toUpperCase();
     const pres = [v.p1, v.p2, v.p3];
     ctx.clearRect(0, 0, 1600, 1000);
@@ -135,7 +151,7 @@
     if (st >= 1) {
       logo(L, S + 24, 40, d, c, initial);
       text(v.nom, L + 56, S + 52, font(d.t[0], d.t[1], 22), c.texte, 420, 1);
-      ctx.font = font(d.b[0], d.b[1], 15); ctx.textAlign = 'right'; ctx.fillStyle = c.secondaire; ctx.fillText('Prestations      Infos      Contact', R, S + 50); ctx.textAlign = 'left';
+      ctx.font = font(d.b[0], d.b[1], 15); ctx.textAlign = 'right'; ctx.fillStyle = c.secondaire; ctx.fillText(t.s + '      Infos      Contact', R, S + 50); ctx.textAlign = 'left';
       ctx.fillStyle = c.ligne; ctx.fillRect(L, S + 88, R - L, 1);
     }
     let hy = S + 192;
@@ -144,7 +160,7 @@
     if (st >= 4) picture(L + 540, S + 120, R - L - 540, 330, 16, d, c, initial, 160);
     const py = S + 500; const cw = (R - L - 48) / 3;
     if (st >= 5) {
-      text('Prestations', L, py, font(d.t[0], d.t[1], 28), c.texte);
+      text(t.s, L, py, font(d.t[0], d.t[1], 28), c.texte);
       const ch = state.phrases.some(Boolean) ? 132 : 100;
       pres.forEach((p, i) => {
         const cx = L + i * (cw + 24);
@@ -157,7 +173,7 @@
     if (st >= 6) {
       const iy = S + 700;
       ctx.fillStyle = c.surface; ctx.fillRect(X, iy, W, H - 744); ctx.fillStyle = c.ligne; ctx.fillRect(X, iy, W, 1);
-      [['Téléphone', v.tel_site], ['Adresse', v.adresse], ['Horaires', v.horaires]].forEach(([k, val], i) => {
+      [['Téléphone', v.tel_site], [t.a || 'Adresse', v.adresse], [t.h || 'Horaires', v.horaires]].forEach(([k, val], i) => {
         const cx = L + i * (cw + 24);
         tracking(1); text(k.toUpperCase(), cx, iy + 40, font(d.b[0], d.b[1], 13), c.secondaire); tracking(0);
         text(val, cx, iy + 70, font(d.b[0], 400, 17), c.texte, cw, 2, 24);
@@ -184,7 +200,7 @@
     if (st >= 3) pill(v.bouton, l, ty + 24, 48, d, c, 16, w);
     let ly = ty + 24 + 48 + 40;
     if (st >= 5) {
-      text('Prestations', l, ly, font(d.t[0], d.t[1], 20), c.texte);
+      text(t.s, l, ly, font(d.t[0], d.t[1], 20), c.texte);
       pres.forEach((p, i) => {
         const y = ly + 20 + i * 48;
         ctx.fillStyle = c.ligne; ctx.fillRect(l, y, w, 1);
@@ -195,7 +211,7 @@
     ly += 20 + 3 * 48 + 36;
     if (st >= 6) [v.tel_site, v.horaires].forEach((t, i) => text(t, l, ly + i * 26, font(d.b[0], 400, 15), c.secondaire, w, 1));
     ctx.restore();
-    if (st >= 6) text(`Maquette de ${v.nom} · atelier d'Aristide B.`, X, 968, font(d.b[0], d.b[1], 17), c.texte, 1000, 1);
+    if (st >= 6) text(`Maquette de ${v.nom} · une première version, à peaufiner ensemble avec Aristide B.`, X, 968, font(d.b[0], d.b[1], 17), c.texte, 1000, 1);
   }
   let pending = 0;
   const redraw = () => { cancelAnimationFrame(pending); pending = requestAnimationFrame(draw); };
@@ -253,7 +269,7 @@
   }
   function summary() {
     const v = values(); const c = palette();
-    return { duo: v.duo, nom: v.nom, metier: v.metier, ville: v.ville, accroche: v.accroche, prestations: [v.p1, v.p2, v.p3], bouton: v.bouton,
+    return { type: v.type, duo: v.duo, nom: v.nom, metier: v.metier, ville: v.ville, accroche: v.accroche, prestations: [v.p1, v.p2, v.p3], bouton: v.bouton,
       telephone_site: v.tel_site, adresse: v.adresse, horaires: v.horaires, couleurs: { fond: c.fond, texte: c.texte, accent: c.accent } };
   }
   async function propose() {
@@ -263,11 +279,11 @@
     try {
       const jeton = await contact();
       const c = palette();
-      const d = await call('/generer', { jeton, nom: own('nom'), metier: own('metier'), ville: own('ville'), duo: E.duo.value,
+      const d = await call('/generer', { jeton, nom: own('nom'), metier: own('metier'), ville: own('ville'), type: E.type.value, duo: E.duo.value,
         couleurs: { fond: c.fond, texte: c.texte, accent: c.accent }, couleurs_photo: state.photoColors, accroche: own('accroche') });
       E.accroche.value = d.accroche || '';
       (d.prestations || []).slice(0, 3).forEach((p, i) => { E['p' + (i + 1)].value = p.titre || ''; state.phrases[i] = p.phrase || ''; });
-      if ([...E.bouton.options].some((o) => o.text === d.bouton)) E.bouton.value = d.bouton;
+      if (!state.boutonTouched && [...E.bouton.options].some((o) => o.text === d.bouton)) E.bouton.value = d.bouton;
       state.suggestion = null;
       if (d.couleurs && !state.colorsTouched) setColors(d.couleurs); else state.suggestion = d.couleurs || null;
       const reste = d.restant >= 0 ? ` Il vous reste ${d.restant} proposition${d.restant > 1 ? 's' : ''} aujourd'hui.` : '';
@@ -305,6 +321,8 @@
     if (/^p[123]$/.test(n)) state.phrases[+n[1] - 1] = '';
     if (n === 'fond' || n === 'texte' || n === 'accent') { state.colorsTouched = true; checkContrast(); }
     if (n === 'nom' || n === 'metier' || n === 'ville') placeholders();
+    if (n === 'bouton') state.boutonTouched = true;
+    if (n === 'type') setType();
     if (n === 'duo') { refresh(); return; }
     redraw();
   });
@@ -319,7 +337,10 @@
   ['png', 'demande', 'apercu-aide'].forEach((id) => { $(id).hidden = false; });
   $('rejouer').hidden = still.matches;
   $('demo').hidden = true; cv.hidden = false;
-  placeholders(); checkContrast();
+  const q = new URLSearchParams(location.search);
+  if (q.get('nom')) E.nom.value = q.get('nom').slice(0, 40);
+  if (TYPES[q.get('type')]) E.type.value = q.get('type');
+  setType(); checkContrast();
   if (E.photo.files[0]) readPhoto(E.photo.files[0]).then(redraw);
   if ('IntersectionObserver' in window && !still.matches) {
     state.stage = 0; refresh();
