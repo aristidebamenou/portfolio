@@ -22,7 +22,7 @@
 <link rel="preload" href="../../fonts/fraunces-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../css/tokens.css?v=2026-12-16d">
 <link rel="stylesheet" href="../../css/site.css?v=2026-12-16d">
-<link rel="stylesheet" href="../../css/service.css?v=2026-12-16d">
+<link rel="stylesheet" href="../../css/service.css?v=2026-12-17a">
 <style>
 /* Propre à cette page : le téléphone de l'illustration */
 .svc-demo[data-svc="site-vitrine"] { display: grid; justify-items: center; gap: var(--space-4); }
@@ -76,19 +76,24 @@
     <h1>Un site à votre nom, clair et rapide</h1>
     <p class="lead">Vous n'avez pas encore de site ? Ou votre site existe, mais personne ne le trouve ? Je crée un site clair et rapide, sur votre propre nom, qui donne envie de vous contacter.</p>
     <dl class="facts"><dt>Délai</dt><dd>2 à 4 semaines</dd><dt>Ensuite, si besoin</dt><dd>Le suivi mensuel</dd><dt>Échange</dt><dd>Gratuit, puis un chiffrage</dd></dl>
-    <p class="switch"><a href="../../atelier/">Essayer l'atelier gratuit : la maquette de votre site →</a></p>
   </div>
   <div>
-    <figure class="svc-demo svc-play" data-svc="site-vitrine" role="img" aria-label="Un écran de téléphone se construit : l'adresse à votre nom, le titre, une image, puis un bouton pour vous appeler. Trois mentions s'affichent ensuite : rapide, accessible, sans traceur.">
-      <div class="svc-phone" aria-hidden="true">
-        <span class="svc-url" data-step="in" style="--delay: 0s">votre-nom.fr</span>
-        <div class="svc-phone-title" data-step="in" style="--delay: .5s"><b>Votre entreprise</b><span>Votre métier, votre ville</span></div>
-        <svg class="svc-photo" data-step="in" style="--delay: 1s" viewBox="0 0 200 120"><rect x=".5" y=".5" width="199" height="119" rx="8"/><circle cx="150" cy="38" r="14"/><path d="M0 120 62 58l38 38 24-22 76 46z"/></svg>
-        <span class="svc-call" data-step="pop" style="--delay: 1.6s">Vous appeler</span>
-      </div>
-      <div class="svc-badges" aria-hidden="true" data-step="in" style="--delay: 2.3s"><span class="svc-ok">Rapide</span><span class="svc-ok">Accessible</span><span class="svc-ok">Sans traceur</span></div>
-    </figure>
-    <button class="btn-ghost svc-replay" type="button" hidden>Revoir l'exemple</button>
+    <form class="svc-demo svc-atelier" action="../../atelier/" method="get">
+      <p class="kicker">Atelier gratuit</p>
+      <h2>Voyez votre site tout de suite</h2>
+      <p>Vos couleurs, vos polices et vos textes donnent une première maquette, en image. On la peaufine ensuite ensemble.</p>
+      <label>Nom de votre activité <input name="nom" maxlength="40" autocomplete="organization" placeholder="Menuiserie Morel"></label>
+      <label>Votre besoin
+        <select name="type">
+          <option value="services">Présenter mes services</option>
+          <option value="rdv">Prendre des rendez-vous</option>
+          <option value="commerce">Faire venir en boutique</option>
+          <option value="asso">Faire connaître une association</option>
+          <option value="travail">Montrer mon travail</option>
+        </select>
+      </label>
+      <button class="btn" type="submit">Créer ma maquette</button>
+    </form>
   </div>
 </div></section>
 

@@ -10,6 +10,15 @@
 .svc-replay { justify-self: start; margin-top: var(--space-3); }
 .svc-replay[hidden] { display: none; }
 
+/* Site vitrine : le haut de l'atelier, directement sur la page de l'offre */
+.svc-atelier { display: grid; gap: var(--space-4); }
+.svc-atelier > * { margin: 0; }
+.svc-atelier h2 { font-size: var(--text-2xl); }
+.svc-atelier label { display: grid; gap: var(--space-1); font-size: var(--text-md); font-weight: 600; }
+.svc-atelier :is(input, select) { width: 100%; min-height: 48px; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-bg); color: var(--color-text); font: 400 var(--text-base)/1.5 var(--font-body); }
+.svc-atelier ::placeholder { color: var(--color-faint); opacity: 1; }
+.svc-atelier .btn { justify-self: start; }
+
 @media (prefers-reduced-motion: no-preference) {
   .svc-play [data-step] { animation: svc-in .5s cubic-bezier(.23, 1, .32, 1) var(--delay, 0s) both; }
   .svc-play [data-step="pop"] { animation-name: svc-pop; }

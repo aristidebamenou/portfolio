@@ -41,11 +41,15 @@ Puis ouvrir http://localhost:8000. Les stories ne s'affichent que sous 640 px de
 - `services/<service>/index.html` : une page détaillée par offre (pour l'instant `visibilite-locale`, `site-vitrine`, `identite-visuelle`, `diagnostic`, `outil-sur-mesure` et `suivi-mensuel`), ouverte depuis un lien « Nom du service → » dans l'offre correspondante de l'accueil. Même structure partout : en-tête, illustration animée, exemples, contenu, déroulé, questions, contact.
 - `css/service.css` et `js/service.js` : la mise en page commune des pages de service et le bouton « Revoir l'exemple ». Les styles propres à une page sont dans son `<style>`, préfixés `svc-`.
 
-## Atelier « site une page »
+## Ateliers gratuits
 
-`atelier/` : le visiteur choisit ses couleurs (libres, avec alerte de lisibilité), un des trois duos de polices et ses informations ; la maquette (ordinateur et téléphone) se construit en direct et se télécharge en PNG. Sans JavaScript, un exemple animé en CSS. La photo reste dans le navigateur.
+`atelier/` (site d'une page) : le visiteur choisit ses couleurs (libres, avec alerte de lisibilité), un des trois duos de polices, le type de site selon son besoin (services, rendez-vous, boutique, association, travail) et ses informations ; la maquette (ordinateur et téléphone) se construit en direct et se télécharge en PNG. C'est une première version, à peaufiner ensemble avec le client.
 
-- `css/atelier.css` (charge `tokens.css` seul, pas `site.css`, pour rester sous 50 Ko) et `js/atelier.js`.
+`atelier/identite/` (identité visuelle) : nom, couleurs, duo de polices et symbole (initiale, pastille, monogramme, point final) ; la planche d'identité (couleurs, polices, carte de visite, publication, photo de profil) se télécharge en PNG. Le bouton « Continuer avec mon site d'une page » passe les choix à `atelier/` par l'adresse (`?nom=&metier=&fond=&texte=&accent=&duo=`). Les pages d'offre Site vitrine et Identité visuelle ouvrent les ateliers par un petit formulaire (GET), qui marche aussi sans JavaScript.
+
+Sans JavaScript, les ateliers proposent d'écrire par e-mail. La photo reste dans le navigateur.
+
+- `css/atelier.css` (charge `tokens.css` seul, pas `site.css`) et `js/atelier.js` ; l'atelier identité ajoute `css/identite.css` et `js/identite.js`.
 - `fonts/atelier/` : Young Serif, Work Sans, Manrope, Inter, DM Serif Display, DM Sans (OFL), chargées seulement quand le duo est choisi.
 - `api/` : le Cloudflare Worker (contacts, textes de l'IA, e-mail à chaque demande). Mise en route dans `api/README.md`. Tant que `data-api` est vide dans `atelier/index.html`, l'atelier marche sans IA.
 

@@ -16,8 +16,8 @@
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../fonts/fraunces-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/tokens.css?v=2026-12-17a">
-<link rel="stylesheet" href="../css/atelier.css?v=2026-12-17a">
+<link rel="stylesheet" href="../css/tokens.css?v=2026-12-17b">
+<link rel="stylesheet" href="../css/atelier.css?v=2026-12-17b">
 </head>
 <body>
 <header class="site-header">
@@ -33,7 +33,7 @@
 <section class="at-intro">
 <p class="kicker">Atelier gratuit · Site vitrine</p>
 <h1>Votre site d'une page, en deux temps</h1>
-<p class="lead">Choisissez vos couleurs et vos polices, ajoutez vos informations : vous repartez avec la maquette de votre site, en image. Pour le mettre en ligne ou ajouter des pages, on en parle ensemble.</p>
+<p class="lead">Choisissez vos couleurs, vos polices et le type de site qui répond à votre besoin : vous repartez avec une première maquette, en image. C'est un point de départ : on la peaufine ensemble, puis je mets votre site en ligne.</p>
 <ol class="at-steps">
 <li><a href="#identite">Votre identité</a></li>
 <li><a href="#site">Votre site</a></li>
@@ -48,6 +48,7 @@
 <label>Votre métier <input name="metier" maxlength="40" placeholder="Menuisier"></label>
 <label>Votre ville <input name="ville" maxlength="30" autocomplete="address-level2" placeholder="Lyon"></label>
 </div>
+<p class="at-help">Pour aller plus loin, <a href="identite/">l'atelier identité visuelle</a> ajoute un symbole, une carte de visite et une publication.</p>
 <label class="at-file">Une photo ou votre logo, si vous voulez
 <input type="file" name="photo" accept="image/*">
 <span class="at-help">Elle reste sur votre appareil : elle n'est envoyée nulle part.</span>
@@ -75,6 +76,17 @@
 </fieldset>
 <fieldset class="at-step" id="site">
 <legend><span class="kicker">Temps 2</span><span class="at-title">Votre site</span></legend>
+<fieldset class="at-group">
+<legend>Votre besoin</legend>
+<p class="at-help">Chaque besoin a son type de site, avec ses propres sections.</p>
+<div class="at-duos at-types">
+<label class="at-duo"><input type="radio" name="type" value="services" checked><b>Présenter mes services</b><span>Artisans, prestataires : vos prestations et un bouton pour demander un devis.</span></label>
+<label class="at-duo"><input type="radio" name="type" value="rdv"><b>Prendre des rendez-vous</b><span>Praticiens, coiffeurs, coachs : vos séances et un bouton de rendez-vous.</span></label>
+<label class="at-duo"><input type="radio" name="type" value="commerce"><b>Faire venir en boutique</b><span>Restaurants, commerces : vos spécialités, vos horaires et un bouton pour réserver.</span></label>
+<label class="at-duo"><input type="radio" name="type" value="asso"><b>Faire connaître une association</b><span>Vos actions, vos permanences et un bouton pour nous rejoindre.</span></label>
+<label class="at-duo"><input type="radio" name="type" value="travail"><b>Montrer mon travail</b><span>Photographes, créatifs, indépendants : vos réalisations et un bouton pour vous écrire.</span></label>
+</div>
+</fieldset>
 <div class="at-ia" id="ia" hidden>
 <h2>Une première version écrite par l'IA</h2>
 <p class="at-help">L'IA propose une phrase d'accroche, trois prestations, et des couleurs accordées à votre photo. Vous pouvez tout modifier ensuite. Laissez-moi vos coordonnées : je ne les utilise que pour vous recontacter au sujet de votre site.</p>
@@ -118,31 +130,20 @@
 <div class="at-preview-in">
 <h2 id="apercu-titre">Votre maquette</h2>
 <canvas id="maquette" width="1600" height="1000" role="img" aria-label="Aperçu de votre site, sur ordinateur et sur téléphone" hidden></canvas>
-<figure class="at-demo" id="demo" role="img" aria-label="Un site d'une page se construit : le nom, le titre, le bouton, la photo, puis les prestations et les informations utiles.">
-<div class="at-demo-site" aria-hidden="true">
-<span class="d-nav" style="--d:0s"><i></i><b>Menuiserie Morel</b></span>
-<span class="d-kick" style="--d:.5s">Menuisier à Lyon</span>
-<span class="d-h1" style="--d:.9s">Des meubles faits pour durer, dessinés avec vous.</span>
-<span class="d-btn" style="--d:1.5s">Demander un devis</span>
-<span class="d-pic" style="--d:1.2s">M</span>
-<span class="d-cards" style="--d:2s"><i>Cuisines</i><i>Placards</i><i>Escaliers</i></span>
-<span class="d-info" style="--d:2.5s">04 00 00 00 00 · 12 rue des Artisans, Lyon · 8 h à 18 h</span>
-</div>
-</figure>
-<noscript><p class="at-help">Votre propre maquette se dessine avec JavaScript, qui semble désactivé. Vous pouvez aussi <a href="mailto:aristide.bamenou@proton.me?subject=Mon%20site%20d%27une%20page">m'écrire directement</a>.</p></noscript>
-<p class="at-help" id="apercu-aide" hidden>Tant qu'un champ est vide, la maquette montre un exemple.</p>
+<noscript><p class="at-help">La maquette se dessine avec JavaScript, qui semble désactivé. Vous pouvez <a href="mailto:aristide.bamenou@proton.me?subject=Mon%20site%20d%27une%20page">m'écrire directement</a>.</p></noscript>
+<p class="at-help" id="apercu-aide" hidden>Une première version : tant qu'un champ est vide, elle montre un exemple. Textes, photos et sections se peaufinent ensuite ensemble.</p>
 <div class="at-row"><button class="btn-ghost" type="button" id="png" hidden>Télécharger la maquette (PNG)</button><button class="btn-ghost" type="button" id="rejouer" hidden>Revoir la construction</button></div>
 </div>
 </section>
 <section class="at-next" id="suite" aria-labelledby="suite-titre">
 <h2 id="suite-titre">Et ensuite ?</h2>
-<p>Vous voulez ce site en ligne, à votre nom, ou plus de pages ? Envoyez-moi votre maquette : je reviens vers vous par e-mail, et le premier échange est gratuit.</p>
+<p>Cette maquette est un point de départ. Envoyez-la-moi : on la peaufine ensemble (textes, photos, sections), puis je mets votre site en ligne à votre nom, avec plus de pages si besoin. Le premier échange est gratuit.</p>
 <button class="btn" type="button" id="demande" hidden>Compléter mon site</button>
 <p class="at-status" id="demande-status" role="status"></p>
 <p class="at-fallback"><a href="mailto:aristide.bamenou@proton.me?subject=Mon%20site%20d%27une%20page" id="demande-mail">Écrire à aristide.bamenou@proton.me</a></p>
 </section>
 </main>
 <footer class="site-footer"><div class="container"><span>Aristide B. · Développeur Fullstack · Paris</span><span class="mono">Atelier : aucun traceur ni cookie · IA par mon serveur</span></div></footer>
-<script src="../js/atelier.js?v=2026-12-17a"></script>
+<script src="../js/atelier.js?v=2026-12-17b"></script>
 </body>
 </html>
