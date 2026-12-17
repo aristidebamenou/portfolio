@@ -51,7 +51,8 @@ Sans JavaScript, les ateliers proposent d'écrire par e-mail. La photo reste dan
 
 - `css/atelier.css` (charge `tokens.css` seul, pas `site.css`) et `js/atelier.js` ; l'atelier identité ajoute `css/identite.css` et `js/identite.js`.
 - `fonts/atelier/` : Young Serif, Work Sans, Manrope, Inter, DM Serif Display, DM Sans (OFL), chargées seulement quand le duo est choisi.
-- `api/` : le Cloudflare Worker (contacts, textes de l'IA, e-mail à chaque demande). Mise en route dans `api/README.md`. Tant que `data-api` est vide dans `atelier/index.html`, l'atelier marche sans IA.
+- `js/contact.js` : la fenêtre des coordonnées, commune aux deux ateliers (seulement si `data-api` est rempli).
+- `api/` : le Cloudflare Worker (contacts, textes de l'IA, e-mail à chaque envoi, page privée « Mes contacts » sur `/admin`). Mise en ligne depuis GitHub par `.github/workflows/api.yml`, guide dans `api/README.md`. Tant que `data-api` est vide dans les deux pages, les ateliers marchent sans IA ni enregistrement des contacts.
 
 ```bash
 cat atelier/index.html css/tokens.css css/atelier.css js/atelier.js | wc -c

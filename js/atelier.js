@@ -2,7 +2,8 @@
    La photo reste dans le navigateur. Aucun cookie ni stockage. */
 (() => {
   'use strict';
-  const API = (document.documentElement.dataset.api || '').replace(/\/$/, '');
+  const C = window.atelierContact;
+  const GATE = document.documentElement.dataset.png === 'email';
   const form = document.getElementById('atelier');
   const cv = document.getElementById('maquette');
   if (!form || !cv || !cv.getContext) return;
@@ -252,21 +253,7 @@
     setColors({ fond: mix(acc, '#FFFFFF', .9), texte: mix(acc, '#000000', .82), accent: acc });
     redraw();
   }
-  async function call(path, body) {
-    const res = await fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) { const e = new Error(data.erreur || 'erreur'); e.status = res.status; throw e; }
-    return data;
-  }
   function say(el, msg, tone) { el.textContent = msg; el.dataset.tone = tone || ''; }
-  const local = (m) => Object.assign(new Error(m), { local: true });
-  function contact() {
-    if (!E.email.value || !E.email.checkValidity()) { E.email.focus(); throw local('Indiquez un e-mail valide.'); }
-    if (!E.consentement.checked) { E.consentement.focus(); throw local('Cochez la case pour que je puisse vous recontacter.'); }
-    if (state.token) return state.token;
-    return call('/contact', { email: E.email.value.trim(), telephone: E.telephone.value.trim(), consentement: true, site_web: E.site_web.value })
-      .then((d) => (state.token = d.jeton));
-  }
   function summary() {
     const v = values(); const c = palette();
     return { type: v.type, duo: v.duo, nom: v.nom, metier: v.metier, ville: v.ville, accroche: v.accroche, prestations: [v.p1, v.p2, v.p3], bouton: v.bouton,
@@ -277,9 +264,10 @@
     if (!own('nom')) { E.nom.focus(); return say(st, "Indiquez d'abord le nom de votre activité, au temps 1.", 'err'); }
     btn.disabled = true; say(st, 'Je prépare vos textes…');
     try {
-      const jeton = await contact();
+      const jeton = await C.need("Pour recevoir les propositions de l'IA, laissez-moi votre e-mail.");
+      if (!jeton) throw new Error('serveur');
       const c = palette();
-      const d = await call('/generer', { jeton, nom: own('nom'), metier: own('metier'), ville: own('ville'), type: E.type.value, duo: E.duo.value,
+      const d = await C.call('/generer', { jeton, nom: own('nom'), metier: own('metier'), ville: own('ville'), type: E.type.value, duo: E.duo.value,
         couleurs: { fond: c.fond, texte: c.texte, accent: c.accent }, couleurs_photo: state.photoColors, accroche: own('accroche') });
       E.accroche.value = d.accroche || '';
       (d.prestations || []).slice(0, 3).forEach((p, i) => { E['p' + (i + 1)].value = p.titre || ''; state.phrases[i] = p.phrase || ''; });
@@ -291,23 +279,25 @@
       $('ia-couleurs').hidden = !state.suggestion;
       placeholders(); build();
     } catch (e) {
-      say(st, e.local ? e.message : e.status === 429 ? "Vous avez atteint la limite de propositions pour aujourd'hui. Vous pouvez continuer à la main." : "L'IA ne répond pas pour le moment. Écrivez vos textes, la maquette suit.", 'err');
+      say(st, e.local ? '' : e.status === 429 ? "Vous avez atteint la limite de propositions pour aujourd'hui. Vous pouvez continuer à la main." : "L'IA ne répond pas pour le moment. Écrivez vos textes, la maquette suit.", 'err');
     } finally { btn.disabled = false; }
   }
+  const envoyer = (jeton, motif) => C.call('/demande', { jeton, atelier: 'site', motif, maquette: summary() });
   async function ask() {
-    const st = $('demande-status'); const btn = $('demande'); const s = summary();
-    if (!API) { location.href = $('demande-mail').href + encodeURIComponent(' : ' + s.nom); return; }
-    btn.disabled = true; say(st, 'Envoi…');
+    const st = $('demande-status'); const btn = $('demande');
+    if (!C) { location.href = $('demande-mail').href + encodeURIComponent(' : ' + values().nom); return; }
+    btn.disabled = true; say(st, '');
     try {
-      const jeton = await contact();
-      await call('/demande', { jeton, maquette: s });
+      const jeton = await C.need('Laissez-moi votre e-mail : je reçois votre maquette et je reviens vers vous pour la peaufiner.');
+      if (!jeton) throw new Error('serveur');
+      say(st, 'Envoi…');
+      await envoyer(jeton, 'demande');
       say(st, "C'est envoyé. Je reviens vers vous par e-mail.", 'ok');
     } catch (e) {
-      if (e.local) { $('site').scrollIntoView(); say(st, "Laissez d'abord votre e-mail et cochez la case, au temps 2.", 'err'); }
-      else say(st, "L'envoi n'a pas marché. Écrivez-moi avec le lien ci-dessous.", 'err');
+      say(st, e.local ? '' : e.status === 429 ? "Vous m'avez déjà envoyé plusieurs maquettes aujourd'hui : je reviens vers vous." : "L'envoi n'a pas marché. Écrivez-moi avec le lien ci-dessous.", e.local ? '' : 'err');
     } finally { btn.disabled = false; }
   }
-  function download() {
+  function save() {
     clearInterval(timer); state.stage = 99; draw();
     cv.toBlob((blob) => {
       const a = document.createElement('a');
@@ -315,6 +305,14 @@
       document.body.append(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     }, 'image/png');
+  }
+  // Avec l'API, le téléchargement demande l'e-mail une fois (data-png="email") ; si le serveur ne répond pas, l'image se télécharge quand même
+  async function download() {
+    if (!C || (!GATE && !C.jeton)) return save();
+    let jeton;
+    try { jeton = await C.need('Votre maquette est prête. Laissez votre e-mail pour la télécharger : je pourrai vous aider à la peaufiner.'); } catch (e) { if (e.local) return; }
+    save();
+    if (jeton) envoyer(jeton, 'telechargement').catch(() => null);
   }
   form.addEventListener('input', (e) => {
     const n = e.target.name;
@@ -333,7 +331,7 @@
   $('png').addEventListener('click', download);
   $('rejouer').addEventListener('click', build);
   $('demande').addEventListener('click', ask);
-  if (API) { $('ia').hidden = false; $('ia-go').addEventListener('click', propose); }
+  if (C) { $('ia').hidden = false; $('ia-go').addEventListener('click', propose); }
   ['png', 'demande', 'apercu-aide'].forEach((id) => { $(id).hidden = false; });
   $('rejouer').hidden = still.matches;
   cv.hidden = false;

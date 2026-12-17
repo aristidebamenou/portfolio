@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-api="">
+<html lang="fr" data-api="" data-png="email">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -16,8 +16,8 @@
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../fonts/fraunces-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/tokens.css?v=2026-12-17b">
-<link rel="stylesheet" href="../css/atelier.css?v=2026-12-17b">
+<link rel="stylesheet" href="../css/tokens.css?v=2026-12-17c">
+<link rel="stylesheet" href="../css/atelier.css?v=2026-12-17c">
 </head>
 <body>
 <header class="site-header">
@@ -89,14 +89,7 @@
 </fieldset>
 <div class="at-ia" id="ia" hidden>
 <h2>Une première version écrite par l'IA</h2>
-<p class="at-help">L'IA propose une phrase d'accroche, trois prestations, et des couleurs accordées à votre photo. Vous pouvez tout modifier ensuite. Laissez-moi vos coordonnées : je ne les utilise que pour vous recontacter au sujet de votre site.</p>
-<div class="at-fields">
-<label>Votre e-mail <input type="email" name="email" maxlength="120" autocomplete="email" required></label>
-<label><span>Votre téléphone <span class="at-opt">(facultatif)</span></span> <input type="tel" name="telephone" maxlength="20" autocomplete="tel"></label>
-</div>
-<label class="at-hp" aria-hidden="true">Site web <input name="site_web" tabindex="-1" autocomplete="off"></label>
-<label class="at-check"><input type="checkbox" name="consentement" required> J'accepte qu'Aristide B. me recontacte au sujet de mon site.</label>
-<p class="at-help">Vos coordonnées sont gardées 12 mois, puis effacées. Un e-mail suffit pour les faire effacer avant. Cet atelier utilise une IA (Claude, d'Anthropic) par mon serveur : votre e-mail ne lui est jamais transmis.</p>
+<p class="at-help">L'IA propose une phrase d'accroche, trois éléments pour votre type de site, et des couleurs accordées à votre photo. Vous pouvez tout modifier ensuite. Elle passe par mon serveur (Claude, d'Anthropic) et ne reçoit jamais votre e-mail.</p>
 <button class="btn" type="button" id="ia-go">Proposer mes textes</button>
 <p class="at-status" id="ia-status" role="status"></p>
 <button class="btn-ghost at-small" type="button" id="ia-couleurs" hidden>Essayer les couleurs proposées</button>
@@ -138,12 +131,13 @@
 <section class="at-next" id="suite" aria-labelledby="suite-titre">
 <h2 id="suite-titre">Et ensuite ?</h2>
 <p>Cette maquette est un point de départ. Envoyez-la-moi : on la peaufine ensemble (textes, photos, sections), puis je mets votre site en ligne à votre nom, avec plus de pages si besoin. Le premier échange est gratuit.</p>
-<button class="btn" type="button" id="demande" hidden>Compléter mon site</button>
+<button class="btn" type="button" id="demande" hidden>Envoyer ma maquette à Aristide</button>
 <p class="at-status" id="demande-status" role="status"></p>
 <p class="at-fallback"><a href="mailto:aristide.bamenou@proton.me?subject=Mon%20site%20d%27une%20page" id="demande-mail">Écrire à aristide.bamenou@proton.me</a></p>
 </section>
 </main>
 <footer class="site-footer"><div class="container"><span>Aristide B. · Développeur Fullstack · Paris</span><span class="mono">Atelier : aucun traceur ni cookie · IA par mon serveur</span></div></footer>
-<script src="../js/atelier.js?v=2026-12-17b"></script>
+<script src="../js/contact.js?v=2026-12-17c"></script>
+<script src="../js/atelier.js?v=2026-12-17c"></script>
 </body>
 </html>

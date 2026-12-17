@@ -2,7 +2,7 @@
   "name": "atelier-api",
   "private": true,
   "type": "module",
-  "description": "API de l'atelier « site une page » : contacts, textes proposés par Claude, e-mail à Aristide.",
+  "description": "API des ateliers (site et identité) : contacts, textes proposés par Claude, e-mail à Aristide, page Mes contacts.",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",

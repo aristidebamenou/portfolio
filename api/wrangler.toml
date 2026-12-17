@@ -22,5 +22,7 @@ GENERATIONS_PAR_JOUR = "300"
 CONTACTS_PAR_IP = "5"
 EMAIL_ARISTIDE = "aristide.bamenou@proton.me"
 
-# Secrets, jamais ici : npx wrangler secret put ANTHROPIC_API_KEY
+# Secrets, jamais ici (posés par .github/workflows/api.yml, ou à la main) :
+#                       npx wrangler secret put ANTHROPIC_API_KEY
 #                       npx wrangler secret put RESEND_API_KEY
+#                       npx wrangler secret put ADMIN_MOT_DE_PASSE
