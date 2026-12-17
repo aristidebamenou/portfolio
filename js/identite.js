@@ -9,6 +9,8 @@
   if (!ctx.roundRect) ctx.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
   const $ = (id) => document.getElementById(id);
   const C = window.atelierContact;
+  const L = window.ATELIER_EN || {};
+  const t = (s, ...a) => (L[s] ?? s).replace(/\{(\d)\}/g, (_, i) => a[i]);
   const GATE = document.documentElement.dataset.png === 'email';
   const E = form.elements;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -18,14 +20,14 @@
     elegant: { t: ['DM Serif Display', 400], b: ['DM Sans', 600] }
   };
   const FIELDS = ['nom', 'metier', 'phrase'];
-  const EXEMPLE = ['Atelier Sana', 'Fleuriste', 'Des fleurs de saison, composées pour vous.'];
+  const EXEMPLE = L.EXEMPLE || ['Atelier Sana', 'Fleuriste', 'Des fleurs de saison, composées pour vous.'];
   const state = { photo: null, photoColors: [], stage: 99 };
   const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const hex = (c) => '#' + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('').toUpperCase();
   const lum = (h) => { const [r, g, b] = rgb(h).map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
   const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
   const mix = (h, to, t) => hex(rgb(h).map((v, i) => v + (rgb(to)[i] - v) * t));
-  const fr = (n) => n.toFixed(1).replace('.', ',');
+  const fr = (n) => n.toFixed(1).replace('.', t(','));
   function reach(color, against, min) {
     const to = lum(against) > .18 ? '#000000' : '#FFFFFF';
     for (let t = 0; t <= 1.001; t += .05) { const c = mix(color, to, t); if (ratio(c, against) >= min) return c; }
@@ -43,11 +45,11 @@
   }
   function checkContrast() {
     const c = palette(); const box = $('contraste'); const msgs = [];
-    const t = ratio(c.texte, c.fond), a = ratio(c.surAccent, c.accent);
-    if (t < 4.5) msgs.push(['texte', `<b>Peu lisible :</b> le texte et le fond sont trop proches (${fr(t)}:1, il faut 4,5:1).`]);
-    if (a < 4.5) msgs.push(['accent', `<b>Accent peu lisible :</b> aucune couleur de texte ne ressort assez dessus (${fr(a)}:1).`]);
+    const tx = ratio(c.texte, c.fond), a = ratio(c.surAccent, c.accent);
+    if (tx < 4.5) msgs.push(['texte', t('<b>Peu lisible :</b> le texte et le fond sont trop proches ({0}:1, il faut 4,5:1).', fr(tx))]);
+    if (a < 4.5) msgs.push(['accent', t('<b>Accent peu lisible :</b> aucune couleur de texte ne ressort assez dessus ({0}:1).', fr(a))]);
     box.hidden = !msgs.length;
-    box.innerHTML = msgs.map(([k, m]) => `<p>${m} <button type="button" data-fix="${k}">Corriger</button></p>`).join('');
+    box.innerHTML = msgs.map(([k, m]) => `<p>${m} <button type="button" data-fix="${k}">${t('Corriger')}</button></p>`).join('');
     form.style.setProperty('--acc', c.accent); form.style.setProperty('--fd', c.surAccent); form.style.setProperty('--tx', c.texte); form.style.setProperty('--bg', c.fond);
   }
   $('contraste').addEventListener('click', (e) => {
@@ -57,7 +59,7 @@
     checkContrast(); redraw();
   });
   const own = (f) => (E[f].value || '').trim();
-  const fallback = (f, i) => (own('nom') ? { metier: '', phrase: 'Votre phrase, en quelques mots.' }[f] ?? EXEMPLE[i] : EXEMPLE[i]);
+  const fallback = (f, i) => (own('nom') ? { metier: '', phrase: t('Votre phrase, en quelques mots.') }[f] ?? EXEMPLE[i] : EXEMPLE[i]);
   function values() {
     const v = { duo: E.duo.value || 'chaleureux', symbole: E.symbole.value || 'carre' };
     FIELDS.forEach((f, i) => { v[f] = own(f) || fallback(f, i); });
@@ -119,9 +121,9 @@
     ctx.font = font(d.t[0], d.t[1], size);
     text(fit(v.nom, maxW - s - s * .3), x + s + s * .3, y + s / 2 + size * .35, ctx.font, ink);
   }
-  const label = (t, x, y, c, d, align) => { tracking(1.5); text(t.toUpperCase(), x, y, font(d.b[0], d.b[1], 14), c.secondaire, 0, 1, 0, align); tracking(0); };
+  const label = (s, x, y, c, d, align) => { tracking(1.5); text(t(s).toUpperCase(), x, y, font(d.b[0], d.b[1], 14), c.secondaire, 0, 1, 0, align); tracking(0); };
   function shadow(fn) { ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.14)'; ctx.shadowBlur = 32; ctx.shadowOffsetY = 10; fn(); ctx.restore(); }
-  const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'votre-nom';
+  const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || t('votre-nom');
   function draw() {
     const v = values(); const d = DUOS[v.duo]; const c = palette(); const st = state.stage;
     ctx.clearRect(0, 0, 1600, 1000);
@@ -133,7 +135,7 @@
     }
     if (st >= 2) {
       label('Couleurs', L, 312, c, d);
-      [['Fond', c.fond], ['Texte', c.texte], ['Accent', c.accent]].forEach(([k, col], i) => {
+      [[t('Fond'), c.fond], [t('Texte'), c.texte], [t('Accent'), c.accent]].forEach(([k, col], i) => {
         const x = L + i * 220;
         ctx.beginPath(); ctx.arc(x + 48, 392, 48, 0, 7); ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = c.ligne; ctx.lineWidth = 2; ctx.stroke();
         text(k, x + 112, 384, font(d.b[0], d.b[1], 18), c.texte);
@@ -143,9 +145,9 @@
     if (st >= 3) {
       label('Polices', L, 510, c, d);
       text('Aa', L, 604, font(d.t[0], d.t[1], 88), c.texte);
-      text(d.t[0], L, 640, font(d.b[0], d.b[1], 17), c.texte); text('Titres', L, 664, font(d.b[0], 400, 15), c.secondaire);
+      text(d.t[0], L, 640, font(d.b[0], d.b[1], 17), c.texte); text(t('Titres'), L, 664, font(d.b[0], 400, 15), c.secondaire);
       text('Aa', L + 330, 604, font(d.b[0], 400, 88), c.texte);
-      text(d.b[0], L + 330, 640, font(d.b[0], d.b[1], 17), c.texte); text('Texte', L + 330, 664, font(d.b[0], 400, 15), c.secondaire);
+      text(d.b[0], L + 330, 640, font(d.b[0], d.b[1], 17), c.texte); text(t('Texte'), L + 330, 664, font(d.b[0], 400, 15), c.secondaire);
       text(v.phrase, L, 752, font(d.t[0], d.t[1], 34), c.texte, 660, 2, 44);
     }
     const X = 840;
@@ -157,7 +159,7 @@
       lockup(v, d, X + 40, 136, 56, c, c.texte, 28, 440);
       if (v.metier) text(v.metier, X + 40, 236, font(d.b[0], 400, 18), c.secondaire, 440, 1);
       text('00 00 00 00 00', X + 40, 364, font(d.b[0], 400, 17), c.texte);
-      text(slug(v.nom) + '.fr', X + 40, 394, font(d.b[0], 400, 17), c.secondaire);
+      text(slug(v.nom) + t('.fr'), X + 40, 394, font(d.b[0], 400, 17), c.secondaire);
       label('Carte de visite', X, 470, c, d);
     }
     if (st >= 5) {
@@ -178,7 +180,7 @@
     }
     if (st >= 6) {
       ctx.fillStyle = c.ligne; ctx.fillRect(L, 928, 1472, 1);
-      text(`Identité de ${v.nom} · une première version, à peaufiner ensemble avec Aristide B.`, L, 968, font(d.b[0], d.b[1], 17), c.texte, 1472, 1);
+      text(t('Identité de {0} · une première version, à peaufiner ensemble avec Aristide B.', v.nom), L, 968, font(d.b[0], d.b[1], 17), c.texte, 1472, 1);
     }
   }
   let pending = 0;
@@ -222,14 +224,14 @@
   function link() {
     const c = palette(); const q = new URLSearchParams({ nom: own('nom'), metier: own('metier'), fond: c.fond, texte: c.texte, accent: c.accent, duo: E.duo.value });
     $('vers-site').href = '../?' + q;
-    const sujet = encodeURIComponent('Mon identité visuelle' + (own('nom') ? ' : ' + own('nom') : ''));
+    const sujet = encodeURIComponent(t('Mon identité visuelle') + (own('nom') ? ' : ' + own('nom') : ''));
     $('demande').href = $('demande').href.replace(/subject=[^&]*/, 'subject=' + sujet);
   }
   function save() {
     clearInterval(timer); state.stage = 99; draw();
     cv.toBlob((blob) => {
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob); a.download = `identite-${slug(values().nom)}.png`;
+      a.href = URL.createObjectURL(blob); a.download = t('identite-') + slug(values().nom) + '.png';
       document.body.append(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     }, 'image/png');
@@ -237,13 +239,13 @@
   const say = (msg, tone) => { const st = $('demande-status'); st.textContent = msg; st.dataset.tone = tone || ''; };
   function summary() {
     const v = values(); const c = palette();
-    return { nom: v.nom, metier: v.metier, phrase: v.phrase, duo: v.duo, symbole: v.symbole, couleurs: { fond: c.fond, texte: c.texte, accent: c.accent } };
+    return { langue: document.documentElement.lang, nom: v.nom, metier: v.metier, phrase: v.phrase, duo: v.duo, symbole: v.symbole, couleurs: { fond: c.fond, texte: c.texte, accent: c.accent } };
   }
   const envoyer = (jeton, motif) => C.call('/demande', { jeton, atelier: 'identite', motif, maquette: summary() });
   async function download() {
     if (!C || (!GATE && !C.jeton)) return save();
     let jeton;
-    try { jeton = await C.need('Votre planche est prête. Laissez votre e-mail pour la télécharger : je pourrai vous aider à la peaufiner.'); } catch (e) { if (e.local) return; }
+    try { jeton = await C.need(t('Votre planche est prête. Laissez votre e-mail pour la télécharger : je pourrai vous aider à la peaufiner.')); } catch (e) { if (e.local) return; }
     save();
     if (jeton) envoyer(jeton, 'telechargement').catch(() => null);
   }
@@ -251,14 +253,14 @@
     if (!C) return;
     e.preventDefault();
     try {
-      const jeton = await C.need('Laissez-moi votre e-mail : je reçois votre planche et je reviens vers vous pour la peaufiner.');
+      const jeton = await C.need(t('Laissez-moi votre e-mail : je reçois votre planche et je reviens vers vous pour la peaufiner.'));
       if (!jeton) throw new Error('serveur');
-      say('Envoi…');
+      say(t('Envoi…'));
       await envoyer(jeton, 'demande');
-      say("C'est envoyé. Je reviens vers vous par e-mail.", 'ok');
+      say(t("C'est envoyé. Je reviens vers vous par e-mail."), 'ok');
     } catch (err) {
       if (err.local) return say('');
-      say(err.status === 429 ? "Vous m'avez déjà envoyé plusieurs planches aujourd'hui : je reviens vers vous." : "L'envoi n'a pas marché. Écrivez-moi : aristide.bamenou@proton.me", 'err');
+      say(t(err.status === 429 ? "Vous m'avez déjà envoyé plusieurs planches aujourd'hui : je reviens vers vous." : "L'envoi n'a pas marché. Écrivez-moi : aristide.bamenou@proton.me"), 'err');
     }
   }
   form.addEventListener('input', (e) => {

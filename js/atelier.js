@@ -3,6 +3,10 @@
 (() => {
   'use strict';
   const C = window.atelierContact;
+  // Version anglaise : window.ATELIER_EN (js/atelier-en.js) traduit les textes, clés = phrases françaises
+  const L = window.ATELIER_EN || {};
+  const t = (s, ...a) => (L[s] ?? s).replace(/\{(\d)\}/g, (_, i) => a[i]);
+  const LANG = document.documentElement.lang;
   const GATE = document.documentElement.dataset.png === 'email';
   const form = document.getElementById('atelier');
   const cv = document.getElementById('maquette');
@@ -18,7 +22,7 @@
     elegant: { t: ['DM Serif Display', 400], b: ['DM Sans', 600] }
   };
   const FIELDS = ['nom', 'metier', 'ville', 'accroche', 'p1', 'p2', 'p3', 'tel_site', 'adresse', 'horaires'];
-  const TYPES = {
+  const TYPES = L.TYPES || {
     services: { s: 'Prestations', i: 'Prestation', b: 'Demander un devis', ex: ['Menuiserie Morel', 'Menuisier', 'Lyon', 'Des meubles et agencements faits pour durer, dessinés avec vous.', 'Cuisines', 'Placards', 'Escaliers', '04 00 00 00 00', '12 rue des Artisans, Lyon', 'Du lundi au vendredi, 8 h à 18 h'] },
     rdv: { s: 'Séances', i: 'Séance', b: 'Prendre rendez-vous', ex: ['Cabinet Lina Diallo', 'Sophrologue', 'Nantes', 'Retrouver le calme et le sommeil, à votre rythme.', 'Gestion du stress', 'Sommeil', 'Examens', '02 00 00 00 00', '8 quai de la Fosse, Nantes', 'Du mardi au samedi, sur rendez-vous'] },
     commerce: { s: 'À la carte', i: 'Spécialité', b: 'Réserver', ex: ['Le Petit Comptoir', 'Restaurant', 'Bordeaux', 'Une cuisine de saison, faite maison, à deux pas du marché.', 'Plat du jour', 'Planches à partager', 'Desserts maison', '05 00 00 00 00', '3 place du Marché, Bordeaux', 'Du mardi au samedi, 12 h à 22 h'] },
@@ -32,7 +36,7 @@
   const lum = (h) => { const [r, g, b] = rgb(h).map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
   const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
   const mix = (h, to, t) => hex(rgb(h).map((v, i) => v + (rgb(to)[i] - v) * t));
-  const fr = (n) => n.toFixed(1).replace('.', ',');
+  const fr = (n) => n.toFixed(1).replace('.', t(','));
   function reach(color, against, min) {
     const to = lum(against) > .18 ? '#000000' : '#FFFFFF';
     for (let t = 0; t <= 1.001; t += .05) { const c = mix(color, to, t); if (ratio(c, against) >= min) return c; }
@@ -51,11 +55,11 @@
   }
   function checkContrast() {
     const c = palette(); const box = $('contraste'); const msgs = [];
-    const t = ratio(c.texte, c.fond), a = ratio(c.surAccent, c.accent);
-    if (t < 4.5) msgs.push(['texte', `<b>Peu lisible :</b> le texte et le fond sont trop proches (${fr(t)}:1, il faut 4,5:1).`]);
-    if (a < 4.5) msgs.push(['accent', `<b>Boutons peu lisibles :</b> aucune couleur de texte ne ressort assez sur cet accent (${fr(a)}:1).`]);
+    const tx = ratio(c.texte, c.fond), a = ratio(c.surAccent, c.accent);
+    if (tx < 4.5) msgs.push(['texte', t('<b>Peu lisible :</b> le texte et le fond sont trop proches ({0}:1, il faut 4,5:1).', fr(tx))]);
+    if (a < 4.5) msgs.push(['accent', t('<b>Boutons peu lisibles :</b> aucune couleur de texte ne ressort assez sur cet accent ({0}:1).', fr(a))]);
     box.hidden = !msgs.length;
-    box.innerHTML = msgs.map(([k, m]) => `<p>${m} <button type="button" data-fix="${k}">Corriger</button></p>`).join('');
+    box.innerHTML = msgs.map(([k, m]) => `<p>${m} <button type="button" data-fix="${k}">${t('Corriger')}</button></p>`).join('');
   }
   $('contraste').addEventListener('click', (e) => {
     const k = e.target.dataset.fix; if (!k) return;
@@ -69,18 +73,18 @@
   }
   const own = (f) => (E[f].value || '').trim();
   function fallback(f, i) {
-    const t = T();
-    if (!(own('nom') || own('metier'))) return t.ex[i];
-    const neutral = { accroche: "Votre phrase d'accroche, en une ligne.", p1: t.i + ' 1', p2: t.i + ' 2', p3: t.i + ' 3',
-      tel_site: '00 00 00 00 00', adresse: own('ville') || 'Votre ' + (t.a || 'adresse').toLowerCase(), horaires: 'Vos ' + (t.h || 'horaires').toLowerCase(), metier: '', ville: '' };
-    return f in neutral ? neutral[f] : t.ex[i];
+    const y = T();
+    if (!(own('nom') || own('metier'))) return y.ex[i];
+    const neutral = { accroche: t("Votre phrase d'accroche, en une ligne."), p1: y.i + ' 1', p2: y.i + ' 2', p3: y.i + ' 3',
+      tel_site: '00 00 00 00 00', adresse: own('ville') || t('Votre {0}', (y.a || t('adresse')).toLowerCase()), horaires: t('Vos {0}', (y.h || t('horaires')).toLowerCase()), metier: '', ville: '' };
+    return f in neutral ? neutral[f] : y.ex[i];
   }
   const relabel = (el, txt) => { el.labels[0].firstChild.nodeValue = txt + ' '; };
   function setType() {
-    const t = T();
-    ['p1', 'p2', 'p3'].forEach((f, i) => relabel(E[f], `${t.i} ${i + 1}`));
-    relabel(E.adresse, t.a || 'Adresse'); relabel(E.horaires, t.h || 'Horaires');
-    if (!state.boutonTouched) E.bouton.value = t.b;
+    const y = T();
+    ['p1', 'p2', 'p3'].forEach((f, i) => relabel(E[f], `${y.i} ${i + 1}`));
+    relabel(E.adresse, y.a || t('Adresse')); relabel(E.horaires, y.h || t('Horaires'));
+    if (!state.boutonTouched) E.bouton.value = y.b;
     placeholders();
   }
   function values() {
@@ -132,11 +136,11 @@
     ctx.font = font(d.t[0], d.t[1], s * .55); ctx.fillStyle = c.surAccent; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(initial, x + s / 2, y + s / 2 + s * .04); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   }
-  const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'votre-nom';
-  const kicker = (v) => [v.metier, v.ville].filter(Boolean).join(' à ').toUpperCase();
+  const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || t('votre-nom');
+  const kicker = (v) => [v.metier, v.ville].filter(Boolean).join(t(' à ')).toUpperCase();
   const tracking = (px) => { if ('letterSpacing' in ctx) ctx.letterSpacing = px + 'px'; };
   function draw() {
-    const v = values(); const d = DUOS[v.duo]; const c = palette(); const st = state.stage; const t = T();
+    const v = values(); const d = DUOS[v.duo]; const c = palette(); const st = state.stage; const y = T();
     const initial = (v.nom.match(/[A-Za-zÀ-ÿ0-9]/) || ['?'])[0].toUpperCase();
     const pres = [v.p1, v.p2, v.p3];
     ctx.clearRect(0, 0, 1600, 1000);
@@ -146,13 +150,13 @@
     ctx.save(); ctx.beginPath(); ctx.roundRect(X, Y, W, H, 16); ctx.clip();
     [0, 1, 2].forEach((i) => { ctx.beginPath(); ctx.arc(X + 24 + i * 20, Y + 22, 6, 0, 7); ctx.fillStyle = c.ligne; ctx.fill(); });
     box(X + 380, Y + 9, 320, 26, 13, c.fond);
-    ctx.font = font(d.b[0], 400, 14); ctx.fillStyle = c.secondaire; ctx.textAlign = 'center'; ctx.fillText(slug(v.nom) + '.fr', X + 540, Y + 27); ctx.textAlign = 'left';
+    ctx.font = font(d.b[0], 400, 14); ctx.fillStyle = c.secondaire; ctx.textAlign = 'center'; ctx.fillText(slug(v.nom) + t('.fr'), X + 540, Y + 27); ctx.textAlign = 'left';
     const S = Y + 44; ctx.fillStyle = c.fond; ctx.fillRect(X, S, W, H - 44);
     const L = X + 56, R = X + W - 56;
     if (st >= 1) {
       logo(L, S + 24, 40, d, c, initial);
       text(v.nom, L + 56, S + 52, font(d.t[0], d.t[1], 22), c.texte, 420, 1);
-      ctx.font = font(d.b[0], d.b[1], 15); ctx.textAlign = 'right'; ctx.fillStyle = c.secondaire; ctx.fillText(t.s + '      Infos      Contact', R, S + 50); ctx.textAlign = 'left';
+      ctx.font = font(d.b[0], d.b[1], 15); ctx.textAlign = 'right'; ctx.fillStyle = c.secondaire; ctx.fillText(y.s + '      ' + t('Infos') + '      Contact', R, S + 50); ctx.textAlign = 'left';
       ctx.fillStyle = c.ligne; ctx.fillRect(L, S + 88, R - L, 1);
     }
     let hy = S + 192;
@@ -161,7 +165,7 @@
     if (st >= 4) picture(L + 540, S + 120, R - L - 540, 330, 16, d, c, initial, 160);
     const py = S + 500; const cw = (R - L - 48) / 3;
     if (st >= 5) {
-      text(t.s, L, py, font(d.t[0], d.t[1], 28), c.texte);
+      text(y.s, L, py, font(d.t[0], d.t[1], 28), c.texte);
       const ch = state.phrases.some(Boolean) ? 132 : 100;
       pres.forEach((p, i) => {
         const cx = L + i * (cw + 24);
@@ -174,7 +178,7 @@
     if (st >= 6) {
       const iy = S + 700;
       ctx.fillStyle = c.surface; ctx.fillRect(X, iy, W, H - 744); ctx.fillStyle = c.ligne; ctx.fillRect(X, iy, W, 1);
-      [['Téléphone', v.tel_site], [t.a || 'Adresse', v.adresse], [t.h || 'Horaires', v.horaires]].forEach(([k, val], i) => {
+      [[t('Téléphone'), v.tel_site], [y.a || t('Adresse'), v.adresse], [y.h || t('Horaires'), v.horaires]].forEach(([k, val], i) => {
         const cx = L + i * (cw + 24);
         tracking(1); text(k.toUpperCase(), cx, iy + 40, font(d.b[0], d.b[1], 13), c.secondaire); tracking(0);
         text(val, cx, iy + 70, font(d.b[0], 400, 17), c.texte, cw, 2, 24);
@@ -201,7 +205,7 @@
     if (st >= 3) pill(v.bouton, l, ty + 24, 48, d, c, 16, w);
     let ly = ty + 24 + 48 + 40;
     if (st >= 5) {
-      text(t.s, l, ly, font(d.t[0], d.t[1], 20), c.texte);
+      text(y.s, l, ly, font(d.t[0], d.t[1], 20), c.texte);
       pres.forEach((p, i) => {
         const y = ly + 20 + i * 48;
         ctx.fillStyle = c.ligne; ctx.fillRect(l, y, w, 1);
@@ -210,9 +214,9 @@
       });
     }
     ly += 20 + 3 * 48 + 36;
-    if (st >= 6) [v.tel_site, v.horaires].forEach((t, i) => text(t, l, ly + i * 26, font(d.b[0], 400, 15), c.secondaire, w, 1));
+    if (st >= 6) [v.tel_site, v.horaires].forEach((x, i) => text(x, l, ly + i * 26, font(d.b[0], 400, 15), c.secondaire, w, 1));
     ctx.restore();
-    if (st >= 6) text(`Maquette de ${v.nom} · une première version, à peaufiner ensemble avec Aristide B.`, X, 968, font(d.b[0], d.b[1], 17), c.texte, 1000, 1);
+    if (st >= 6) text(t('Maquette de {0} · une première version, à peaufiner ensemble avec Aristide B.', v.nom), X, 968, font(d.b[0], d.b[1], 17), c.texte, 1000, 1);
   }
   let pending = 0;
   const redraw = () => { cancelAnimationFrame(pending); pending = requestAnimationFrame(draw); };
@@ -256,30 +260,30 @@
   function say(el, msg, tone) { el.textContent = msg; el.dataset.tone = tone || ''; }
   function summary() {
     const v = values(); const c = palette();
-    return { type: v.type, duo: v.duo, nom: v.nom, metier: v.metier, ville: v.ville, accroche: v.accroche, prestations: [v.p1, v.p2, v.p3], bouton: v.bouton,
+    return { langue: LANG, type: v.type, duo: v.duo, nom: v.nom, metier: v.metier, ville: v.ville, accroche: v.accroche, prestations: [v.p1, v.p2, v.p3], bouton: v.bouton,
       telephone_site: v.tel_site, adresse: v.adresse, horaires: v.horaires, couleurs: { fond: c.fond, texte: c.texte, accent: c.accent } };
   }
   async function propose() {
     const btn = $('ia-go'); const st = $('ia-status');
-    if (!own('nom')) { E.nom.focus(); return say(st, "Indiquez d'abord le nom de votre activité, au temps 1.", 'err'); }
-    btn.disabled = true; say(st, 'Je prépare vos textes…');
+    if (!own('nom')) { E.nom.focus(); return say(st, t("Indiquez d'abord le nom de votre activité, au temps 1."), 'err'); }
+    btn.disabled = true; say(st, t('Je prépare vos textes…'));
     try {
-      const jeton = await C.need("Pour recevoir les propositions de l'IA, laissez-moi votre e-mail.");
+      const jeton = await C.need(t("Pour recevoir les propositions de l'IA, laissez-moi votre e-mail."));
       if (!jeton) throw new Error('serveur');
       const c = palette();
-      const d = await C.call('/generer', { jeton, nom: own('nom'), metier: own('metier'), ville: own('ville'), type: E.type.value, duo: E.duo.value,
+      const d = await C.call('/generer', { jeton, langue: LANG, nom: own('nom'), metier: own('metier'), ville: own('ville'), type: E.type.value, duo: E.duo.value,
         couleurs: { fond: c.fond, texte: c.texte, accent: c.accent }, couleurs_photo: state.photoColors, accroche: own('accroche') });
       E.accroche.value = d.accroche || '';
       (d.prestations || []).slice(0, 3).forEach((p, i) => { E['p' + (i + 1)].value = p.titre || ''; state.phrases[i] = p.phrase || ''; });
-      if (!state.boutonTouched && [...E.bouton.options].some((o) => o.text === d.bouton)) E.bouton.value = d.bouton;
+      if (!state.boutonTouched && [...E.bouton.options].some((o) => o.text === t(d.bouton))) E.bouton.value = t(d.bouton);
       state.suggestion = null;
       if (d.couleurs && !state.colorsTouched) setColors(d.couleurs); else state.suggestion = d.couleurs || null;
-      const reste = d.restant >= 0 ? ` Il vous reste ${d.restant} proposition${d.restant > 1 ? 's' : ''} aujourd'hui.` : '';
-      say(st, `Voici une proposition : modifiez-la librement.${reste}`, 'ok');
+      const reste = d.restant >= 0 ? t(" Il vous reste {0} proposition{1} aujourd'hui.", d.restant, d.restant > 1 ? 's' : '') : '';
+      say(st, t('Voici une proposition : modifiez-la librement.') + reste, 'ok');
       $('ia-couleurs').hidden = !state.suggestion;
       placeholders(); build();
     } catch (e) {
-      say(st, e.local ? '' : e.status === 429 ? "Vous avez atteint la limite de propositions pour aujourd'hui. Vous pouvez continuer à la main." : "L'IA ne répond pas pour le moment. Écrivez vos textes, la maquette suit.", 'err');
+      say(st, e.local ? '' : t(e.status === 429 ? "Vous avez atteint la limite de propositions pour aujourd'hui. Vous pouvez continuer à la main." : "L'IA ne répond pas pour le moment. Écrivez vos textes, la maquette suit."), 'err');
     } finally { btn.disabled = false; }
   }
   const envoyer = (jeton, motif) => C.call('/demande', { jeton, atelier: 'site', motif, maquette: summary() });
@@ -288,20 +292,20 @@
     if (!C) { location.href = $('demande-mail').href + encodeURIComponent(' : ' + values().nom); return; }
     btn.disabled = true; say(st, '');
     try {
-      const jeton = await C.need('Laissez-moi votre e-mail : je reçois votre maquette et je reviens vers vous pour la peaufiner.');
+      const jeton = await C.need(t('Laissez-moi votre e-mail : je reçois votre maquette et je reviens vers vous pour la peaufiner.'));
       if (!jeton) throw new Error('serveur');
-      say(st, 'Envoi…');
+      say(st, t('Envoi…'));
       await envoyer(jeton, 'demande');
-      say(st, "C'est envoyé. Je reviens vers vous par e-mail.", 'ok');
+      say(st, t("C'est envoyé. Je reviens vers vous par e-mail."), 'ok');
     } catch (e) {
-      say(st, e.local ? '' : e.status === 429 ? "Vous m'avez déjà envoyé plusieurs maquettes aujourd'hui : je reviens vers vous." : "L'envoi n'a pas marché. Écrivez-moi avec le lien ci-dessous.", e.local ? '' : 'err');
+      say(st, e.local ? '' : t(e.status === 429 ? "Vous m'avez déjà envoyé plusieurs maquettes aujourd'hui : je reviens vers vous." : "L'envoi n'a pas marché. Écrivez-moi avec le lien ci-dessous."), e.local ? '' : 'err');
     } finally { btn.disabled = false; }
   }
   function save() {
     clearInterval(timer); state.stage = 99; draw();
     cv.toBlob((blob) => {
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob); a.download = `maquette-${slug(values().nom)}.png`;
+      a.href = URL.createObjectURL(blob); a.download = t('maquette-') + slug(values().nom) + '.png';
       document.body.append(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     }, 'image/png');
@@ -310,7 +314,7 @@
   async function download() {
     if (!C || (!GATE && !C.jeton)) return save();
     let jeton;
-    try { jeton = await C.need('Votre maquette est prête. Laissez votre e-mail pour la télécharger : je pourrai vous aider à la peaufiner.'); } catch (e) { if (e.local) return; }
+    try { jeton = await C.need(t('Votre maquette est prête. Laissez votre e-mail pour la télécharger : je pourrai vous aider à la peaufiner.')); } catch (e) { if (e.local) return; }
     save();
     if (jeton) envoyer(jeton, 'telechargement').catch(() => null);
   }
