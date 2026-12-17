@@ -136,7 +136,7 @@
     if (st >= 2) {
       label('Couleurs', L, 312, c, d);
       [[t('Fond'), c.fond], [t('Texte'), c.texte], [t('Accent'), c.accent]].forEach(([k, col], i) => {
-        const x = L + i * 220;
+        const x = L + i * 240;
         ctx.beginPath(); ctx.arc(x + 48, 392, 48, 0, 7); ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = c.ligne; ctx.lineWidth = 2; ctx.stroke();
         text(k, x + 112, 384, font(d.b[0], d.b[1], 18), c.texte);
         text(col, x + 112, 412, font(d.b[0], 400, 16), c.secondaire);

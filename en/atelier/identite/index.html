@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-api="https://atelier-api.aristide-bamenou.workers.dev" data-png="email">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workshop: your visual identity · Aristide B.</title>
+<meta name="description" content="Free workshop: your symbol, your colours and your fonts on an identity board, as an image, with a business card and a social post.">
+<link rel="canonical" href="https://aristidebamenou.github.io/portfolio/en/atelier/identite/">
+<link rel="alternate" hreflang="fr" href="https://aristidebamenou.github.io/portfolio/atelier/identite/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aristidebamenou.github.io/portfolio/en/atelier/identite/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Workshop: your visual identity · Aristide B.">
+<meta property="og:description" content="Pick your symbol, your colours and your fonts, leave with your identity board.">
+<meta property="og:image" content="https://aristidebamenou.github.io/portfolio/og-image-en.png?v=4">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/fraunces-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../css/tokens.css?v=2026-12-17c">
+<link rel="stylesheet" href="../../../css/atelier.css?v=2026-12-17e">
+<link rel="stylesheet" href="../../../css/identite.css?v=2026-12-17c">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../../" aria-label="Aristide B., back to home">Aristide B<i>.</i></a>
+<nav class="anchors" aria-label="Sections">
+<a href="../../#besoin">Services</a>
+<a href="../../#realisations">Work</a>
+<a href="../../#cv">Hiring</a>
+</nav>
+<a class="lang" href="../../../atelier/identite/" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
+<a class="btn-ghost" href="#suite">Contact</a>
+</header>
+<main class="atelier">
+<section class="at-intro">
+<p class="kicker">Free workshop · Visual identity</p>
+<h1>Your visual identity, in three choices</h1>
+<p class="lead">A symbol, colours, fonts: you leave with your identity board as an image, applied to a business card and a social post. It is a first version: we refine it together.</p>
+<ol class="at-steps">
+<li><a href="#choix-nom">Your name</a></li>
+<li><a href="#choix-style">Colours and fonts</a></li>
+<li><a href="#choix-symbole">Your symbol</a></li>
+</ol>
+</section>
+<form class="at-form" id="identite" novalidate>
+<fieldset class="at-step" id="choix-nom">
+<legend><span class="kicker">Choice 1</span><span class="at-title">Your name</span></legend>
+<div class="at-fields">
+<label>Name of your business <input name="nom" maxlength="30" autocomplete="organization" placeholder="Sana Studio" required></label>
+<label>Your trade <input name="metier" maxlength="40" placeholder="Florist"></label>
+<label class="at-wide">Your tagline, in a few words <input name="phrase" maxlength="60" placeholder="Seasonal flowers, arranged for you."></label>
+</div>
+</fieldset>
+<fieldset class="at-step" id="choix-style">
+<legend><span class="kicker">Choice 2</span><span class="at-title">Colours and fonts</span></legend>
+<label class="at-file">A photo that feels like you, to take your colours from
+<input type="file" name="photo" accept="image/*">
+<span class="at-help">It stays on your device: it is never sent anywhere.</span>
+</label>
+<fieldset class="at-group">
+<legend>Your colours</legend>
+<p class="at-help">Choose freely. If some text becomes hard to read, I will tell you.</p>
+<div class="at-colors">
+<label><input type="color" name="fond" value="#f7f1ea"> Background</label>
+<label><input type="color" name="texte" value="#2b2a26"> Text</label>
+<label><input type="color" name="accent" value="#7a4e8c"> Accent</label>
+</div>
+<button class="btn-ghost at-small" type="button" id="photo-couleurs" hidden>Use the colours of my photo</button>
+<div class="at-alert" id="contraste" role="status" hidden></div>
+</fieldset>
+<fieldset class="at-group">
+<legend>Your fonts</legend>
+<p class="at-help">Three pairs: one font for headings, one for text.</p>
+<div class="at-duos">
+<label class="at-duo"><input type="radio" name="duo" value="chaleureux" checked><span class="at-aa" style="font-family:'Young Serif',serif">Aa</span><b>Warm</b><span>Young Serif and Work Sans. A rounded serif, a frank sans: crafted and reassuring.</span></label>
+<label class="at-duo"><input type="radio" name="duo" value="net"><span class="at-aa" style="font-family:Manrope,sans-serif;font-weight:700">Aa</span><b>Clean</b><span>Manrope and Inter. Two crisp sans serifs: modern, clear, professional.</span></label>
+<label class="at-duo"><input type="radio" name="duo" value="elegant"><span class="at-aa" style="font-family:'DM Serif Display',serif">Aa</span><b>Elegant</b><span>DM Serif Display and DM Sans. A fine, high-contrast serif: refined and gentle.</span></label>
+</div>
+</fieldset>
+</fieldset>
+<fieldset class="at-step" id="choix-symbole">
+<legend><span class="kicker">Choice 3</span><span class="at-title">Your symbol</span></legend>
+<p class="at-help">It sits next to your name, and works on its own as your profile picture or stamp.</p>
+<div class="at-duos id-syms">
+<label class="at-duo"><input type="radio" name="symbole" value="carre" checked><span class="id-sym id-carre" aria-hidden="true">A</span><b>Initial</b><span>Your initial in a square: simple and solid.</span></label>
+<label class="at-duo"><input type="radio" name="symbole" value="rond"><span class="id-sym id-rond" aria-hidden="true">A</span><b>Badge</b><span>Your initial in a circle: soft and welcoming.</span></label>
+<label class="at-duo"><input type="radio" name="symbole" value="mono"><span class="id-sym id-mono" aria-hidden="true">AS</span><b>Monogram</b><span>Two initials in a circle: a signature, the classic way.</span></label>
+<label class="at-duo"><input type="radio" name="symbole" value="point"><span class="id-sym id-point" aria-hidden="true">A<i>.</i></span><b>Full stop</b><span>Your name followed by a coloured dot: quiet and modern.</span></label>
+</div>
+</fieldset>
+</form>
+<section class="at-preview" id="apercu" aria-labelledby="apercu-titre">
+<div class="at-preview-in">
+<h2 id="apercu-titre">Your identity board</h2>
+<canvas id="planche" width="1600" height="1000" role="img" aria-label="Your identity board: symbol and name, colours, fonts, business card, social post and profile picture" hidden></canvas>
+<noscript><p class="at-help">The board is drawn with JavaScript, which seems to be turned off. You can <a href="mailto:aristide.bamenou@proton.me?subject=My%20visual%20identity">email me directly</a>.</p></noscript>
+<p class="at-help" id="apercu-aide" hidden>A first version: while a field is empty, it shows an example. Symbol, colours and fonts are refined together afterwards.</p>
+<div class="at-row"><button class="btn-ghost" type="button" id="png" hidden>Download the board (PNG)</button><button class="btn-ghost" type="button" id="rejouer" hidden>Watch it build again</button><a class="btn-ghost" id="vers-site" href="../">Continue with my one-page website →</a></div>
+</div>
+</section>
+<section class="at-next" id="suite" aria-labelledby="suite-titre">
+<h2 id="suite-titre">What next?</h2>
+<p>This board is a starting point. Send it to me: we refine it together (symbol, shades, fonts), then I deliver your logo and its variations, ready for the web, print and social media. The first conversation is free.</p>
+<a class="btn" href="mailto:aristide.bamenou@proton.me?subject=My%20visual%20identity" id="demande">Refine my identity together</a>
+<p class="at-status" id="demande-status" role="status"></p>
+</section>
+</main>
+<footer class="site-footer"><div class="container"><span>Aristide B. · Full-stack Developer · Paris</span><span class="mono">Workshop: no trackers or cookies · <a href="../../confidentialite/">Your data</a></span></div></footer>
+<script src="../../../js/atelier-en.js?v=2026-12-17e"></script>
+<script src="../../../js/contact.js?v=2026-12-17e"></script>
+<script src="../../../js/identite.js?v=2026-12-17e"></script>
+</body>
+</html>

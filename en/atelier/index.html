@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-api="https://atelier-api.aristide-bamenou.workers.dev" data-png="email">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workshop: your one-page website · Aristide B.</title>
+<meta name="description" content="Free workshop: your colours, your fonts, your details, and a mockup of your one-page website as an image.">
+<link rel="canonical" href="https://aristidebamenou.github.io/portfolio/en/atelier/">
+<link rel="alternate" hreflang="fr" href="https://aristidebamenou.github.io/portfolio/atelier/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aristidebamenou.github.io/portfolio/en/atelier/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Workshop: your one-page website · Aristide B.">
+<meta property="og:description" content="Pick your colours and fonts, add your details, leave with a mockup of your website.">
+<meta property="og:image" content="https://aristidebamenou.github.io/portfolio/og-image-en.png?v=4">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/fraunces-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/tokens.css?v=2026-12-17c">
+<link rel="stylesheet" href="../../css/atelier.css?v=2026-12-17e">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../" aria-label="Aristide B., back to home">Aristide B<i>.</i></a>
+<nav class="anchors" aria-label="Sections">
+<a href="../#besoin">Services</a>
+<a href="../#realisations">Work</a>
+<a href="../#cv">Hiring</a>
+</nav>
+<a class="lang" href="../../atelier/" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
+<a class="btn-ghost" href="#suite">Contact</a>
+</header>
+<main class="atelier">
+<section class="at-intro">
+<p class="kicker">Free workshop · Showcase website</p>
+<h1>Your one-page website, in two steps</h1>
+<p class="lead">Choose your colours, your fonts and the kind of website that fits your needs: you leave with a first mockup, as an image. It is a starting point: we refine it together, then I put your website online.</p>
+<ol class="at-steps">
+<li><a href="#identite">Your identity</a></li>
+<li><a href="#site">Your website</a></li>
+<li><a href="#apercu">Your mockup</a></li>
+</ol>
+</section>
+<form class="at-form" id="atelier" novalidate>
+<fieldset class="at-step" id="identite">
+<legend><span class="kicker">Step 1</span><span class="at-title">Your identity</span></legend>
+<div class="at-fields">
+<label>Name of your business <input name="nom" maxlength="40" autocomplete="organization" placeholder="Morel Joinery" required></label>
+<label>Your trade <input name="metier" maxlength="40" placeholder="Carpenter"></label>
+<label>Your town <input name="ville" maxlength="30" autocomplete="address-level2" placeholder="Leeds"></label>
+</div>
+<p class="at-help">To go further, <a href="identite/">the visual identity workshop</a> adds a symbol, a business card and a social post.</p>
+<label class="at-file">A photo or your logo, if you like
+<input type="file" name="photo" accept="image/*">
+<span class="at-help">It stays on your device: it is never sent anywhere.</span>
+</label>
+<fieldset class="at-group">
+<legend>Your colours</legend>
+<p class="at-help">Choose freely. If some text becomes hard to read, I will tell you.</p>
+<div class="at-colors">
+<label><input type="color" name="fond" value="#f6efe6"> Background</label>
+<label><input type="color" name="texte" value="#2e2620"> Text</label>
+<label><input type="color" name="accent" value="#b4532a"> Buttons and links</label>
+</div>
+<button class="btn-ghost at-small" type="button" id="photo-couleurs" hidden>Use the colours of my photo</button>
+<div class="at-alert" id="contraste" role="status" hidden></div>
+</fieldset>
+<fieldset class="at-group">
+<legend>Your fonts</legend>
+<p class="at-help">Three pairs: one font for headings, one for text.</p>
+<div class="at-duos">
+<label class="at-duo"><input type="radio" name="duo" value="chaleureux" checked><span class="at-aa" style="font-family:'Young Serif',serif">Aa</span><b>Warm</b><span>Young Serif and Work Sans. A rounded serif, a frank sans: crafted and reassuring.</span></label>
+<label class="at-duo"><input type="radio" name="duo" value="net"><span class="at-aa" style="font-family:Manrope,sans-serif;font-weight:700">Aa</span><b>Clean</b><span>Manrope and Inter. Two crisp sans serifs: modern, clear, professional.</span></label>
+<label class="at-duo"><input type="radio" name="duo" value="elegant"><span class="at-aa" style="font-family:'DM Serif Display',serif">Aa</span><b>Elegant</b><span>DM Serif Display and DM Sans. A fine, high-contrast serif: refined and gentle.</span></label>
+</div>
+</fieldset>
+</fieldset>
+<fieldset class="at-step" id="site">
+<legend><span class="kicker">Step 2</span><span class="at-title">Your website</span></legend>
+<fieldset class="at-group">
+<legend>Your need</legend>
+<p class="at-help">Each need has its own kind of website, with its own sections.</p>
+<div class="at-duos at-types">
+<label class="at-duo"><input type="radio" name="type" value="services" checked><b>Present my services</b><span>Trades, service providers: your services and a button to request a quote.</span></label>
+<label class="at-duo"><input type="radio" name="type" value="rdv"><b>Take appointments</b><span>Practitioners, hairdressers, coaches: your sessions and a booking button.</span></label>
+<label class="at-duo"><input type="radio" name="type" value="commerce"><b>Bring people to my shop</b><span>Restaurants, shops: your specialities, your opening hours and a button to book.</span></label>
+<label class="at-duo"><input type="radio" name="type" value="asso"><b>Promote a non-profit</b><span>What you do, your drop-in hours and a button to join.</span></label>
+<label class="at-duo"><input type="radio" name="type" value="travail"><b>Show my work</b><span>Photographers, creatives, freelancers: your work and a button to get in touch.</span></label>
+</div>
+</fieldset>
+<div class="at-ia" id="ia" hidden>
+<h2>A first version written by AI</h2>
+<p class="at-help">The AI suggests a headline, three items for your kind of website, and colours that match your photo. You can change everything afterwards. It goes through my server (Claude, by Anthropic) and never receives your email.</p>
+<button class="btn" type="button" id="ia-go">Suggest my text</button>
+<p class="at-status" id="ia-status" role="status"></p>
+<button class="btn-ghost at-small" type="button" id="ia-couleurs" hidden>Try the suggested colours</button>
+</div>
+<div class="at-fields">
+<label class="at-wide">Your headline <textarea name="accroche" rows="2" maxlength="110" placeholder="Furniture and fittings built to last, designed with you."></textarea></label>
+<label>Service 1 <input name="p1" maxlength="28" placeholder="Kitchens"></label>
+<label>Service 2 <input name="p2" maxlength="28" placeholder="Wardrobes"></label>
+<label>Service 3 <input name="p3" maxlength="28" placeholder="Staircases"></label>
+<label>The main button
+<select name="bouton">
+<option>Request a quote</option>
+<option>Call</option>
+<option>Book an appointment</option>
+<option>Book a table</option>
+<option>Get in touch</option>
+<option>Join us</option>
+</select>
+</label>
+</div>
+<h3 class="at-sub">Useful details</h3>
+<div class="at-fields">
+<label>Phone shown <input type="tel" name="tel_site" maxlength="20" placeholder="0113 000 0000"></label>
+<label>Address <input name="adresse" maxlength="60" placeholder="12 Market Street, Leeds"></label>
+<label class="at-wide">Opening hours <input name="horaires" maxlength="40" placeholder="Monday to Friday, 8 am to 6 pm"></label>
+</div>
+<p class="at-mobile-only"><a href="#apercu">See my mockup ↓</a></p>
+</fieldset>
+</form>
+<section class="at-preview" id="apercu" aria-labelledby="apercu-titre">
+<div class="at-preview-in">
+<h2 id="apercu-titre">Your mockup</h2>
+<canvas id="maquette" width="1600" height="1000" role="img" aria-label="Preview of your website, on desktop and on phone" hidden></canvas>
+<noscript><p class="at-help">The mockup is drawn with JavaScript, which seems to be turned off. You can <a href="mailto:aristide.bamenou@proton.me?subject=My%20one-page%20website">email me directly</a>.</p></noscript>
+<p class="at-help" id="apercu-aide" hidden>A first version: while a field is empty, it shows an example. Text, photos and sections are refined together afterwards.</p>
+<div class="at-row"><button class="btn-ghost" type="button" id="png" hidden>Download the mockup (PNG)</button><button class="btn-ghost" type="button" id="rejouer" hidden>Watch it build again</button></div>
+</div>
+</section>
+<section class="at-next" id="suite" aria-labelledby="suite-titre">
+<h2 id="suite-titre">What next?</h2>
+<p>This mockup is a starting point. Send it to me: we refine it together (text, photos, sections), then I put your website online under your name, with more pages if needed. The first conversation is free.</p>
+<button class="btn" type="button" id="demande" hidden>Send my mockup to Aristide</button>
+<p class="at-status" id="demande-status" role="status"></p>
+<p class="at-fallback"><a href="mailto:aristide.bamenou@proton.me?subject=My%20one-page%20website" id="demande-mail">Email aristide.bamenou@proton.me</a></p>
+</section>
+</main>
+<footer class="site-footer"><div class="container"><span>Aristide B. · Full-stack Developer · Paris</span><span class="mono">Workshop: no trackers or cookies · AI through my server · <a href="../confidentialite/">Your data</a></span></div></footer>
+<script src="../../js/atelier-en.js?v=2026-12-17e"></script>
+<script src="../../js/contact.js?v=2026-12-17e"></script>
+<script src="../../js/atelier.js?v=2026-12-17e"></script>
+</body>
+</html>
