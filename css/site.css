@@ -240,7 +240,7 @@ a:not([class]):focus-visible { border-radius: var(--radius-sm); }
 .works { display: none; }
 @media (min-width: 640px) {
   .proofs { display: none; }
-  .works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); padding: 0; list-style: none; }
+  .works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); padding: 0; list-style: none; }
   .works li { display: flex; flex-direction: column; padding: var(--space-4); border: 1px solid var(--color-line); border-radius: var(--radius-md); background: var(--color-card); }
   .works h3 { margin: 0 0 var(--space-2); font-size: var(--text-base); }
   .works li > p:not(.kicker) { flex: 1; font-size: var(--text-sm); line-height: 1.5; color: var(--color-muted); }
@@ -255,7 +255,12 @@ a:not([class]):focus-visible { border-radius: var(--radius-sm); }
   .v-ab span { display: none; flex: none; width: 16px; height: 16px; border-radius: var(--radius-pill); background: var(--color-pro); }
   .v-ab span:nth-of-type(2) { background: var(--color-accent); }
   .v-ab span:nth-of-type(3) { background: var(--color-text); }
+  .v-at { background: var(--color-bg); border: 1px solid var(--color-line); }
+  .v-at b { margin-right: auto; font: 700 var(--text-2xl)/1 var(--font-title); }
+  .v-at span { flex: none; width: 24px; height: 24px; border-radius: var(--radius-sm); background: #7A4E8C; }
+  .v-at span:nth-of-type(2) { background: #3D6B5A; }
+  .v-at span:nth-of-type(3) { background: var(--color-text); }
   .works .mono { font-size: var(--text-sm); color: var(--color-muted); }
 }
-@media (min-width: 1024px) { .works { gap: var(--space-5); } .work-v { height: 128px; } .v-1001 strong { font-size: var(--text-3xl); } .v-ab .brand { font-size: var(--text-xl); } .v-ab span { display: block; } }
+@media (min-width: 1024px) { .works { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); } .work-v { height: 128px; } .v-1001 strong { font-size: var(--text-3xl); } .v-ab .brand { font-size: var(--text-xl); } .v-ab span { display: block; } }
 .stories .to-contact { display: none; }
