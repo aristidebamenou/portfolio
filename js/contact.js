@@ -5,6 +5,7 @@ window.atelierContact = (() => {
   'use strict';
   const API = (document.documentElement.dataset.api || '').replace(/\/$/, '');
   if (!API) return null;
+  const CONF = new URL('../confidentialite/', document.currentScript.src).href;
   let jeton = null;
   async function call(path, body) {
     const res = await fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
@@ -22,7 +23,7 @@ window.atelierContact = (() => {
 <label><span>Votre téléphone <span class="at-opt">(facultatif)</span></span> <input type="tel" name="telephone" maxlength="20" autocomplete="tel"></label>
 <label class="at-hp" aria-hidden="true">Site web <input name="site_web" tabindex="-1" autocomplete="off"></label>
 <label class="at-check"><input type="checkbox" name="consentement" required> J'accepte qu'Aristide B. me recontacte au sujet de mon projet.</label>
-<p class="at-help">Gardées 12 mois, puis effacées. Un e-mail suffit pour les faire effacer avant. Elles ne sont jamais transmises à l'IA.</p>
+<p class="at-help">Gardées 12 mois, puis effacées. Un e-mail suffit pour les faire effacer avant. Elles ne sont jamais transmises à l'IA. <a href="${CONF}" target="_blank" rel="noopener">Vos données</a></p>
 <p class="at-status" role="status"></p>
 <div class="at-row"><button class="btn" value="ok">Continuer</button><button class="btn-ghost" value="non" formnovalidate>Annuler</button></div>
 </form>`;

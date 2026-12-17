@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Confidentialité des ateliers · Aristide B.</title>
+<meta name="description" content="Ce que deviennent vos coordonnées quand vous utilisez les ateliers gratuits d'Aristide B. : pourquoi, combien de temps, qui y a accès et comment les faire effacer.">
+<link rel="canonical" href="https://aristidebamenou.github.io/portfolio/confidentialite/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/fraunces-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/tokens.css?v=2026-12-16d">
+<link rel="stylesheet" href="../css/site.css?v=2026-12-16d">
+<style>
+.conf { max-width: 68ch; }
+.conf h2 { margin-top: var(--space-7); }
+.conf h2:first-of-type { margin-top: var(--space-6); }
+.conf p, .conf li { line-height: 1.65; }
+.conf ul { padding-left: var(--space-5); }
+.conf li + li { margin-top: var(--space-2); }
+.conf .maj { color: var(--color-muted); font-size: var(--text-sm); }
+.conf dl { display: grid; gap: var(--space-1) var(--space-5); margin: var(--space-4) 0 0; }
+.conf dt { font: 500 var(--text-xs)/1.5 var(--font-mono); color: var(--color-link); margin-top: var(--space-3); }
+.conf dd { margin: 0; }
+@media (min-width: 640px) { .conf dl { grid-template-columns: max-content 1fr; } .conf dt { margin-top: 0; padding-top: .2em; } }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../" aria-label="Aristide B., retour à l'accueil">Aristide B<i>.</i></a>
+  <nav class="anchors" aria-label="Sections">
+    <a href="../atelier/">Atelier site</a>
+    <a href="../atelier/identite/">Atelier identité</a>
+  </nav>
+  <a class="btn-ghost" id="top-contact" href="#contact">Contact</a>
+</header>
+
+<main>
+<section class="band"><div class="container conf">
+  <p class="kicker">Confidentialité</p>
+  <h1>Vos données dans les ateliers</h1>
+  <p class="lead">Les ateliers sont gratuits et sans traceur. Vos coordonnées servent à une seule chose : vous recontacter au sujet de votre projet.</p>
+  <p class="maj">Mise à jour le 17 décembre 2026</p>
+
+  <h2>Qui s'en occupe</h2>
+  <p>Aristide Bamenou (Aristide B.), développeur fullstack indépendant à Paris, est responsable de ces données. Pour toute question : <a href="mailto:aristide.bamenou@proton.me?subject=Mes%20donn%C3%A9es">aristide.bamenou@proton.me</a>.</p>
+
+  <h2>Ce qui est enregistré</h2>
+  <p>Seulement si vous laissez vos coordonnées, pour télécharger votre image ou m'envoyer votre maquette :</p>
+  <ul>
+    <li>votre e-mail, et votre téléphone si vous le donnez ;</li>
+    <li>la date de votre accord ;</li>
+    <li>les choix de votre maquette : nom, métier, textes, couleurs, polices.</li>
+  </ul>
+  <p>Ce qui n'est jamais enregistré :</p>
+  <ul>
+    <li>votre photo : elle reste dans votre navigateur et n'est envoyée nulle part ;</li>
+    <li>votre adresse IP : seule une empreinte qui change chaque jour sert à limiter les abus ;</li>
+    <li>rien n'est déposé dans votre navigateur : ni cookie ni stockage local.</li>
+  </ul>
+
+  <h2>Pourquoi</h2>
+  <p>Pour vous recontacter au sujet de votre projet, et pour rien d'autre : pas de lettre d'information, pas de publicité, aucune revente. La base légale est votre consentement, donné en cochant la case. Vous pouvez le retirer à tout moment.</p>
+
+  <h2>Combien de temps</h2>
+  <p>12 mois après votre dernier passage dans un atelier. Ensuite, tout est effacé automatiquement. Si nous travaillons ensemble, les échanges liés au projet suivent les règles du devis.</p>
+
+  <h2>Qui y a accès</h2>
+  <p>Moi seul, depuis une page protégée par mot de passe. Pour fonctionner, l'atelier s'appuie sur trois services :</p>
+  <dl>
+    <dt>Cloudflare</dt><dd>héberge le petit serveur des ateliers et la base où sont gardées vos coordonnées.</dd>
+    <dt>Resend</dt><dd>m'envoie un e-mail à chaque demande, avec votre e-mail et votre maquette.</dd>
+    <dt>Anthropic (Claude)</dt><dd>reçoit seulement les textes de l'atelier pour proposer des réglages. Jamais votre e-mail, votre téléphone ni votre photo. Ces textes ne servent pas à entraîner ses modèles.</dd>
+  </dl>
+  <p>Ces services sont en partie situés aux États-Unis. Les transferts sont encadrés par le cadre de protection des données entre l'Union européenne et les États-Unis, ou par les clauses contractuelles types de la Commission européenne. Le site lui-même est hébergé par GitHub Pages.</p>
+
+  <h2>Vos droits</h2>
+  <p>Vous pouvez à tout moment demander à voir vos données, à les corriger, à les effacer, à en limiter l'usage, à vous y opposer ou à les récupérer. Un e-mail suffit, je réponds sous un mois au plus tard, en général sous 48 h.</p>
+  <p>Si la réponse ne vous convient pas, vous pouvez adresser une réclamation à la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
+</div></section>
+
+<section class="band" id="contact"><div class="container contact-card">
+  <div>
+    <h2>Faire effacer vos données</h2>
+    <p>Écrivez-moi depuis l'adresse que vous avez donnée dans l'atelier. L'effacement est fait sous 48 h, et je vous le confirme.</p>
+    <p class="mail">aristide.bamenou@proton.me</p>
+  </div>
+  <a class="btn" href="mailto:aristide.bamenou@proton.me?subject=Effacer%20mes%20donn%C3%A9es">Demander l'effacement</a>
+</div></section>
+</main>
+
+<footer class="site-footer"><div class="container"><span>Aristide B. · Développeur Fullstack · Paris</span><span class="mono">Aucun traceur ni cookie</span></div></footer>
+</body>
+</html>

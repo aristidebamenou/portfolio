@@ -136,3 +136,4 @@ input[type=file]::file-selector-button { min-height: 44px; margin-right: var(--s
   .at-preview-in { position: sticky; top: var(--space-9); }
   .at-mobile-only { display: none; }
 }
+.site-footer a { color: var(--color-panel-link); }
