@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr" data-api="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier : votre site d'une page · Aristide B.</title>
+<meta name="description" content="Atelier gratuit : vos couleurs, vos polices, vos informations, et la maquette de votre site d'une page en image.">
+<link rel="canonical" href="https://aristidebamenou.github.io/portfolio/atelier/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aristidebamenou.github.io/portfolio/atelier/">
+<meta property="og:title" content="Atelier : votre site d'une page · Aristide B.">
+<meta property="og:description" content="Choisissez vos couleurs et vos polices, ajoutez vos informations, repartez avec la maquette de votre site.">
+<meta property="og:image" content="https://aristidebamenou.github.io/portfolio/og-image.png?v=4">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/fraunces-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/tokens.css?v=2026-12-17a">
+<link rel="stylesheet" href="../css/atelier.css?v=2026-12-17a">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../" aria-label="Aristide B., retour à l'accueil">Aristide B<i>.</i></a>
+<nav class="anchors" aria-label="Sections">
+<a href="../#besoin">Offres</a>
+<a href="../#realisations">Réalisations</a>
+<a href="../#cv">Vous recrutez</a>
+</nav>
+<a class="btn-ghost" href="#suite">Contact</a>
+</header>
+<main class="atelier">
+<section class="at-intro">
+<p class="kicker">Atelier gratuit · Site vitrine</p>
+<h1>Votre site d'une page, en deux temps</h1>
+<p class="lead">Choisissez vos couleurs et vos polices, ajoutez vos informations : vous repartez avec la maquette de votre site, en image. Pour le mettre en ligne ou ajouter des pages, on en parle ensemble.</p>
+<ol class="at-steps">
+<li><a href="#identite">Votre identité</a></li>
+<li><a href="#site">Votre site</a></li>
+<li><a href="#apercu">Votre maquette</a></li>
+</ol>
+</section>
+<form class="at-form" id="atelier" novalidate>
+<fieldset class="at-step" id="identite">
+<legend><span class="kicker">Temps 1</span><span class="at-title">Votre identité</span></legend>
+<div class="at-fields">
+<label>Nom de votre activité <input name="nom" maxlength="40" autocomplete="organization" placeholder="Menuiserie Morel" required></label>
+<label>Votre métier <input name="metier" maxlength="40" placeholder="Menuisier"></label>
+<label>Votre ville <input name="ville" maxlength="30" autocomplete="address-level2" placeholder="Lyon"></label>
+</div>
+<label class="at-file">Une photo ou votre logo, si vous voulez
+<input type="file" name="photo" accept="image/*">
+<span class="at-help">Elle reste sur votre appareil : elle n'est envoyée nulle part.</span>
+</label>
+<fieldset class="at-group">
+<legend>Vos couleurs</legend>
+<p class="at-help">Choisissez librement. Si un texte devient difficile à lire, je vous le signale.</p>
+<div class="at-colors">
+<label><input type="color" name="fond" value="#f6efe6"> Fond</label>
+<label><input type="color" name="texte" value="#2e2620"> Texte</label>
+<label><input type="color" name="accent" value="#b4532a"> Boutons et liens</label>
+</div>
+<button class="btn-ghost at-small" type="button" id="photo-couleurs" hidden>Prendre les couleurs de ma photo</button>
+<div class="at-alert" id="contraste" role="status" hidden></div>
+</fieldset>
+<fieldset class="at-group">
+<legend>Vos polices</legend>
+<p class="at-help">Trois duos : une police pour les titres, une pour le texte.</p>
+<div class="at-duos">
+<label class="at-duo"><input type="radio" name="duo" value="chaleureux" checked><span class="at-aa" style="font-family:'Young Serif',serif">Aa</span><b>Chaleureux</b><span>Young Serif et Work Sans. Une serif ronde, une linéale franche : artisanal et rassurant.</span></label>
+<label class="at-duo"><input type="radio" name="duo" value="net"><span class="at-aa" style="font-family:Manrope,sans-serif;font-weight:700">Aa</span><b>Net</b><span>Manrope et Inter. Deux linéales nettes : moderne, clair, professionnel.</span></label>
+<label class="at-duo"><input type="radio" name="duo" value="elegant"><span class="at-aa" style="font-family:'DM Serif Display',serif">Aa</span><b>Élégant</b><span>DM Serif Display et DM Sans. Une serif fine et contrastée : raffiné et doux.</span></label>
+</div>
+</fieldset>
+</fieldset>
+<fieldset class="at-step" id="site">
+<legend><span class="kicker">Temps 2</span><span class="at-title">Votre site</span></legend>
+<div class="at-ia" id="ia" hidden>
+<h2>Une première version écrite par l'IA</h2>
+<p class="at-help">L'IA propose une phrase d'accroche, trois prestations, et des couleurs accordées à votre photo. Vous pouvez tout modifier ensuite. Laissez-moi vos coordonnées : je ne les utilise que pour vous recontacter au sujet de votre site.</p>
+<div class="at-fields">
+<label>Votre e-mail <input type="email" name="email" maxlength="120" autocomplete="email" required></label>
+<label><span>Votre téléphone <span class="at-opt">(facultatif)</span></span> <input type="tel" name="telephone" maxlength="20" autocomplete="tel"></label>
+</div>
+<label class="at-hp" aria-hidden="true">Site web <input name="site_web" tabindex="-1" autocomplete="off"></label>
+<label class="at-check"><input type="checkbox" name="consentement" required> J'accepte qu'Aristide B. me recontacte au sujet de mon site.</label>
+<p class="at-help">Vos coordonnées sont gardées 12 mois, puis effacées. Un e-mail suffit pour les faire effacer avant. Cet atelier utilise une IA (Claude, d'Anthropic) par mon serveur : votre e-mail ne lui est jamais transmis.</p>
+<button class="btn" type="button" id="ia-go">Proposer mes textes</button>
+<p class="at-status" id="ia-status" role="status"></p>
+<button class="btn-ghost at-small" type="button" id="ia-couleurs" hidden>Essayer les couleurs proposées</button>
+</div>
+<div class="at-fields">
+<label class="at-wide">Votre phrase d'accroche <textarea name="accroche" rows="2" maxlength="110" placeholder="Des meubles et agencements faits pour durer, dessinés avec vous."></textarea></label>
+<label>Prestation 1 <input name="p1" maxlength="28" placeholder="Cuisines"></label>
+<label>Prestation 2 <input name="p2" maxlength="28" placeholder="Placards"></label>
+<label>Prestation 3 <input name="p3" maxlength="28" placeholder="Escaliers"></label>
+<label>Le bouton principal
+<select name="bouton">
+<option>Demander un devis</option>
+<option>Appeler</option>
+<option>Prendre rendez-vous</option>
+<option>Réserver</option>
+<option>Écrire</option>
+<option>Nous rejoindre</option>
+</select>
+</label>
+</div>
+<h3 class="at-sub">Les informations utiles</h3>
+<div class="at-fields">
+<label>Téléphone affiché <input type="tel" name="tel_site" maxlength="20" placeholder="04 00 00 00 00"></label>
+<label>Adresse <input name="adresse" maxlength="60" placeholder="12 rue des Artisans, Lyon"></label>
+<label class="at-wide">Horaires <input name="horaires" maxlength="40" placeholder="Du lundi au vendredi, 8 h à 18 h"></label>
+</div>
+<p class="at-mobile-only"><a href="#apercu">Voir ma maquette ↓</a></p>
+</fieldset>
+</form>
+<section class="at-preview" id="apercu" aria-labelledby="apercu-titre">
+<div class="at-preview-in">
+<h2 id="apercu-titre">Votre maquette</h2>
+<canvas id="maquette" width="1600" height="1000" role="img" aria-label="Aperçu de votre site, sur ordinateur et sur téléphone" hidden></canvas>
+<figure class="at-demo" id="demo" role="img" aria-label="Un site d'une page se construit : le nom, le titre, le bouton, la photo, puis les prestations et les informations utiles.">
+<div class="at-demo-site" aria-hidden="true">
+<span class="d-nav" style="--d:0s"><i></i><b>Menuiserie Morel</b></span>
+<span class="d-kick" style="--d:.5s">Menuisier à Lyon</span>
+<span class="d-h1" style="--d:.9s">Des meubles faits pour durer, dessinés avec vous.</span>
+<span class="d-btn" style="--d:1.5s">Demander un devis</span>
+<span class="d-pic" style="--d:1.2s">M</span>
+<span class="d-cards" style="--d:2s"><i>Cuisines</i><i>Placards</i><i>Escaliers</i></span>
+<span class="d-info" style="--d:2.5s">04 00 00 00 00 · 12 rue des Artisans, Lyon · 8 h à 18 h</span>
+</div>
+</figure>
+<noscript><p class="at-help">Votre propre maquette se dessine avec JavaScript, qui semble désactivé. Vous pouvez aussi <a href="mailto:aristide.bamenou@proton.me?subject=Mon%20site%20d%27une%20page">m'écrire directement</a>.</p></noscript>
+<p class="at-help" id="apercu-aide" hidden>Tant qu'un champ est vide, la maquette montre un exemple.</p>
+<div class="at-row"><button class="btn-ghost" type="button" id="png" hidden>Télécharger la maquette (PNG)</button><button class="btn-ghost" type="button" id="rejouer" hidden>Revoir la construction</button></div>
+</div>
+</section>
+<section class="at-next" id="suite" aria-labelledby="suite-titre">
+<h2 id="suite-titre">Et ensuite ?</h2>
+<p>Vous voulez ce site en ligne, à votre nom, ou plus de pages ? Envoyez-moi votre maquette : je reviens vers vous par e-mail, et le premier échange est gratuit.</p>
+<button class="btn" type="button" id="demande" hidden>Compléter mon site</button>
+<p class="at-status" id="demande-status" role="status"></p>
+<p class="at-fallback"><a href="mailto:aristide.bamenou@proton.me?subject=Mon%20site%20d%27une%20page" id="demande-mail">Écrire à aristide.bamenou@proton.me</a></p>
+</section>
+</main>
+<footer class="site-footer"><div class="container"><span>Aristide B. · Développeur Fullstack · Paris</span><span class="mono">Atelier : aucun traceur ni cookie · IA par mon serveur</span></div></footer>
+<script src="../js/atelier.js?v=2026-12-17a"></script>
+</body>
+</html>

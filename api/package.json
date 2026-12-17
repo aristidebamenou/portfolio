@@ -1,0 +1,19 @@
+{
+  "name": "atelier-api",
+  "private": true,
+  "type": "module",
+  "description": "API de l'atelier « site une page » : contacts, textes proposés par Claude, e-mail à Aristide.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute atelier --remote --file=schema.sql",
+    "db:init:local": "wrangler d1 execute atelier --local --file=schema.sql",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.175.0"
+  }
+}

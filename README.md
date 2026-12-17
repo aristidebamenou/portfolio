@@ -41,9 +41,21 @@ Puis ouvrir http://localhost:8000. Les stories ne s'affichent que sous 640 px de
 - `services/<service>/index.html` : une page détaillée par offre (pour l'instant `visibilite-locale`, `site-vitrine`, `identite-visuelle`, `diagnostic`, `outil-sur-mesure` et `suivi-mensuel`), ouverte depuis un lien « Nom du service → » dans l'offre correspondante de l'accueil. Même structure partout : en-tête, illustration animée, exemples, contenu, déroulé, questions, contact.
 - `css/service.css` et `js/service.js` : la mise en page commune des pages de service et le bouton « Revoir l'exemple ». Les styles propres à une page sont dans son `<style>`, préfixés `svc-`.
 
+## Atelier « site une page »
+
+`atelier/` : le visiteur choisit ses couleurs (libres, avec alerte de lisibilité), un des trois duos de polices et ses informations ; la maquette (ordinateur et téléphone) se construit en direct et se télécharge en PNG. Sans JavaScript, un exemple animé en CSS. La photo reste dans le navigateur.
+
+- `css/atelier.css` (charge `tokens.css` seul, pas `site.css`, pour rester sous 50 Ko) et `js/atelier.js`.
+- `fonts/atelier/` : Young Serif, Work Sans, Manrope, Inter, DM Serif Display, DM Sans (OFL), chargées seulement quand le duo est choisi.
+- `api/` : le Cloudflare Worker (contacts, textes de l'IA, e-mail à chaque demande). Mise en route dans `api/README.md`. Tant que `data-api` est vide dans `atelier/index.html`, l'atelier marche sans IA.
+
+```bash
+cat atelier/index.html css/tokens.css css/atelier.css js/atelier.js | wc -c
+```
+
 ## Mise en ligne
 
-Chaque push sur `main` publie le site sur GitHub Pages en 1 à 2 minutes, via `.github/workflows/static.yml`. Le workflow ne publie que `index.html`, les dossiers `css/`, `js/`, `en/`, `fonts/` et `services/`, les images de la racine (`.webp`, `.avif`, `.png`, `.svg`) et les CV (`.pdf`). Tout nouveau fichier du site doit être ajouté à son étape « Prepare site files ».
+Chaque push sur `main` publie le site sur GitHub Pages en 1 à 2 minutes, via `.github/workflows/static.yml`. Le workflow ne publie que `index.html`, les dossiers `css/`, `js/`, `en/`, `fonts/`, `services/` et `atelier/`, les images de la racine (`.webp`, `.avif`, `.png`, `.svg`) et les CV (`.pdf`). Tout nouveau fichier du site doit être ajouté à son étape « Prepare site files ».
 
 Pour vérifier le poids du code d'une page :
 
