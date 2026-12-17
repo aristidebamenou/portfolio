@@ -28,10 +28,12 @@ CREATE TABLE IF NOT EXISTS generations (
 );
 CREATE INDEX IF NOT EXISTS generations_jour ON generations (jour, contact_id);
 
--- Demandes « Compléter mon site » : la maquette en JSON (sans photo)
+-- Maquettes envoyées ou téléchargées : la maquette en JSON (sans photo)
 CREATE TABLE IF NOT EXISTS demandes (
   id INTEGER PRIMARY KEY,
   contact_id INTEGER NOT NULL REFERENCES contacts(id),
+  atelier TEXT NOT NULL DEFAULT 'site',          -- site ou identite
+  motif TEXT NOT NULL DEFAULT 'demande',         -- demande (« Envoyer ma maquette ») ou telechargement
   contenu TEXT NOT NULL,
   cree_le INTEGER NOT NULL
 );

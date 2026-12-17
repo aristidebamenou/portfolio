@@ -1,5 +1,5 @@
 /* Atelier identité : planche dessinée en direct, PNG. Sans JS, un lien pour m'écrire.
-   La photo reste dans le navigateur et ne sert qu'à tirer des couleurs. Aucun cookie ni envoi. */
+   La photo reste dans le navigateur et ne sert qu'à tirer des couleurs. Aucun cookie. Avec l'API (data-api), l'e-mail est demandé pour télécharger ou envoyer la planche. */
 (() => {
   'use strict';
   const form = document.getElementById('identite');
@@ -8,6 +8,8 @@
   const ctx = cv.getContext('2d');
   if (!ctx.roundRect) ctx.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
   const $ = (id) => document.getElementById(id);
+  const C = window.atelierContact;
+  const GATE = document.documentElement.dataset.png === 'email';
   const E = form.elements;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const DUOS = {
@@ -223,7 +225,7 @@
     const sujet = encodeURIComponent('Mon identité visuelle' + (own('nom') ? ' : ' + own('nom') : ''));
     $('demande').href = $('demande').href.replace(/subject=[^&]*/, 'subject=' + sujet);
   }
-  function download() {
+  function save() {
     clearInterval(timer); state.stage = 99; draw();
     cv.toBlob((blob) => {
       const a = document.createElement('a');
@@ -231,6 +233,33 @@
       document.body.append(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     }, 'image/png');
+  }
+  const say = (msg, tone) => { const st = $('demande-status'); st.textContent = msg; st.dataset.tone = tone || ''; };
+  function summary() {
+    const v = values(); const c = palette();
+    return { nom: v.nom, metier: v.metier, phrase: v.phrase, duo: v.duo, symbole: v.symbole, couleurs: { fond: c.fond, texte: c.texte, accent: c.accent } };
+  }
+  const envoyer = (jeton, motif) => C.call('/demande', { jeton, atelier: 'identite', motif, maquette: summary() });
+  async function download() {
+    if (!C || (!GATE && !C.jeton)) return save();
+    let jeton;
+    try { jeton = await C.need('Votre planche est prête. Laissez votre e-mail pour la télécharger : je pourrai vous aider à la peaufiner.'); } catch (e) { if (e.local) return; }
+    save();
+    if (jeton) envoyer(jeton, 'telechargement').catch(() => null);
+  }
+  async function ask(e) {
+    if (!C) return;
+    e.preventDefault();
+    try {
+      const jeton = await C.need('Laissez-moi votre e-mail : je reçois votre planche et je reviens vers vous pour la peaufiner.');
+      if (!jeton) throw new Error('serveur');
+      say('Envoi…');
+      await envoyer(jeton, 'demande');
+      say("C'est envoyé. Je reviens vers vous par e-mail.", 'ok');
+    } catch (err) {
+      if (err.local) return say('');
+      say(err.status === 429 ? "Vous m'avez déjà envoyé plusieurs planches aujourd'hui : je reviens vers vous." : "L'envoi n'a pas marché. Écrivez-moi : aristide.bamenou@proton.me", 'err');
+    }
   }
   form.addEventListener('input', (e) => {
     const n = e.target.name;
@@ -244,6 +273,7 @@
   form.addEventListener('submit', (e) => e.preventDefault());
   $('photo-couleurs').addEventListener('click', photoColors);
   $('png').addEventListener('click', download);
+  $('demande').addEventListener('click', ask);
   $('rejouer').addEventListener('click', build);
   ['png', 'apercu-aide'].forEach((id) => { $(id).hidden = false; });
   $('rejouer').hidden = still.matches;
