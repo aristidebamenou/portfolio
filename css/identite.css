@@ -1,0 +1,9 @@
+/* Atelier identité : s'ajoute à atelier.css. --acc, --fd, --tx et --bg suivent les couleurs choisies (JS) ; sans JS, celles du site. */
+.id-syms { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); align-items: start; }
+.id-sym { grid-row: span 2; display: grid; place-items: center; width: 48px; height: 48px; justify-self: center; font: 400 var(--text-xl)/1 var(--font-title); color: var(--fd, var(--color-pro-text)); }
+.id-carre { border-radius: 12px; background: var(--acc, var(--color-pro)); }
+.id-rond { border-radius: 50%; background: var(--acc, var(--color-pro)); }
+.id-mono, .id-point { border-radius: 12px; background: var(--bg, transparent); }
+.id-mono { border: 2px solid var(--tx, var(--color-text)); border-radius: 50%; color: var(--tx, var(--color-text)); font-size: var(--text-md); }
+.id-point { display: flex; align-items: baseline; justify-content: center; color: var(--tx, var(--color-text)); font-size: var(--text-3xl); line-height: 48px; }
+.id-point i { font-style: normal; color: var(--acc, var(--color-pro)); }

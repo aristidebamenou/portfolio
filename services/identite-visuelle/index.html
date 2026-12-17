@@ -84,19 +84,14 @@
     <dl class="facts"><dt>Délai</dt><dd>1 à 2 semaines</dd><dt>Ensuite, si besoin</dt><dd>Le site vitrine</dd><dt>Échange</dt><dd>Gratuit, puis un chiffrage</dd></dl>
   </div>
   <div>
-    <figure class="svc-demo svc-play" data-svc="identite-visuelle" role="img" aria-label="Une identité visuelle se construit : le logo apparaît, puis la palette de couleurs et les deux polices. Elle est ensuite déclinée sur une carte de visite, un post pour les réseaux et une affiche.">
-      <div class="svc-board" aria-hidden="true">
-        <div class="svc-logo"><svg viewBox="0 0 40 40" data-step="pop" style="--delay: 0s"><circle class="svc-m" cx="20" cy="20" r="14"/></svg><b data-step="in" style="--delay: .4s">Votre nom</b></div>
-        <div class="svc-row" data-step="in" style="--delay: .9s"><p class="kicker">Couleurs</p><div class="svc-swatches"><i style="--c: var(--green-700)"></i><i style="--c: var(--green-300)"></i><i style="--c: var(--ocre-300)"></i><i style="--c: var(--ink-100)"></i></div></div>
-        <div class="svc-row" data-step="in" style="--delay: 1.5s"><p class="kicker">Polices</p><div class="svc-type"><b>Aa</b><span>Aa</span></div></div>
-        <div class="svc-supports" data-step="in" style="--delay: 2.2s">
-          <div><svg viewBox="0 0 80 64"><rect x="4" y="10" width="72" height="44" rx="4"/><circle class="svc-m" cx="20" cy="26" r="6"/><line x1="14" y1="42" x2="46" y2="42"/></svg>Carte de visite</div>
-          <div><svg viewBox="0 0 80 64"><rect x="12" y="2" width="56" height="56" rx="8"/><circle class="svc-m" cx="40" cy="30" r="12"/></svg>Réseaux</div>
-          <div><svg viewBox="0 0 80 64"><rect x="20" y="2" width="40" height="58" rx="2"/><circle class="svc-m" cx="40" cy="18" r="7"/><line x1="28" y1="36" x2="52" y2="36"/><line x1="28" y1="46" x2="46" y2="46"/></svg>Impression</div>
-        </div>
-      </div>
-    </figure>
-    <button class="btn-ghost svc-replay" type="button" hidden>Revoir l'exemple</button>
+    <form class="svc-demo svc-atelier" action="../../atelier/identite/" method="get">
+      <p class="kicker">Atelier gratuit</p>
+      <h2>Voyez votre identité tout de suite</h2>
+      <p>Votre symbole, vos couleurs et vos polices sur une planche en image, avec une carte de visite et une publication. On la peaufine ensuite ensemble.</p>
+      <label>Nom de votre activité <input name="nom" maxlength="30" autocomplete="organization" placeholder="Atelier Sana"></label>
+      <label>Votre métier <input name="metier" maxlength="40" placeholder="Fleuriste"></label>
+      <button class="btn" type="submit">Créer ma planche</button>
+    </form>
   </div>
 </div></section>
 

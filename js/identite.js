@@ -1,0 +1,260 @@
+/* Atelier identité : planche dessinée en direct, PNG. Sans JS, un lien pour m'écrire.
+   La photo reste dans le navigateur et ne sert qu'à tirer des couleurs. Aucun cookie ni envoi. */
+(() => {
+  'use strict';
+  const form = document.getElementById('identite');
+  const cv = document.getElementById('planche');
+  if (!form || !cv || !cv.getContext) return;
+  const ctx = cv.getContext('2d');
+  if (!ctx.roundRect) ctx.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
+  const $ = (id) => document.getElementById(id);
+  const E = form.elements;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const DUOS = {
+    chaleureux: { t: ['Young Serif', 400], b: ['Work Sans', 600] },
+    net: { t: ['Manrope', 700], b: ['Inter', 600] },
+    elegant: { t: ['DM Serif Display', 400], b: ['DM Sans', 600] }
+  };
+  const FIELDS = ['nom', 'metier', 'phrase'];
+  const EXEMPLE = ['Atelier Sana', 'Fleuriste', 'Des fleurs de saison, composées pour vous.'];
+  const state = { photo: null, photoColors: [], stage: 99 };
+  const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const hex = (c) => '#' + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('').toUpperCase();
+  const lum = (h) => { const [r, g, b] = rgb(h).map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+  const mix = (h, to, t) => hex(rgb(h).map((v, i) => v + (rgb(to)[i] - v) * t));
+  const fr = (n) => n.toFixed(1).replace('.', ',');
+  function reach(color, against, min) {
+    const to = lum(against) > .18 ? '#000000' : '#FFFFFF';
+    for (let t = 0; t <= 1.001; t += .05) { const c = mix(color, to, t); if (ratio(c, against) >= min) return c; }
+    return to;
+  }
+  function palette() {
+    const fond = E.fond.value.toUpperCase(), texte = E.texte.value.toUpperCase(), accent = E.accent.value.toUpperCase();
+    const dark = lum(fond) < .18;
+    const surface = mix(fond, '#FFFFFF', dark ? .06 : .55);
+    const ligne = mix(fond, texte, .14);
+    let secondaire = mix(texte, fond, .3);
+    if (ratio(secondaire, fond) < 4.5) secondaire = ratio(texte, fond) >= 4.5 ? reach(secondaire, fond, 4.5) : texte;
+    const surAccent = [fond, texte, '#FFFFFF', '#111111'].sort((a, b) => ratio(b, accent) - ratio(a, accent))[0];
+    return { fond, surface, texte, secondaire, ligne, accent, surAccent };
+  }
+  function checkContrast() {
+    const c = palette(); const box = $('contraste'); const msgs = [];
+    const t = ratio(c.texte, c.fond), a = ratio(c.surAccent, c.accent);
+    if (t < 4.5) msgs.push(['texte', `<b>Peu lisible :</b> le texte et le fond sont trop proches (${fr(t)}:1, il faut 4,5:1).`]);
+    if (a < 4.5) msgs.push(['accent', `<b>Accent peu lisible :</b> aucune couleur de texte ne ressort assez dessus (${fr(a)}:1).`]);
+    box.hidden = !msgs.length;
+    box.innerHTML = msgs.map(([k, m]) => `<p>${m} <button type="button" data-fix="${k}">Corriger</button></p>`).join('');
+    form.style.setProperty('--acc', c.accent); form.style.setProperty('--fd', c.surAccent); form.style.setProperty('--tx', c.texte); form.style.setProperty('--bg', c.fond);
+  }
+  $('contraste').addEventListener('click', (e) => {
+    const k = e.target.dataset.fix; if (!k) return;
+    if (k === 'texte') E.texte.value = reach(E.texte.value.toUpperCase(), E.fond.value.toUpperCase(), 4.5).toLowerCase();
+    if (k === 'accent') { const acc = E.accent.value.toUpperCase(); E.accent.value = reach(acc, lum(acc) > .18 ? '#111111' : '#FFFFFF', 4.5).toLowerCase(); }
+    checkContrast(); redraw();
+  });
+  const own = (f) => (E[f].value || '').trim();
+  const fallback = (f, i) => (own('nom') ? { metier: '', phrase: 'Votre phrase, en quelques mots.' }[f] ?? EXEMPLE[i] : EXEMPLE[i]);
+  function values() {
+    const v = { duo: E.duo.value || 'chaleureux', symbole: E.symbole.value || 'carre' };
+    FIELDS.forEach((f, i) => { v[f] = own(f) || fallback(f, i); });
+    const words = v.nom.match(/[A-Za-zÀ-ÿ0-9]+/g) || ['?'];
+    v.initiale = words[0][0].toUpperCase();
+    v.mono = (words.length > 1 ? words[0][0] + words[1][0] : words[0].slice(0, 2)).toUpperCase();
+    return v;
+  }
+  function placeholders() { FIELDS.forEach((f, i) => { E[f].placeholder = fallback(f, i) || EXEMPLE[i]; }); }
+  const font = (fam, w, s) => `${w} ${s}px "${fam}", system-ui, sans-serif`;
+  const tracking = (px) => { if ('letterSpacing' in ctx) ctx.letterSpacing = px + 'px'; };
+  function box(x, y, w, h, r, fill, stroke, lw = 1) {
+    ctx.beginPath(); ctx.roundRect(x, y, w, h, r);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+  }
+  function fit(t, maxW) { let s = t; while (s.length > 1 && ctx.measureText(s).width > maxW) s = s.slice(0, -1); return s === t ? t : s.trimEnd() + '…'; }
+  function lines(t, maxW, max) {
+    const out = []; let cur = '';
+    for (const w of String(t).split(/\s+/)) { const n = cur ? cur + ' ' + w : w; if (ctx.measureText(n).width <= maxW || !cur) cur = n; else { out.push(cur); cur = w; } }
+    if (cur) out.push(cur);
+    if (out.length > max) { out.length = max; out[max - 1] = fit(out[max - 1] + '…', maxW); }
+    return out;
+  }
+  function text(t, x, y, f, color, maxW, max = 1, lh = 0, align = 'left') {
+    ctx.font = f; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'alphabetic';
+    const ls = maxW ? lines(t, maxW, max) : [t];
+    ls.forEach((l, i) => ctx.fillText(l, x, y + i * lh));
+    ctx.textAlign = 'left';
+    return y + (ls.length - 1) * lh;
+  }
+  function centered(t, cx, cy, f, color) {
+    ctx.font = f; ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(t, cx, cy); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  }
+  /* Le symbole seul, dans un carré de côté s. bg : couleur du symbole, fg : couleur de la lettre posée dessus. */
+  function sym(v, d, x, y, s, bg, fg, ink) {
+    const cx = x + s / 2, cy = y + s / 2 + s * .04;
+    if (v.symbole === 'carre') { box(x, y, s, s, s / 4, bg); centered(v.initiale, cx, cy, font(d.t[0], d.t[1], s * .58), fg); }
+    if (v.symbole === 'rond') { ctx.beginPath(); ctx.arc(x + s / 2, y + s / 2, s / 2, 0, 7); ctx.fillStyle = bg; ctx.fill(); centered(v.initiale, cx, cy, font(d.t[0], d.t[1], s * .56), fg); }
+    if (v.symbole === 'mono') {
+      ctx.beginPath(); ctx.arc(x + s / 2, y + s / 2, s / 2 - s * .03, 0, 7); ctx.strokeStyle = ink; ctx.lineWidth = s * .05; ctx.stroke();
+      centered(v.mono, cx, cy, font(d.t[0], d.t[1], s * .36), ink);
+    }
+    if (v.symbole === 'point') {
+      ctx.font = font(d.t[0], d.t[1], s * .8); const w = ctx.measureText(v.initiale).width; const dw = ctx.measureText('.').width;
+      const lx = x + (s - w - dw) / 2;
+      text(v.initiale, lx, y + s * .78, ctx.font, ink); text('.', lx + w, y + s * .78, ctx.font, bg);
+    }
+  }
+  /* Le symbole et le nom côte à côte ; pour « point final », le nom suivi du point. Renvoie la largeur. */
+  function lockup(v, d, x, y, s, c, ink, size, maxW) {
+    if (v.symbole === 'point') {
+      ctx.font = font(d.t[0], d.t[1], size); const n = fit(v.nom, maxW - size * .4); const w = ctx.measureText(n).width;
+      text(n, x, y + s / 2 + size * .35, ctx.font, ink); text('.', x + w, y + s / 2 + size * .35, ctx.font, c.accent);
+      return;
+    }
+    sym(v, d, x, y, s, c.accent, c.surAccent, ink);
+    ctx.font = font(d.t[0], d.t[1], size);
+    text(fit(v.nom, maxW - s - s * .3), x + s + s * .3, y + s / 2 + size * .35, ctx.font, ink);
+  }
+  const label = (t, x, y, c, d, align) => { tracking(1.5); text(t.toUpperCase(), x, y, font(d.b[0], d.b[1], 14), c.secondaire, 0, 1, 0, align); tracking(0); };
+  function shadow(fn) { ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.14)'; ctx.shadowBlur = 32; ctx.shadowOffsetY = 10; fn(); ctx.restore(); }
+  const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'votre-nom';
+  function draw() {
+    const v = values(); const d = DUOS[v.duo]; const c = palette(); const st = state.stage;
+    ctx.clearRect(0, 0, 1600, 1000);
+    ctx.fillStyle = c.fond; ctx.fillRect(0, 0, 1600, 1000);
+    const L = 64;
+    if (st >= 1) {
+      lockup(v, d, L, 72, 112, c, c.texte, 64, 700);
+      if (v.metier) text(v.metier, L, 236, font(d.b[0], 400, 22), c.secondaire, 700, 1);
+    }
+    if (st >= 2) {
+      label('Couleurs', L, 312, c, d);
+      [['Fond', c.fond], ['Texte', c.texte], ['Accent', c.accent]].forEach(([k, col], i) => {
+        const x = L + i * 220;
+        ctx.beginPath(); ctx.arc(x + 48, 392, 48, 0, 7); ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = c.ligne; ctx.lineWidth = 2; ctx.stroke();
+        text(k, x + 112, 384, font(d.b[0], d.b[1], 18), c.texte);
+        text(col, x + 112, 412, font(d.b[0], 400, 16), c.secondaire);
+      });
+    }
+    if (st >= 3) {
+      label('Polices', L, 510, c, d);
+      text('Aa', L, 604, font(d.t[0], d.t[1], 88), c.texte);
+      text(d.t[0], L, 640, font(d.b[0], d.b[1], 17), c.texte); text('Titres', L, 664, font(d.b[0], 400, 15), c.secondaire);
+      text('Aa', L + 330, 604, font(d.b[0], 400, 88), c.texte);
+      text(d.b[0], L + 330, 640, font(d.b[0], d.b[1], 17), c.texte); text('Texte', L + 330, 664, font(d.b[0], 400, 15), c.secondaire);
+      text(v.phrase, L, 752, font(d.t[0], d.t[1], 34), c.texte, 660, 2, 44);
+    }
+    const X = 840;
+    if (st >= 4) {
+      shadow(() => box(X + 176, 48, 520, 336, 16, c.accent));
+      sym(v, d, X + 176 + 520 - 88 - 40, 48 + 168 - 44 + 40, 88, c.surAccent, c.accent, c.surAccent);
+      shadow(() => box(X, 96, 520, 336, 16, c.surface));
+      box(X, 96, 520, 336, 16, null, c.ligne);
+      lockup(v, d, X + 40, 136, 56, c, c.texte, 28, 440);
+      if (v.metier) text(v.metier, X + 40, 236, font(d.b[0], 400, 18), c.secondaire, 440, 1);
+      text('00 00 00 00 00', X + 40, 364, font(d.b[0], 400, 17), c.texte);
+      text(slug(v.nom) + '.fr', X + 40, 394, font(d.b[0], 400, 17), c.secondaire);
+      label('Carte de visite', X, 470, c, d);
+    }
+    if (st >= 5) {
+      shadow(() => box(X, 520, 340, 340, 16, c.accent));
+      ctx.save(); ctx.beginPath(); ctx.roundRect(X, 520, 340, 340, 16); ctx.clip();
+      const sv = { ...v };
+      if (v.symbole !== 'point') sym(sv, d, X + 32, 552, 44, c.surAccent, c.accent, c.surAccent);
+      else text(fit(v.nom, 276), X + 32, 584, font(d.t[0], d.t[1], 22), c.surAccent);
+      const ls = (ctx.font = font(d.t[0], d.t[1], 30), lines(v.phrase, 276, 4));
+      text(v.phrase, X + 32, 828 - (ls.length - 1) * 38, font(d.t[0], d.t[1], 30), c.surAccent, 276, 4, 38);
+      ctx.restore();
+      label('Publication', X, 896, c, d);
+      const ax = 1380, ay = 690;
+      shadow(() => { ctx.beginPath(); ctx.arc(ax, ay, 112, 0, 7); ctx.fillStyle = c.surface; ctx.fill(); });
+      ctx.beginPath(); ctx.arc(ax, ay, 112, 0, 7); ctx.strokeStyle = c.ligne; ctx.lineWidth = 1; ctx.stroke();
+      sym(v, d, ax - 64, ay - 64, 128, c.accent, c.surAccent, c.texte);
+      label('Photo de profil', ax, 896, c, d, 'center');
+    }
+    if (st >= 6) {
+      ctx.fillStyle = c.ligne; ctx.fillRect(L, 928, 1472, 1);
+      text(`Identité de ${v.nom} · une première version, à peaufiner ensemble avec Aristide B.`, L, 968, font(d.b[0], d.b[1], 17), c.texte, 1472, 1);
+    }
+  }
+  let pending = 0;
+  const redraw = () => { cancelAnimationFrame(pending); pending = requestAnimationFrame(draw); };
+  async function fonts() {
+    const d = DUOS[E.duo.value];
+    await Promise.all([font(d.t[0], d.t[1], 20), font(d.b[0], 400, 20), font(d.b[0], d.b[1], 20)].map((f) => document.fonts.load(f).catch(() => null)));
+  }
+  async function refresh() { await fonts(); redraw(); }
+  let timer = 0;
+  async function build() {
+    await fonts();
+    clearInterval(timer);
+    if (still.matches) { state.stage = 99; return redraw(); }
+    state.stage = 0; draw();
+    timer = setInterval(() => { state.stage += 1; draw(); if (state.stage >= 6) { clearInterval(timer); state.stage = 99; draw(); } }, 300);
+  }
+  async function readPhoto(file) {
+    state.photoColors = [];
+    if (file && /^image\//.test(file.type)) {
+      const img = await createImageBitmap(file);
+      const s = 24; const off = document.createElement('canvas'); off.width = off.height = s;
+      const o = off.getContext('2d'); o.drawImage(img, 0, 0, s, s);
+      const px = o.getImageData(0, 0, s, s).data; const count = {};
+      for (let i = 0; i < px.length; i += 4) {
+        if (px[i + 3] < 128) continue;
+        const k = [0, 1, 2].map((j) => px[i + j] >> 5).join(',');
+        count[k] = (count[k] || 0) + 1;
+      }
+      state.photoColors = Object.entries(count).sort((m, n) => n[1] - m[1]).slice(0, 3).map(([k]) => hex(k.split(',').map((n) => n * 32 + 16)));
+    }
+    $('photo-couleurs').hidden = !state.photoColors.length;
+  }
+  function photoColors() {
+    const sat = (h) => { const c = rgb(h); return Math.max(...c) - Math.min(...c); };
+    const acc = [...state.photoColors].sort((a, b) => sat(b) - sat(a))[0];
+    if (!acc) return;
+    E.fond.value = mix(acc, '#FFFFFF', .9).toLowerCase(); E.texte.value = mix(acc, '#000000', .82).toLowerCase(); E.accent.value = acc.toLowerCase();
+    checkContrast(); link(); redraw();
+  }
+  function link() {
+    const c = palette(); const q = new URLSearchParams({ nom: own('nom'), metier: own('metier'), fond: c.fond, texte: c.texte, accent: c.accent, duo: E.duo.value });
+    $('vers-site').href = '../?' + q;
+    const sujet = encodeURIComponent('Mon identité visuelle' + (own('nom') ? ' : ' + own('nom') : ''));
+    $('demande').href = $('demande').href.replace(/subject=[^&]*/, 'subject=' + sujet);
+  }
+  function download() {
+    clearInterval(timer); state.stage = 99; draw();
+    cv.toBlob((blob) => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = `identite-${slug(values().nom)}.png`;
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }, 'image/png');
+  }
+  form.addEventListener('input', (e) => {
+    const n = e.target.name;
+    if (n === 'fond' || n === 'texte' || n === 'accent') checkContrast();
+    if (n === 'nom') placeholders();
+    link();
+    if (n === 'duo') { refresh(); return; }
+    redraw();
+  });
+  E.photo.addEventListener('change', (e) => readPhoto(e.target.files[0]));
+  form.addEventListener('submit', (e) => e.preventDefault());
+  $('photo-couleurs').addEventListener('click', photoColors);
+  $('png').addEventListener('click', download);
+  $('rejouer').addEventListener('click', build);
+  ['png', 'apercu-aide'].forEach((id) => { $(id).hidden = false; });
+  $('rejouer').hidden = still.matches;
+  cv.hidden = false;
+  const q = new URLSearchParams(location.search);
+  FIELDS.forEach((f) => { if (q.get(f)) E[f].value = q.get(f).slice(0, E[f].maxLength); });
+  placeholders(); checkContrast(); link();
+  if (E.photo.files[0]) readPhoto(E.photo.files[0]);
+  if ('IntersectionObserver' in window && !still.matches) {
+    state.stage = 0; refresh();
+    const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); build(); } }, { threshold: .3 });
+    io.observe(cv);
+  } else refresh();
+})();

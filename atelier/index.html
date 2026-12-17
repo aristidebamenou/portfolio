@@ -48,6 +48,7 @@
 <label>Votre métier <input name="metier" maxlength="40" placeholder="Menuisier"></label>
 <label>Votre ville <input name="ville" maxlength="30" autocomplete="address-level2" placeholder="Lyon"></label>
 </div>
+<p class="at-help">Pour aller plus loin, <a href="identite/">l'atelier identité visuelle</a> ajoute un symbole, une carte de visite et une publication.</p>
 <label class="at-file">Une photo ou votre logo, si vous voulez
 <input type="file" name="photo" accept="image/*">
 <span class="at-help">Elle reste sur votre appareil : elle n'est envoyée nulle part.</span>
@@ -129,18 +130,7 @@
 <div class="at-preview-in">
 <h2 id="apercu-titre">Votre maquette</h2>
 <canvas id="maquette" width="1600" height="1000" role="img" aria-label="Aperçu de votre site, sur ordinateur et sur téléphone" hidden></canvas>
-<figure class="at-demo" id="demo" role="img" aria-label="Un site d'une page se construit : le nom, le titre, le bouton, la photo, puis les prestations et les informations utiles.">
-<div class="at-demo-site" aria-hidden="true">
-<span class="d-nav" style="--d:0s"><i></i><b>Menuiserie Morel</b></span>
-<span class="d-kick" style="--d:.5s">Menuisier à Lyon</span>
-<span class="d-h1" style="--d:.9s">Des meubles faits pour durer, dessinés avec vous.</span>
-<span class="d-btn" style="--d:1.5s">Demander un devis</span>
-<span class="d-pic" style="--d:1.2s">M</span>
-<span class="d-cards" style="--d:2s"><i>Cuisines</i><i>Placards</i><i>Escaliers</i></span>
-<span class="d-info" style="--d:2.5s">04 00 00 00 00 · 12 rue des Artisans, Lyon · 8 h à 18 h</span>
-</div>
-</figure>
-<noscript><p class="at-help">Votre propre maquette se dessine avec JavaScript, qui semble désactivé. Vous pouvez aussi <a href="mailto:aristide.bamenou@proton.me?subject=Mon%20site%20d%27une%20page">m'écrire directement</a>.</p></noscript>
+<noscript><p class="at-help">La maquette se dessine avec JavaScript, qui semble désactivé. Vous pouvez <a href="mailto:aristide.bamenou@proton.me?subject=Mon%20site%20d%27une%20page">m'écrire directement</a>.</p></noscript>
 <p class="at-help" id="apercu-aide" hidden>Une première version : tant qu'un champ est vide, elle montre un exemple. Textes, photos et sections se peaufinent ensuite ensemble.</p>
 <div class="at-row"><button class="btn-ghost" type="button" id="png" hidden>Télécharger la maquette (PNG)</button><button class="btn-ghost" type="button" id="rejouer" hidden>Revoir la construction</button></div>
 </div>

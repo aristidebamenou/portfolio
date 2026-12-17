@@ -1,4 +1,4 @@
-/* Atelier : maquette dessinée en direct, PNG, textes de l'IA. Sans JS, un exemple animé en CSS.
+/* Atelier : maquette dessinée en direct, PNG, textes de l'IA. Sans JS, un lien pour m'écrire.
    La photo reste dans le navigateur. Aucun cookie ni stockage. */
 (() => {
   'use strict';
@@ -336,9 +336,11 @@
   if (API) { $('ia').hidden = false; $('ia-go').addEventListener('click', propose); }
   ['png', 'demande', 'apercu-aide'].forEach((id) => { $(id).hidden = false; });
   $('rejouer').hidden = still.matches;
-  $('demo').hidden = true; cv.hidden = false;
+  cv.hidden = false;
   const q = new URLSearchParams(location.search);
-  if (q.get('nom')) E.nom.value = q.get('nom').slice(0, 40);
+  ['nom', 'metier'].forEach((f) => { if (q.get(f)) E[f].value = q.get(f).slice(0, 40); });
+  ['fond', 'texte', 'accent'].forEach((k) => { if (/^#[0-9A-F]{6}$/i.test(q.get(k) || '')) { E[k].value = q.get(k).toLowerCase(); state.colorsTouched = true; } });
+  if (DUOS[q.get('duo')]) E.duo.value = q.get('duo');
   if (TYPES[q.get('type')]) E.type.value = q.get('type');
   setType(); checkContrast();
   if (E.photo.files[0]) readPhoto(E.photo.files[0]).then(redraw);

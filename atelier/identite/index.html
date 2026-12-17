@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier : votre identité visuelle · Aristide B.</title>
+<meta name="description" content="Atelier gratuit : votre symbole, vos couleurs et vos polices, sur une planche d'identité en image, avec une carte de visite et une publication pour les réseaux.">
+<link rel="canonical" href="https://aristidebamenou.github.io/portfolio/atelier/identite/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aristidebamenou.github.io/portfolio/atelier/identite/">
+<meta property="og:title" content="Atelier : votre identité visuelle · Aristide B.">
+<meta property="og:description" content="Choisissez votre symbole, vos couleurs et vos polices, repartez avec votre planche d'identité.">
+<meta property="og:image" content="https://aristidebamenou.github.io/portfolio/og-image.png?v=4">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/fraunces-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/tokens.css?v=2026-12-17b">
+<link rel="stylesheet" href="../../css/atelier.css?v=2026-12-17b">
+<link rel="stylesheet" href="../../css/identite.css?v=2026-12-17b">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../../" aria-label="Aristide B., retour à l'accueil">Aristide B<i>.</i></a>
+<nav class="anchors" aria-label="Sections">
+<a href="../../#besoin">Offres</a>
+<a href="../../#realisations">Réalisations</a>
+<a href="../../#cv">Vous recrutez</a>
+</nav>
+<a class="btn-ghost" href="#suite">Contact</a>
+</header>
+<main class="atelier">
+<section class="at-intro">
+<p class="kicker">Atelier gratuit · Identité visuelle</p>
+<h1>Votre identité visuelle, en trois choix</h1>
+<p class="lead">Un symbole, des couleurs, des polices : vous repartez avec votre planche d'identité en image, déclinée sur une carte de visite et une publication pour les réseaux. C'est une première version : on la peaufine ensemble.</p>
+<ol class="at-steps">
+<li><a href="#choix-nom">Votre nom</a></li>
+<li><a href="#choix-style">Couleurs et polices</a></li>
+<li><a href="#choix-symbole">Votre symbole</a></li>
+</ol>
+</section>
+<form class="at-form" id="identite" novalidate>
+<fieldset class="at-step" id="choix-nom">
+<legend><span class="kicker">Choix 1</span><span class="at-title">Votre nom</span></legend>
+<div class="at-fields">
+<label>Nom de votre activité <input name="nom" maxlength="30" autocomplete="organization" placeholder="Atelier Sana" required></label>
+<label>Votre métier <input name="metier" maxlength="40" placeholder="Fleuriste"></label>
+<label class="at-wide">Votre phrase, en quelques mots <input name="phrase" maxlength="60" placeholder="Des fleurs de saison, composées pour vous."></label>
+</div>
+</fieldset>
+<fieldset class="at-step" id="choix-style">
+<legend><span class="kicker">Choix 2</span><span class="at-title">Couleurs et polices</span></legend>
+<label class="at-file">Une photo qui vous ressemble, pour en tirer vos couleurs
+<input type="file" name="photo" accept="image/*">
+<span class="at-help">Elle reste sur votre appareil : elle n'est envoyée nulle part.</span>
+</label>
+<fieldset class="at-group">
+<legend>Vos couleurs</legend>
+<p class="at-help">Choisissez librement. Si un texte devient difficile à lire, je vous le signale.</p>
+<div class="at-colors">
+<label><input type="color" name="fond" value="#f7f1ea"> Fond</label>
+<label><input type="color" name="texte" value="#2b2a26"> Texte</label>
+<label><input type="color" name="accent" value="#7a4e8c"> Accent</label>
+</div>
+<button class="btn-ghost at-small" type="button" id="photo-couleurs" hidden>Prendre les couleurs de ma photo</button>
+<div class="at-alert" id="contraste" role="status" hidden></div>
+</fieldset>
+<fieldset class="at-group">
+<legend>Vos polices</legend>
+<p class="at-help">Trois duos : une police pour les titres, une pour le texte.</p>
+<div class="at-duos">
+<label class="at-duo"><input type="radio" name="duo" value="chaleureux" checked><span class="at-aa" style="font-family:'Young Serif',serif">Aa</span><b>Chaleureux</b><span>Young Serif et Work Sans. Une serif ronde, une linéale franche : artisanal et rassurant.</span></label>
+<label class="at-duo"><input type="radio" name="duo" value="net"><span class="at-aa" style="font-family:Manrope,sans-serif;font-weight:700">Aa</span><b>Net</b><span>Manrope et Inter. Deux linéales nettes : moderne, clair, professionnel.</span></label>
+<label class="at-duo"><input type="radio" name="duo" value="elegant"><span class="at-aa" style="font-family:'DM Serif Display',serif">Aa</span><b>Élégant</b><span>DM Serif Display et DM Sans. Une serif fine et contrastée : raffiné et doux.</span></label>
+</div>
+</fieldset>
+</fieldset>
+<fieldset class="at-step" id="choix-symbole">
+<legend><span class="kicker">Choix 3</span><span class="at-title">Votre symbole</span></legend>
+<p class="at-help">Il accompagne votre nom, et vit seul sur votre photo de profil ou votre tampon.</p>
+<div class="at-duos id-syms">
+<label class="at-duo"><input type="radio" name="symbole" value="carre" checked><span class="id-sym id-carre" aria-hidden="true">A</span><b>Initiale</b><span>Votre initiale dans un carré : simple et solide.</span></label>
+<label class="at-duo"><input type="radio" name="symbole" value="rond"><span class="id-sym id-rond" aria-hidden="true">A</span><b>Pastille</b><span>Votre initiale dans un cercle : doux et accueillant.</span></label>
+<label class="at-duo"><input type="radio" name="symbole" value="mono"><span class="id-sym id-mono" aria-hidden="true">AS</span><b>Monogramme</b><span>Deux initiales cerclées : une signature, à l'ancienne.</span></label>
+<label class="at-duo"><input type="radio" name="symbole" value="point"><span class="id-sym id-point" aria-hidden="true">A<i>.</i></span><b>Point final</b><span>Votre nom suivi d'un point de couleur : discret et moderne.</span></label>
+</div>
+</fieldset>
+</form>
+<section class="at-preview" id="apercu" aria-labelledby="apercu-titre">
+<div class="at-preview-in">
+<h2 id="apercu-titre">Votre planche d'identité</h2>
+<canvas id="planche" width="1600" height="1000" role="img" aria-label="Votre planche d'identité : symbole et nom, couleurs, polices, carte de visite, publication et photo de profil" hidden></canvas>
+<noscript><p class="at-help">La planche se dessine avec JavaScript, qui semble désactivé. Vous pouvez <a href="mailto:aristide.bamenou@proton.me?subject=Mon%20identit%C3%A9%20visuelle">m'écrire directement</a>.</p></noscript>
+<p class="at-help" id="apercu-aide" hidden>Une première version : tant qu'un champ est vide, elle montre un exemple. Symbole, couleurs et polices se peaufinent ensuite ensemble.</p>
+<div class="at-row"><button class="btn-ghost" type="button" id="png" hidden>Télécharger la planche (PNG)</button><button class="btn-ghost" type="button" id="rejouer" hidden>Revoir la construction</button><a class="btn-ghost" id="vers-site" href="../">Continuer avec mon site d'une page →</a></div>
+</div>
+</section>
+<section class="at-next" id="suite" aria-labelledby="suite-titre">
+<h2 id="suite-titre">Et ensuite ?</h2>
+<p>Cette planche est un point de départ. Envoyez-la-moi : on la peaufine ensemble (symbole, nuances, polices), puis je vous livre votre logo et ses déclinaisons, prêts pour le web, l'impression et les réseaux. Le premier échange est gratuit.</p>
+<a class="btn" href="mailto:aristide.bamenou@proton.me?subject=Mon%20identit%C3%A9%20visuelle" id="demande">Peaufiner mon identité ensemble</a>
+</section>
+</main>
+<footer class="site-footer"><div class="container"><span>Aristide B. · Développeur Fullstack · Paris</span><span class="mono">Atelier : aucun traceur ni cookie · rien n'est envoyé</span></div></footer>
+<script src="../../js/identite.js?v=2026-12-17b"></script>
+</body>
+</html>
