@@ -1,0 +1,26 @@
+# Worker de l'atelier. Guide complet : api/README.md
+name = "atelier-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Effacement nocturne des contacts de plus de 12 mois
+[triggers]
+crons = ["0 3 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "atelier"
+database_id = "A_REMPLACER_PAR_L_ID_DONNE_PAR_WRANGLER"
+
+[vars]
+ORIGINES = "https://aristidebamenou.github.io"
+MODELE = "claude-opus-5-5"
+GENERATIONS_PAR_EMAIL = "3"
+GENERATIONS_PAR_IP = "10"
+GENERATIONS_PAR_JOUR = "300"
+CONTACTS_PAR_IP = "5"
+EMAIL_ARISTIDE = "aristide.bamenou@proton.me"
+
+# Secrets, jamais ici : npx wrangler secret put ANTHROPIC_API_KEY
+#                       npx wrangler secret put RESEND_API_KEY
