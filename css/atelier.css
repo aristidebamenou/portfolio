@@ -17,11 +17,14 @@ a { color: var(--color-link); text-underline-offset: 3px; }
 .lead { font-size: var(--text-lg); line-height: 1.5; max-width: 52ch; }
 [hidden] { display: none !important; }
 /* Boutons */
-.btn, .btn-ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-5); border-radius: var(--radius-pill); font: 600 var(--text-base)/1 var(--font-body); text-decoration: none; cursor: pointer; transition: background-color .15s, box-shadow .15s; }
+.btn, .btn-ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-5); border-radius: var(--radius-pill); font: 600 var(--text-base)/1 var(--font-body); text-decoration: none; cursor: pointer; transition: background-color .15s, box-shadow .15s, transform .1s ease-out; }
 .btn { background: var(--color-accent); color: var(--color-on-accent); border: 0; }
 .btn:focus-visible { box-shadow: var(--shadow-halo); outline-color: var(--color-text); }
 .btn-ghost { background: none; color: inherit; border: 1px solid currentColor; }
 .btn:disabled { opacity: .6; cursor: progress; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.btn, .btn-ghost):not(:disabled):active { transform: scale(.97); }
+}
 @media (hover: hover) {
   a:hover { color: var(--color-link-hover); }
   .btn:hover { background: var(--color-accent-hover); }
