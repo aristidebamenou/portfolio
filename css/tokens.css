@@ -52,6 +52,10 @@
   --color-wattsup-ink: #1C1C1A;
   --color-wattsup-muted: #6B665C;
 
+  /* Deux couleurs d'ambiances de l'atelier, montrées sur sa carte dans Réalisations */
+  --color-demo-1: #7A4E8C;
+  --color-demo-2: #3D6B5A;
+
   /* 3 polices hébergées, sous-ensemble latin */
   --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-title: Fraunces, Georgia, serif;
