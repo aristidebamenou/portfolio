@@ -50,8 +50,11 @@ a:not([class]):focus-visible { border-radius: var(--radius-sm); }
 .switch { margin: var(--space-5) 0 0; font-size: var(--text-md); }
 .offer-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
 /* Actions tertiaires : de simples liens (graisse, flèche), le bouton plein reste seul à ressortir */
-.offer-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; }
-.offer-links a:hover { text-decoration: underline; }
+.offer-links a:not([class]) { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; }
+.offer-links a:not([class]):hover { text-decoration: underline; }
+/* Quand une offre a son atelier, l'atelier est l'action : bouton plein sur l'écran de l'offre, à contour dans la grille des offres */
+.offers .offer-links { align-items: center; }
+.offers .offer-links .btn-ghost { color: var(--color-text); }
 
 /* Boutons : une pilule orange pleine par écran, les autres en contour */
 .btn, .btn-ghost, .btn-light { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-5); border-radius: var(--radius-pill); font: 600 var(--text-base)/1 var(--font-body); text-decoration: none; cursor: pointer; transition: background-color .15s, box-shadow .15s, transform .1s ease-out; }
