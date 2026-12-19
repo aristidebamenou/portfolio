@@ -17,6 +17,15 @@ En ligne : https://aristidebamenou.github.io/portfolio/
 - Mode sombre automatique, contrastes WCAG AA, page lisible sans JavaScript.
 - Identité « Structure claire, lumière vivante » : fond crème uni, texte encre, vert pour les liens et les étiquettes, orange seulement pour le point du nom, le point final des titres et les boutons d'action. Titres en Fraunces 700, texte en Instrument Sans, étiquettes, dates et chiffres en IBM Plex Mono 500.
 
+## Transitions
+
+Courtes (200 à 450 ms), coupées pour les visiteurs qui demandent moins d'animations, et rien ne manque sans JavaScript.
+
+- Chiffres qui comptent : les chiffres de production partent de 0 une fois, quand ils arrivent à l'écran. Le chiffre final est écrit dans le HTML (`js/parcours.js`).
+- Soulignement qui suit : dans le menu d'ordinateur, une ligne verte glisse vers la section affichée et vers le lien survolé (`.anchors .ink`).
+- Élément partagé : entre deux pages du site, un fondu court (View Transitions). Dès 1024 px, la vignette de la carte Ateliers (au clic) et la planche de l'atelier identité s'agrandissent en maquette de l'atelier : même `view-transition-name: atelier` des deux côtés.
+- Bouton qui devient barre : au téléchargement de l'image d'un atelier, le bouton se resserre en barre de progression, puis affiche « Image téléchargée ✓ ».
+
 ## Aperçu local
 
 ```bash
