@@ -30,6 +30,7 @@ window.ATELIER_EN = {
   'Laissez-moi votre e-mail : je reçois votre planche et je reviens vers vous pour la peaufiner.': 'Leave your email: I receive your board and get back to you to refine it.',
   'Votre maquette est prête. Laissez votre e-mail pour la télécharger : je pourrai vous aider à la peaufiner.': 'Your mockup is ready. Leave your email to download it: I can help you refine it.',
   'Votre planche est prête. Laissez votre e-mail pour la télécharger : je pourrai vous aider à la peaufiner.': 'Your board is ready. Leave your email to download it: I can help you refine it.',
+  'Préparation…': 'Preparing…', 'Image téléchargée ✓': 'Image downloaded ✓',
   'Envoi…': 'Sending…', "C'est envoyé. Je reviens vers vous par e-mail.": 'Sent. I will get back to you by email.',
   "Vous m'avez déjà envoyé plusieurs maquettes aujourd'hui : je reviens vers vous.": 'You have already sent me several mockups today: I will get back to you.',
   "Vous m'avez déjà envoyé plusieurs planches aujourd'hui : je reviens vers vous.": 'You have already sent me several boards today: I will get back to you.',

@@ -227,13 +227,28 @@
     const sujet = encodeURIComponent(t('Mon identité visuelle') + (own('nom') ? ' : ' + own('nom') : ''));
     $('demande').href = $('demande').href.replace(/subject=[^&]*/, 'subject=' + sujet);
   }
+  // Bouton qui devient barre : il se resserre en barre de progression pendant la fabrication de l'image, puis redevient bouton
+  const png = $('png');
   function save() {
+    if (png.dataset.busy) return;
+    png.dataset.busy = '1';
+    const label = png.textContent, t0 = performance.now();
+    png.style.width = png.offsetWidth + 'px'; png.style.setProperty('--p', 0); png.classList.add('is-bar');
+    if (still.matches) png.textContent = t('Préparation…');
+    else requestAnimationFrame(() => requestAnimationFrame(() => png.style.setProperty('--p', .7)));
     clearInterval(timer); state.stage = 99; draw();
     cv.toBlob((blob) => {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob); a.download = t('identite-') + slug(values().nom) + '.png';
-      document.body.append(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      setTimeout(() => {
+        png.style.setProperty('--p', 1);
+        setTimeout(() => {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob); a.download = t('identite-') + slug(values().nom) + '.png';
+          document.body.append(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+          png.classList.remove('is-bar'); png.textContent = t('Image téléchargée ✓');
+          setTimeout(() => { png.textContent = label; png.style.width = ''; delete png.dataset.busy; }, 1600);
+        }, still.matches ? 0 : 250);
+      }, Math.max(0, (still.matches ? 0 : 450) - (performance.now() - t0)));
     }, 'image/png');
   }
   const say = (msg, tone) => { const st = $('demande-status'); st.textContent = msg; st.dataset.tone = tone || ''; };
@@ -274,7 +289,7 @@
   E.photo.addEventListener('change', (e) => readPhoto(e.target.files[0]));
   form.addEventListener('submit', (e) => e.preventDefault());
   $('photo-couleurs').addEventListener('click', photoColors);
-  $('png').addEventListener('click', download);
+  png.addEventListener('click', download);
   $('demande').addEventListener('click', ask);
   $('rejouer').addEventListener('click', build);
   ['png', 'apercu-aide'].forEach((id) => { $(id).hidden = false; });

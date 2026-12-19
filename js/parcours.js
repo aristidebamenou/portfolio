@@ -12,7 +12,10 @@ const act=d.createElement('a'),A={c:d.querySelector('#contact .btn'),r:d.querySe
 // Années d'expérience depuis mars 2021, recalculées à chaque visite (le texte écrit reste si le JS manque)
 {const t=new Date(),n=t.getFullYear()-2021-(t.getMonth()<2?1:0);d.querySelectorAll('[data-xp]').forEach(e=>e.textContent=n)}
 const fmt=v=>String(v).replace(/\B(?=(\d{3})+$)/g,en?',':' ');
-const count=el=>{if(rm.matches)return;el.querySelectorAll('.figure strong').forEach(s=>{const t=s.dataset.t||(s.dataset.t=s.textContent),n=+t.replace(/\D/g,''),t0=performance.now();const f=now=>{const k=Math.min((now-t0)/1200,1);s.textContent=k<1?fmt(Math.round(n*(1-(1-k)**3))):t;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})};
+// Chiffres qui comptent : de 0 au vrai chiffre, une fois, quand ils arrivent à l'écran (le chiffre final est écrit dans le HTML)
+const roll=s=>{if(rm.matches||s.dataset.t)return;const t=s.dataset.t=s.textContent,n=+t.replace(/\D/g,''),t0=performance.now();s.style.minWidth=s.offsetWidth+'px';const f=now=>{const k=Math.min((now-t0)/1200,1);s.textContent=k<1?t.replace(/\d[\d\s,]*/,fmt(Math.round(n*(1-(1-k)**3)))):t;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const count=el=>el.querySelectorAll('.figure strong').forEach(roll);
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!on){io.unobserve(e.target);roll(e.target)}}),{threshold:.6});d.querySelectorAll('.figure strong,.v-1001 strong').forEach(s=>io.observe(s))}
 function go(p,n,dir,focus){
   path=p;i=p?n:-1;
   const el=$(p?P[p][n]:'accueil'),end=['contact','recrutement'].includes(el.id);
@@ -51,5 +54,15 @@ let x0,y0;
 $('parcours').addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});
 $('parcours').addEventListener('pointerup',e=>{if(!on)return;const dx=e.clientX-x0,dy=e.clientY-y0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){swiped=hinted=1;setTimeout(()=>swiped=0,50);dx<0?fwd():back()}});
 d.addEventListener('keydown',e=>{if(!on||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key=='ArrowRight'||e.key=='PageDown'){e.preventDefault();fwd()}else if(e.key=='ArrowLeft'||e.key=='PageUp'){e.preventDefault();back()}else if(e.key=='Escape')go(null,-1,-1,1)});
+// Soulignement qui suit : une ligne glisse vers la section où l'on est, et vers le lien survolé (page d'ordinateur)
+{const nav=d.querySelector('.anchors'),ink=d.createElement('i'),links=[...nav.querySelectorAll('a')],secs=links.map(a=>$(a.hash.slice(1)));ink.className='ink';ink.setAttribute('aria-hidden','true');nav.append(ink);
+  let act=null,raf=0;const put=a=>{if(a){const jump=!ink.classList.contains('on');jump&&ink.classList.remove('ready');ink.style.setProperty('--x',a.offsetLeft+8+'px');ink.style.setProperty('--w',a.offsetWidth-16);if(jump){void ink.offsetWidth;ink.classList.add('ready')}}ink.classList.toggle('on',!!a)};
+  const spy=()=>{raf=0;if(on)return;const y=innerHeight*.3;let k=-1;secs.forEach((s,j)=>{if(s&&s.getBoundingClientRect().top<=y)k=j});const a=links[k]||null;if(a!==act){act&&act.removeAttribute('aria-current');a&&a.setAttribute('aria-current','true');act=a;if(!nav.matches(':hover'))put(a)}};
+  links.forEach(a=>a.addEventListener('pointerenter',()=>put(a)));nav.addEventListener('pointerleave',()=>put(act));
+  addEventListener('scroll',()=>raf||(raf=requestAnimationFrame(spy)),{passive:true});addEventListener('resize',spy);spy();requestAnimationFrame(()=>ink.classList.add('ready'))}
+// Vers l'atelier : la vignette de la carte porte le même nom que la maquette de l'atelier, pour s'y agrandir (View Transitions)
+{const v=d.querySelector('.v-at'),card=v&&v.closest('li');if(v){card.addEventListener('click',e=>{if(e.target.closest('a'))v.style.viewTransitionName='atelier'});
+  addEventListener('pagereveal',()=>{const f=window.navigation&&navigation.activation&&navigation.activation.from,r=v.getBoundingClientRect();v.style.viewTransitionName=f&&/\/atelier\/$/.test(new URL(f.url).pathname)&&r.top<innerHeight&&r.bottom>0?'atelier':''});
+  addEventListener('pageshow',()=>setTimeout(()=>v.style.viewTransitionName='',600))}}
 mq.addEventListener('change',set);set();
 }

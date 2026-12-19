@@ -301,13 +301,28 @@
       say(st, e.local ? '' : t(e.status === 429 ? "Vous m'avez déjà envoyé plusieurs maquettes aujourd'hui : je reviens vers vous." : "L'envoi n'a pas marché. Écrivez-moi avec le lien ci-dessous."), e.local ? '' : 'err');
     } finally { btn.disabled = false; }
   }
+  // Bouton qui devient barre : il se resserre en barre de progression pendant la fabrication de l'image, puis redevient bouton
+  const png = $('png');
   function save() {
+    if (png.dataset.busy) return;
+    png.dataset.busy = '1';
+    const label = png.textContent, t0 = performance.now();
+    png.style.width = png.offsetWidth + 'px'; png.style.setProperty('--p', 0); png.classList.add('is-bar');
+    if (still.matches) png.textContent = t('Préparation…');
+    else requestAnimationFrame(() => requestAnimationFrame(() => png.style.setProperty('--p', .7)));
     clearInterval(timer); state.stage = 99; draw();
     cv.toBlob((blob) => {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob); a.download = t('maquette-') + slug(values().nom) + '.png';
-      document.body.append(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      setTimeout(() => {
+        png.style.setProperty('--p', 1);
+        setTimeout(() => {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob); a.download = t('maquette-') + slug(values().nom) + '.png';
+          document.body.append(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+          png.classList.remove('is-bar'); png.textContent = t('Image téléchargée ✓');
+          setTimeout(() => { png.textContent = label; png.style.width = ''; delete png.dataset.busy; }, 1600);
+        }, still.matches ? 0 : 250);
+      }, Math.max(0, (still.matches ? 0 : 450) - (performance.now() - t0)));
     }, 'image/png');
   }
   // Avec l'API, le téléchargement demande l'e-mail une fois (data-png="email") ; si le serveur ne répond pas, l'image se télécharge quand même
@@ -332,7 +347,7 @@
   form.addEventListener('submit', (e) => e.preventDefault());
   $('photo-couleurs').addEventListener('click', photoColors);
   $('ia-couleurs').addEventListener('click', () => { setColors(state.suggestion || {}); $('ia-couleurs').hidden = true; redraw(); });
-  $('png').addEventListener('click', download);
+  png.addEventListener('click', download);
   $('rejouer').addEventListener('click', build);
   $('demande').addEventListener('click', ask);
   if (C) { $('ia').hidden = false; $('ia-go').addEventListener('click', propose); }
