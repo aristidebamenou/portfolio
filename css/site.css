@@ -46,6 +46,8 @@ a:not([class]):focus-visible { border-radius: var(--radius-sm); }
 .tap-target { display: inline-flex; align-items: center; min-height: 44px; }
 .kicker, .mono, .delay, .mail, time { font-family: var(--font-mono); font-weight: 500; }
 .kicker { font-size: var(--text-xs); line-height: 1.5; letter-spacing: .02em; color: var(--color-link); margin: 0 0 var(--space-3); }
+/* Les séparateurs du titre d'accueil reprennent le point orange (décoratifs, le texte reste vert) */
+.hero .kicker .sep { font-style: normal; color: var(--color-accent); }
 .lead { font-size: var(--text-lg); line-height: 1.5; max-width: 48ch; }
 .switch { margin: var(--space-5) 0 0; font-size: var(--text-md); }
 .offer-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
@@ -212,8 +214,15 @@ a:not([class]):focus-visible { border-radius: var(--radius-sm); }
   .entries, .compare, .offers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #accueil { padding-block: var(--space-9) var(--space-8); }
   .offers { display: grid; gap: var(--space-6) var(--space-7); margin-top: var(--space-6); }
-  .offers-cta { display: flex; margin-top: var(--space-7); }
+  .offers-cta { display: flex; margin-top: var(--space-8); }
   .offers > div { padding-top: var(--space-5); border-top: 1px solid var(--color-line); }
+  /* Rythme : une offre, une action ; les pages liées passent en « Voir aussi » */
+  .offers .see-also { font-size: var(--text-sm); line-height: 1.5; }
+  .offers .see-also a { color: var(--color-link); }
+  .offers .see-also a:hover { color: var(--color-link-hover); }
+  .group-head { margin-bottom: var(--space-6); }
+  /* La section suivante porte déjà l'action : pas de lien en double */
+  .to-contact, .contact-card .switch, #recrutement .switch { display: none; }
   .panels > .container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .method-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
   .contact-card { grid-template-columns: minmax(0, 1fr) auto; padding: var(--space-7); }
@@ -248,6 +257,9 @@ a:not([class]):focus-visible { border-radius: var(--radius-sm); }
   .recruiters > :not(#cv) h2 { font-size: var(--text-xl); }
   #parcours-pro h2.vh { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
   #recrutement .btn-light { background: none; color: inherit; border: 1px solid currentColor; }
+  #accueil { padding-block: var(--space-9); }
+  /* Vous recrutez : une action par bloc, les autres en simples liens */
+  #cv .cta-row .btn-ghost, #recrutement .cta-row .btn-ghost { border-color: transparent; padding-inline: var(--space-3); text-decoration: underline; text-underline-offset: 3px; }
 }
 
 /* Ombre de l'en-tête collant, seulement une fois la page défilée */

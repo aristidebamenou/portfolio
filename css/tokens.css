@@ -101,5 +101,5 @@
 }
 
 @media (min-width: 1024px) {
-  :root { --text-display: var(--text-6xl); --text-h1: var(--text-4xl); --text-h2: var(--text-2xl); --text-stat: var(--text-3xl); --space-block: var(--space-6); --space-section: var(--space-8); }
+  :root { --text-display: var(--text-6xl); --text-h1: var(--text-4xl); --text-h2: var(--text-2xl); --text-stat: var(--text-3xl); --space-block: var(--space-6); --space-section: var(--space-9); }
 }
