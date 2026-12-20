@@ -21,18 +21,68 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="preload" href="../../fonts/fraunces-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../css/tokens.css?v=2026-12-18a">
-<link rel="stylesheet" href="../../css/site.css?v=2026-12-19a">
+<link rel="stylesheet" href="../../css/site.css?v=2026-12-20a">
 <link rel="stylesheet" href="../../css/service.css?v=2026-12-17a">
 <style>
-/* Propre à cette page : la fenêtre de suivi de l'illustration et la preuve 1001mots */
-.svc-app { display: grid; gap: var(--space-4); }
-.svc-app-head { padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-line); font: 700 var(--text-xl)/1.2 var(--font-title); }
-.svc-app ul { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
-.svc-app li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 32px; }
-.svc-status { flex: none; padding: var(--space-1) var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-pill); color: var(--color-muted); font-size: var(--text-sm); font-weight: 600; }
-.svc-status.is-ok { border-color: var(--color-success-line); background: var(--color-success-bg); color: var(--color-success-text); }
-.svc-status.is-todo { border-color: var(--color-warning-line); background: var(--color-warning-bg); color: var(--color-warning-text); }
-.svc-links { display: flex; flex-wrap: wrap; gap: var(--space-2); padding-top: var(--space-4); border-top: 1px solid var(--color-line); }
+/* Propre à cette page : l'exemple d'outil et la preuve 1001mots */
+/* L'exemple d'outil : liste des demandes, fiche à droite. Données fictives, image décorative (aria-hidden), décrite par aria-label */
+.svc-hero-wide .svc-tool { padding: 0; overflow: hidden; }
+.tool { display: grid; font-size: var(--text-sm); line-height: 1.5; }
+.tool-nav { display: none; }
+.tool-list, .tool-card { padding: var(--space-5) var(--space-3); }
+.tool-list { display: grid; gap: var(--space-3); align-content: start; background: var(--color-bg); }
+.tool-label { margin: 0; font: 500 var(--text-xs)/1.5 var(--font-mono); color: var(--color-link); }
+.tool-title { margin: 0; font: 700 var(--text-2xl)/1.1 var(--font-title); }
+.tool-title i { font-style: normal; color: var(--color-accent); }
+.tool-tabs { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.tool-tabs span { padding: var(--space-1) var(--space-3); border: 1px solid transparent; border-radius: var(--radius-pill); color: var(--color-muted); font-weight: 500; }
+.tool-tabs .is-on { border-color: var(--color-line); background: var(--color-card); color: var(--color-text); font-weight: 600; }
+.tool-tabs b, .tool-num, .tool-when { font: 500 var(--text-xs)/1.5 var(--font-mono); font-variant-numeric: tabular-nums; }
+.tool-tabs b { margin-left: var(--space-1); opacity: .75; }
+.tool table { width: 100%; border-collapse: collapse; }
+.tool th { padding: var(--space-2) var(--space-1); text-align: left; font: 500 var(--text-xs)/1.5 var(--font-mono); color: var(--color-faint); border-bottom: 1px solid var(--color-line); }
+.tool td { padding: var(--space-3) var(--space-1); border-bottom: 1px solid var(--color-line); vertical-align: middle; }
+.tool td:first-child b { display: block; font-weight: 600; }
+.tool td:first-child { white-space: nowrap; }
+.tool td:first-child span { display: none; color: var(--color-faint); font-size: var(--text-xs); }
+.tool-tabs span:last-child { display: none; }
+.tool .is-sel td { background: var(--color-card); }
+.tool-num { white-space: nowrap; }
+.tool .tool-num:last-child { text-align: right; }
+.tool-date { display: none; color: var(--color-muted); }
+.tool-card { display: grid; gap: var(--space-5); align-content: start; border-top: 1px solid var(--color-line); background: var(--color-card); }
+.tool-card > div:first-child { display: grid; gap: var(--space-2); justify-items: start; }
+.tool-name { font: 700 var(--text-xl)/1.25 var(--font-title); }
+.tool-amount { font: 500 var(--text-2xl)/1.2 var(--font-mono); font-variant-numeric: tabular-nums; }
+.tool-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.tool-btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--space-4); border: 1px solid var(--color-text); border-radius: var(--radius-pill); font-weight: 600; }
+.tool-btn.is-main { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-on-accent); }
+.tool-link { color: var(--color-link); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.tool-card ol { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.tool-card li { display: grid; grid-template-columns: var(--space-4) minmax(0, 1fr); }
+.tool-card li::before { content: ""; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: var(--color-faint); }
+.tool-card li.is-auto::before { background: var(--color-link); }
+.tool-card li span { font-weight: 500; }
+.tool-when { display: block; color: var(--color-faint); }
+.tool-row-more { display: none; }
+@media (min-width: 640px) {
+  .tool-list, .tool-card { padding: var(--space-5); }
+  .tool :is(th, td) { padding-inline: var(--space-2); }
+  .tool-date { display: table-cell; }
+  .tool-row-more { display: table-row; }
+  .tool td:first-child span, .tool-tabs span:last-child { display: inline-flex; }
+  .tool td:first-child span { display: block; }
+}
+@media (min-width: 1024px) {
+  .svc-hero.svc-hero-wide > .container { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-7); }
+  .svc-hero-wide .lead { max-width: 60ch; }
+  .tool { grid-template-columns: 184px minmax(0, 1fr) 320px; }
+  .tool-nav { display: grid; gap: 2px; align-content: start; padding: var(--space-4) var(--space-3); border-right: 1px solid var(--color-line); }
+  .tool-nav span { display: flex; justify-content: space-between; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); color: var(--color-muted); font-weight: 500; }
+  .tool-nav .is-on { background: var(--color-card); color: var(--color-text); font-weight: 600; }
+  .tool-nav strong { padding: var(--space-1) var(--space-3) var(--space-3); font-weight: 600; }
+  .tool-card { border-top: 0; border-left: 1px solid var(--color-line); }
+}
 .svc-proof { display: grid; gap: var(--space-3); margin-top: var(--space-5); padding: var(--space-5); border: 1px solid var(--color-link); border-radius: var(--radius-md); background: var(--color-card); }
 .svc-proof > * { margin: 0; }
 .svc-proof dl { display: grid; gap: var(--space-4); margin: var(--space-2) 0 0; }
@@ -74,23 +124,52 @@
 
 <main>
 
-<section class="band svc-hero"><div class="container">
+<section class="band svc-hero svc-hero-wide"><div class="container">
   <div>
     <p class="kicker">Offres · Outil sur mesure</p>
     <h1>Toutes vos informations au même endroit</h1>
-    <p class="lead">Vos informations sont éparpillées entre tableurs, cahiers et messages ? Vous recopiez les mêmes données d'un logiciel à l'autre ? Je construis un outil adapté à votre façon de travailler, relié à votre agenda, votre téléphonie et vos paiements.</p>
+    <p class="lead">Vos informations sont éparpillées entre tableurs, cahiers et messages ? Vous recopiez les mêmes données d'un logiciel à l'autre ? Je construis un outil adapté à votre façon de travailler, relié à votre agenda, votre téléphonie et vos paiements.</p>
     <dl class="facts"><dt>Délai</dt><dd>Première version en 4 à 8 semaines</dd><dt>Ensuite, si besoin</dt><dd>Le suivi mensuel</dd><dt>Échange</dt><dd>Gratuit, puis un chiffrage</dd></dl>
   </div>
   <div>
-    <figure class="svc-demo svc-play" data-svc="outil-sur-mesure" role="img" aria-label="Une fenêtre « Suivi des clients » affiche trois clients avec leur statut : confirmé, à relancer, nouveau. L'agenda, la téléphonie et le paiement se relient ensuite à l'outil.">
-      <div class="svc-app" aria-hidden="true">
-        <div class="svc-app-head" data-step="in" style="--delay: 0s">Suivi des clients</div>
-        <ul data-step="in" style="--delay: .4s">
-          <li>Camille D.<span class="svc-status is-ok" data-step="pop" style="--delay: 1s">Confirmé</span></li>
-          <li>Karim B.<span class="svc-status is-todo" data-step="pop" style="--delay: 1s">À relancer</span></li>
-          <li>Léa P.<span class="svc-status" data-step="pop" style="--delay: 1s">Nouveau</span></li>
-        </ul>
-        <div class="svc-links"><span class="svc-ok" data-step="in" style="--delay: 1.7s">Agenda</span><span class="svc-ok" data-step="in" style="--delay: 2s">Téléphonie</span><span class="svc-ok" data-step="in" style="--delay: 2.3s">Paiement</span></div>
+    <figure class="svc-demo svc-tool svc-play" data-svc="outil-sur-mesure" role="img" aria-label="Exemple d'outil avec des données fictives : la liste des demandes de devis, chacune avec son statut (nouvelle, devis envoyé, à relancer, accepté) et son montant. À côté, la fiche de Sophie Laurent, rénovation de salle de bain, 4 850 € : l'outil a noté qu'elle n'a pas répondu depuis 7 jours et propose de la relancer.">
+      <div class="tool" aria-hidden="true">
+        <div class="tool-nav">
+          <strong>Votre entreprise</strong>
+          <span class="is-on">Demandes<b class="tool-num">6</b></span>
+          <span>Devis</span>
+          <span>Factures<b class="tool-num">2</b></span>
+          <span>Clients</span>
+          <span>Automatisations<b class="tool-num">6</b></span>
+        </div>
+        <div class="tool-list">
+          <p class="tool-label">Exemple · données fictives</p>
+          <p class="tool-title">Demandes<i>.</i></p>
+          <p class="tool-tabs"><span class="is-on">Toutes<b>6</b></span><span>À relancer<b>2</b></span><span>Devis envoyés<b>2</b></span></p>
+          <table data-step="in" style="--delay: 0.2s">
+            <tr><th>Client</th><th>Statut</th><th class="tool-date tool-num">Reçue le</th><th class="tool-num">Montant</th></tr>
+            <tr class="is-sel"><td><b>Sophie Laurent</b><span>Rénovation de salle de bain</span></td><td><span class="pill pill-todo" data-step="pop" style="--delay: 0.5s">À relancer</span></td><td class="tool-date tool-num">8 déc.</td><td class="tool-num">4 850 €</td></tr>
+            <tr><td><b>Julien Moreau</b><span>Pose de parquet</span></td><td><span class="pill pill-ok" data-step="pop" style="--delay: 0.6s">Accepté</span></td><td class="tool-date tool-num">2 déc.</td><td class="tool-num">2 240 €</td></tr>
+            <tr><td><b>Lina Garcia</b><span>Peinture du salon</span></td><td><span class="pill" data-step="pop" style="--delay: 0.7s">Nouvelle</span></td><td class="tool-date tool-num">20 déc.</td><td class="tool-num">À chiffrer</td></tr>
+            <tr><td><b>Thomas Petit</b><span>Cuisine sur mesure</span></td><td><span class="pill" data-step="pop" style="--delay: 0.8s">Devis envoyé</span></td><td class="tool-date tool-num">15 déc.</td><td class="tool-num">9 600 €</td></tr>
+            <tr class="tool-row-more"><td><b>Hugo Blanc</b><span>Changement de fenêtres</span></td><td><span class="pill" data-step="pop" style="--delay: 0.9s">Devis envoyé</span></td><td class="tool-date tool-num">17 déc.</td><td class="tool-num">5 380 €</td></tr>
+            <tr class="tool-row-more"><td><b>Emma Fontaine</b><span>Terrasse en bois</span></td><td><span class="pill pill-todo" data-step="pop" style="--delay: 1.0s">À relancer</span></td><td class="tool-date tool-num">10 déc.</td><td class="tool-num">6 720 €</td></tr>
+          </table>
+        </div>
+        <div class="tool-card" data-step="in" style="--delay: 1.2s">
+          <div>
+            <span class="pill pill-todo">À relancer</span>
+            <span class="tool-name">Sophie Laurent</span>
+            <span>Rénovation de salle de bain</span>
+            <span class="tool-amount">4 850 €</span>
+          </div>
+          <div class="tool-actions"><span class="tool-btn is-main" data-step="pop" style="--delay: 2.6s">Relancer le client</span><span class="tool-btn">Appeler</span><span class="tool-link">Modifier le devis</span></div>
+          <ol>
+            <li class="is-auto" data-step="in" style="--delay: 1.6s"><span>Pas de réponse depuis 7 jours<span class="tool-when">Automatique · ce matin 08:00</span></span></li>
+            <li class="is-auto" data-step="in" style="--delay: 1.9s"><span>Devis ouvert par le client<span class="tool-when">Automatique · 12 déc. 19:42</span></span></li>
+            <li data-step="in" style="--delay: 2.2s"><span>Devis envoyé par e-mail<span class="tool-when">11 déc. 10:15</span></span></li>
+          </ol>
+        </div>
       </div>
     </figure>
     <button class="btn-ghost svc-replay" type="button" hidden>Revoir l'exemple</button>
