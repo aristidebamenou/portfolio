@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../fonts/fraunces-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/tokens.css?v=2026-12-18a">
-<link rel="stylesheet" href="../css/atelier.css?v=2026-12-19a">
+<link rel="stylesheet" href="../css/atelier.css?v=2026-12-20a">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Atelier : votre site d'une page","description":"Atelier gratuit en ligne : couleurs, polices, type de site et maquette de votre site d'une page en image.","url":"https://aristidebamenou.github.io/portfolio/atelier/","inLanguage":"fr","applicationCategory":"DesignApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Aristide B.","url":"https://aristidebamenou.github.io/portfolio/"}}</script>
 </head>
 <body>
@@ -58,7 +58,47 @@
 <input type="file" name="photo" accept="image/*">
 <span class="at-help">Elle reste sur votre appareil : elle n'est envoyée nulle part.</span>
 </label>
-<fieldset class="at-group">
+<fieldset class="at-group" id="ambiances">
+<legend>Votre ambiance</legend>
+<p class="at-help">Des couleurs et des polices qui vont ensemble. Filtrez, choisissez : l'aperçu change à côté, et vous pourrez tout ajuster ensuite.</p>
+<div class="at-filters" id="filtres" hidden>
+<div class="at-chips" role="group" aria-label="Filtrer par ambiance" data-filtre="humeur">
+<span class="at-thumb" aria-hidden="true"></span>
+<button type="button" aria-pressed="true" data-v="">Toutes</button>
+<button type="button" aria-pressed="false" data-v="chaleureux">Chaleureux</button>
+<button type="button" aria-pressed="false" data-v="calme">Calme</button>
+<button type="button" aria-pressed="false" data-v="elegant">Élégant</button>
+<button type="button" aria-pressed="false" data-v="energique">Énergique</button>
+<button type="button" aria-pressed="false" data-v="naturel">Naturel</button>
+</div>
+<div class="at-seg" role="group" aria-label="Filtrer par fond" data-filtre="ton">
+<span class="at-thumb" aria-hidden="true"></span>
+<button type="button" aria-pressed="true" data-v="">Tous les fonds</button>
+<button type="button" aria-pressed="false" data-v="clair">Clair</button>
+<button type="button" aria-pressed="false" data-v="sombre">Sombre</button>
+</div>
+<p class="at-count" role="status"><span class="mono" id="nb">14</span> <span id="nb-mot">ambiances</span></p>
+</div>
+<div class="at-grid" id="grille">
+<label class="at-amb" data-humeur="chaleureux" data-ton="clair"><input type="radio" name="ambiance" value="terre" data-fond="#f6efe6" data-texte="#2e2620" data-accent="#b4532a" data-duo="chaleureux" checked><span class="at-tile" style="background:#f6efe6;color:#2e2620" aria-hidden="true"><span class="at-tile-aa at-f1">Aa</span><span class="at-tile-btn" style="background:#b4532a"></span></span><b>Terre cuite</b><span class="at-pour">Boulangerie, menuiserie</span><span class="at-tag">Chaleureux</span></label>
+<label class="at-amb" data-humeur="chaleureux" data-ton="clair"><input type="radio" name="ambiance" value="miel" data-fond="#fbf3e2" data-texte="#33261a" data-accent="#b87a12" data-duo="chaleureux"><span class="at-tile" style="background:#fbf3e2;color:#33261a" aria-hidden="true"><span class="at-tile-aa at-f1">Aa</span><span class="at-tile-btn" style="background:#b87a12"></span></span><b>Miel</b><span class="at-pour">Épicerie, traiteur</span><span class="at-tag">Chaleureux</span></label>
+<label class="at-amb" data-humeur="chaleureux" data-ton="clair"><input type="radio" name="ambiance" value="brique" data-fond="#fff4ee" data-texte="#3a1f1a" data-accent="#b23a2e" data-duo="chaleureux"><span class="at-tile" style="background:#fff4ee;color:#3a1f1a" aria-hidden="true"><span class="at-tile-aa at-f1">Aa</span><span class="at-tile-btn" style="background:#b23a2e"></span></span><b>Brique</b><span class="at-pour">Pizzeria, restaurant</span><span class="at-tag">Chaleureux</span></label>
+<label class="at-amb" data-humeur="calme" data-ton="clair"><input type="radio" name="ambiance" value="mer" data-fond="#f1f6f8" data-texte="#14303d" data-accent="#1f6f8b" data-duo="net"><span class="at-tile" style="background:#f1f6f8;color:#14303d" aria-hidden="true"><span class="at-tile-aa at-f2">Aa</span><span class="at-tile-btn" style="background:#1f6f8b"></span></span><b>Bord de mer</b><span class="at-pour">Kiné, cabinet médical</span><span class="at-tag">Calme</span></label>
+<label class="at-amb" data-humeur="calme" data-ton="clair"><input type="radio" name="ambiance" value="ardoise" data-fond="#f7f8fa" data-texte="#14202e" data-accent="#2457c5" data-duo="net"><span class="at-tile" style="background:#f7f8fa;color:#14202e" aria-hidden="true"><span class="at-tile-aa at-f2">Aa</span><span class="at-tile-btn" style="background:#2457c5"></span></span><b>Ardoise</b><span class="at-pour">Comptable, conseil</span><span class="at-tag">Calme</span></label>
+<label class="at-amb" data-humeur="calme" data-ton="clair"><input type="radio" name="ambiance" value="lin" data-fond="#f5f2ec" data-texte="#2a2b2e" data-accent="#5b6b7a" data-duo="net"><span class="at-tile" style="background:#f5f2ec;color:#2a2b2e" aria-hidden="true"><span class="at-tile-aa at-f2">Aa</span><span class="at-tile-btn" style="background:#5b6b7a"></span></span><b>Lin gris</b><span class="at-pour">Plombier, électricien</span><span class="at-tag">Calme</span></label>
+<label class="at-amb" data-humeur="elegant" data-ton="clair"><input type="radio" name="ambiance" value="poudre" data-fond="#fbf3f1" data-texte="#3a262c" data-accent="#8a3b5c" data-duo="elegant"><span class="at-tile" style="background:#fbf3f1;color:#3a262c" aria-hidden="true"><span class="at-tile-aa at-f3">Aa</span><span class="at-tile-btn" style="background:#8a3b5c"></span></span><b>Poudre</b><span class="at-pour">Coiffure, institut</span><span class="at-tag">Élégant</span></label>
+<label class="at-amb" data-humeur="elegant" data-ton="sombre"><input type="radio" name="ambiance" value="nuit" data-fond="#1e1b24" data-texte="#f3eee6" data-accent="#d4af6a" data-duo="elegant"><span class="at-tile" style="background:#1e1b24;color:#f3eee6" aria-hidden="true"><span class="at-tile-aa at-f3">Aa</span><span class="at-tile-btn" style="background:#d4af6a"></span></span><b>Nuit</b><span class="at-pour">Bar à vin, bijouterie</span><span class="at-tag">Élégant · fond sombre</span></label>
+<label class="at-amb" data-humeur="elegant" data-ton="clair"><input type="radio" name="ambiance" value="champagne" data-fond="#f8f4ec" data-texte="#2b2622" data-accent="#8c6d3f" data-duo="elegant"><span class="at-tile" style="background:#f8f4ec;color:#2b2622" aria-hidden="true"><span class="at-tile-aa at-f3">Aa</span><span class="at-tile-btn" style="background:#8c6d3f"></span></span><b>Champagne</b><span class="at-pour">Fleuriste, photographe</span><span class="at-tag">Élégant</span></label>
+<label class="at-amb" data-humeur="energique" data-ton="sombre"><input type="radio" name="ambiance" value="stade" data-fond="#15171c" data-texte="#f4f4f1" data-accent="#f2c230" data-duo="net"><span class="at-tile" style="background:#15171c;color:#f4f4f1" aria-hidden="true"><span class="at-tile-aa at-f2">Aa</span><span class="at-tile-btn" style="background:#f2c230"></span></span><b>Stade</b><span class="at-pour">Salle de sport, coach</span><span class="at-tag">Énergique · fond sombre</span></label>
+<label class="at-amb" data-humeur="energique" data-ton="clair"><input type="radio" name="ambiance" value="agrume" data-fond="#fff7e6" data-texte="#2a1e12" data-accent="#e2611b" data-duo="chaleureux"><span class="at-tile" style="background:#fff7e6;color:#2a1e12" aria-hidden="true"><span class="at-tile-aa at-f1">Aa</span><span class="at-tile-btn" style="background:#e2611b"></span></span><b>Agrume</b><span class="at-pour">Food truck, bar à jus</span><span class="at-tag">Énergique</span></label>
+<label class="at-amb" data-humeur="naturel" data-ton="clair"><input type="radio" name="ambiance" value="potager" data-fond="#f2f4ec" data-texte="#22301f" data-accent="#4c6b45" data-duo="chaleureux"><span class="at-tile" style="background:#f2f4ec;color:#22301f" aria-hidden="true"><span class="at-tile-aa at-f1">Aa</span><span class="at-tile-btn" style="background:#4c6b45"></span></span><b>Potager</b><span class="at-pour">Maraîcher, paysagiste</span><span class="at-tag">Naturel</span></label>
+<label class="at-amb" data-humeur="naturel" data-ton="clair"><input type="radio" name="ambiance" value="sauge" data-fond="#eef2ec" data-texte="#26332b" data-accent="#557463" data-duo="elegant"><span class="at-tile" style="background:#eef2ec;color:#26332b" aria-hidden="true"><span class="at-tile-aa at-f3">Aa</span><span class="at-tile-btn" style="background:#557463"></span></span><b>Sauge</b><span class="at-pour">Sophrologue, yoga</span><span class="at-tag">Naturel</span></label>
+<label class="at-amb" data-humeur="naturel" data-ton="sombre"><input type="radio" name="ambiance" value="foret" data-fond="#1c2620" data-texte="#eef0e8" data-accent="#9cc48a" data-duo="net"><span class="at-tile" style="background:#1c2620;color:#eef0e8" aria-hidden="true"><span class="at-tile-aa at-f2">Aa</span><span class="at-tile-btn" style="background:#9cc48a"></span></span><b>Forêt</b><span class="at-pour">Gîte, randonnée</span><span class="at-tag">Naturel · fond sombre</span></label>
+</div>
+<p class="at-empty" id="vide" hidden>Aucune ambiance pour ces deux filtres. <button class="btn-ghost at-small" type="button" id="vide-ok">Voir tous les fonds</button></p>
+<details class="at-adjust" id="ajuster">
+<summary><span>Ajuster les couleurs et les polices <span class="at-perso" id="perso" hidden>· personnalisé</span></span></summary>
+<fieldset class="at-group at-group-in">
 <legend>Vos couleurs</legend>
 <p class="at-help">Choisissez librement. Si un texte devient difficile à lire, je vous le signale.</p>
 <div class="at-colors">
@@ -69,7 +109,7 @@
 <button class="btn-ghost at-small" type="button" id="photo-couleurs" hidden>Prendre les couleurs de ma photo</button>
 <div class="at-alert" id="contraste" role="status" hidden></div>
 </fieldset>
-<fieldset class="at-group">
+<fieldset class="at-group at-group-in">
 <legend>Vos polices</legend>
 <p class="at-help">Trois duos : une police pour les titres, une pour le texte.</p>
 <div class="at-duos">
@@ -77,6 +117,8 @@
 <label class="at-duo"><input type="radio" name="duo" value="net"><span class="at-aa" style="font-family:Manrope,sans-serif;font-weight:700">Aa</span><b>Net</b><span>Manrope et Inter. Deux linéales nettes : moderne, clair, professionnel.</span></label>
 <label class="at-duo"><input type="radio" name="duo" value="elegant"><span class="at-aa" style="font-family:'DM Serif Display',serif">Aa</span><b>Élégant</b><span>DM Serif Display et DM Sans. Une serif fine et contrastée : raffiné et doux.</span></label>
 </div>
+</fieldset>
+</details>
 </fieldset>
 </fieldset>
 <fieldset class="at-step" id="site">
@@ -99,6 +141,9 @@
 <p class="at-status" id="ia-status" role="status"></p>
 <button class="btn-ghost at-small" type="button" id="ia-couleurs" hidden>Essayer les couleurs proposées</button>
 </div>
+<p class="at-write" id="ecrire" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg>Écrivez directement sur la maquette : cliquez sur un texte pour le remplacer.</p>
+<details class="at-adjust at-list" id="liste" open>
+<summary>Tous les textes, en liste</summary>
 <div class="at-fields">
 <label class="at-wide">Votre phrase d'accroche <textarea name="accroche" rows="2" maxlength="110" placeholder="Des meubles et agencements faits pour durer, dessinés avec vous."></textarea></label>
 <label>Prestation 1 <input name="p1" maxlength="28" placeholder="Cuisines"></label>
@@ -121,15 +166,17 @@
 <label>Adresse <input name="adresse" maxlength="60" placeholder="12 rue des Artisans, Lyon"></label>
 <label class="at-wide">Horaires <input name="horaires" maxlength="40" placeholder="Du lundi au vendredi, 8 h à 18 h"></label>
 </div>
+</details>
 <p class="at-mobile-only"><a href="#apercu">Voir ma maquette ↓</a></p>
+<a class="at-mini" id="mini" href="#apercu" hidden><canvas width="320" height="200" aria-hidden="true"></canvas><span>Ma maquette ↓</span></a>
 </fieldset>
 </form>
 <section class="at-preview" id="apercu" aria-labelledby="apercu-titre">
 <div class="at-preview-in">
 <h2 id="apercu-titre">Votre maquette</h2>
-<canvas id="maquette" width="1600" height="1000" role="img" aria-label="Aperçu de votre site, sur ordinateur et sur téléphone" hidden></canvas>
+<div class="at-stage" id="scene"><canvas id="maquette" width="1600" height="1000" role="img" aria-label="Aperçu de votre site, sur ordinateur et sur téléphone" hidden></canvas><div class="at-zones" id="zones"></div></div>
 <noscript><p class="at-help">La maquette se dessine avec JavaScript, qui semble désactivé. Vous pouvez <a href="mailto:aristide.bamenou@proton.me?subject=Mon%20site%20d%27une%20page">m'écrire directement</a>.</p></noscript>
-<p class="at-help" id="apercu-aide" hidden>Une première version : tant qu'un champ est vide, elle montre un exemple. Textes, photos et sections se peaufinent ensuite ensemble.</p>
+<p class="at-help" id="apercu-aide" hidden>Une première version : tant qu'un texte est vide, elle montre un exemple. Cliquez sur un texte pour l'écrire. Textes, photos et sections se peaufinent ensuite ensemble.</p>
 <div class="at-row"><button class="btn-ghost" type="button" id="png" hidden>Télécharger la maquette (PNG)</button><button class="btn-ghost" type="button" id="rejouer" hidden>Revoir la construction</button></div>
 </div>
 </section>
@@ -143,6 +190,7 @@
 </main>
 <footer class="site-footer"><div class="container"><span>Aristide B. · Développeur Fullstack · Paris</span><span class="mono">Atelier : aucun traceur ni cookie · IA par mon serveur · <a href="../confidentialite/">Vos données</a></span></div></footer>
 <script src="../js/contact.js?v=2026-12-17e"></script>
-<script src="../js/atelier.js?v=2026-12-19a"></script>
+<script src="../js/atelier-commun.js?v=2026-12-20a"></script>
+<script src="../js/atelier.js?v=2026-12-20a"></script>
 </body>
 </html>
