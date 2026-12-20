@@ -26,7 +26,12 @@
   </url>
   <url><loc>https://aristidebamenou.github.io/portfolio/services/diagnostic/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://aristidebamenou.github.io/portfolio/services/identite-visuelle/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://aristidebamenou.github.io/portfolio/services/outil-sur-mesure/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://aristidebamenou.github.io/portfolio/services/outil-sur-mesure/</loc><lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aristidebamenou.github.io/portfolio/services/outil-sur-mesure/"/><xhtml:link rel="alternate" hreflang="en" href="https://aristidebamenou.github.io/portfolio/en/services/outil-sur-mesure/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://aristidebamenou.github.io/portfolio/services/outil-sur-mesure/"/>
+  </url>
+  <url><loc>https://aristidebamenou.github.io/portfolio/en/services/outil-sur-mesure/</loc><lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aristidebamenou.github.io/portfolio/services/outil-sur-mesure/"/><xhtml:link rel="alternate" hreflang="en" href="https://aristidebamenou.github.io/portfolio/en/services/outil-sur-mesure/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://aristidebamenou.github.io/portfolio/services/outil-sur-mesure/"/>
+  </url>
   <url><loc>https://aristidebamenou.github.io/portfolio/services/site-vitrine/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://aristidebamenou.github.io/portfolio/services/suivi-mensuel/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://aristidebamenou.github.io/portfolio/services/visibilite-locale/</loc><lastmod>2026-12-17</lastmod></url>

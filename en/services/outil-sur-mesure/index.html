@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Custom business tool · Aristide B.</title>
+<meta name="description" content="A tool shaped around the way you work, connected to your calendar, your phone system and your payments. First version in 4 to 8 weeks. For tradespeople, entrepreneurs and non-profits.">
+<link rel="canonical" href="https://aristidebamenou.github.io/portfolio/en/services/outil-sur-mesure/">
+<link rel="alternate" hreflang="fr" href="https://aristidebamenou.github.io/portfolio/services/outil-sur-mesure/">
+<link rel="alternate" hreflang="en" href="https://aristidebamenou.github.io/portfolio/en/services/outil-sur-mesure/">
+<link rel="alternate" hreflang="x-default" href="https://aristidebamenou.github.io/portfolio/services/outil-sur-mesure/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aristidebamenou.github.io/portfolio/en/services/outil-sur-mesure/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Custom business tool · Aristide B.">
+<meta property="og:description" content="Your clients, appointments and payments in one place. First version in 4 to 8 weeks.">
+<meta property="og:image" content="https://aristidebamenou.github.io/portfolio/og-image-en.png?v=4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aristide B., Full-stack Developer: name, photo and services on a cream background">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/fraunces-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../css/tokens.css?v=2026-12-20b">
+<link rel="stylesheet" href="../../../css/site.css?v=2026-12-20b">
+<link rel="stylesheet" href="../../../css/service.css?v=2026-12-17a">
+<style>
+/* Propre à cette page : l'exemple d'outil et la preuve 1001mots */
+/* L'exemple d'outil : liste des demandes, fiche à droite. Données fictives, image décorative (aria-hidden), décrite par aria-label */
+.svc-hero-wide .svc-tool { padding: 0; overflow: hidden; }
+.tool { display: grid; font-size: var(--text-sm); line-height: 1.5; }
+.tool-nav { display: none; }
+.tool-list, .tool-card { padding: var(--space-5) var(--space-3); }
+.tool-list { display: grid; gap: var(--space-3); align-content: start; background: var(--color-bg); }
+.tool-label { margin: 0; font: 500 var(--text-xs)/1.5 var(--font-mono); color: var(--color-link); }
+.tool-title { margin: 0; font: 700 var(--text-2xl)/1.1 var(--font-title); }
+.tool-title i { font-style: normal; color: var(--color-accent); }
+.tool-tabs { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.tool-tabs span { padding: var(--space-1) var(--space-3); border: 1px solid transparent; border-radius: var(--radius-pill); color: var(--color-muted); font-weight: 500; }
+.tool-tabs .is-on { border-color: var(--color-line); background: var(--color-card); color: var(--color-text); font-weight: 600; }
+.tool-tabs b, .tool-num, .tool-when { font: 500 var(--text-xs)/1.5 var(--font-mono); font-variant-numeric: tabular-nums; }
+.tool-tabs b { margin-left: var(--space-1); opacity: .75; }
+.tool table { width: 100%; border-collapse: collapse; }
+.tool th { padding: var(--space-2) var(--space-1); text-align: left; font: 500 var(--text-xs)/1.5 var(--font-mono); color: var(--color-faint); border-bottom: 1px solid var(--color-line); }
+.tool td { padding: var(--space-3) var(--space-1); border-bottom: 1px solid var(--color-line); vertical-align: middle; }
+.tool td:first-child b { display: block; font-weight: 600; }
+.tool td:first-child { white-space: nowrap; }
+.tool td:first-child span { display: none; color: var(--color-faint); font-size: var(--text-xs); }
+.tool-tabs span:last-child { display: none; }
+.tool .is-sel td { background: var(--color-card); }
+.tool-num { white-space: nowrap; }
+.tool .tool-num:last-child { text-align: right; }
+.tool-date { display: none; color: var(--color-muted); }
+.tool-card { display: grid; gap: var(--space-5); align-content: start; border-top: 1px solid var(--color-line); background: var(--color-card); }
+.tool-card > div:first-child { display: grid; gap: var(--space-2); justify-items: start; }
+.tool-name { font: 700 var(--text-xl)/1.25 var(--font-title); }
+.tool-amount { font: 500 var(--text-2xl)/1.2 var(--font-mono); font-variant-numeric: tabular-nums; }
+.tool-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.tool-btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--space-4); border: 1px solid var(--color-text); border-radius: var(--radius-pill); font-weight: 600; }
+.tool-btn.is-main { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-on-accent); }
+.tool-link { color: var(--color-link); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.tool-card ol { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.tool-card li { display: grid; grid-template-columns: var(--space-4) minmax(0, 1fr); }
+.tool-card li::before { content: ""; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: var(--color-faint); }
+.tool-card li.is-auto::before { background: var(--color-link); }
+.tool-card li span { font-weight: 500; }
+.tool-when { display: block; color: var(--color-faint); }
+.tool-row-more { display: none; }
+@media (min-width: 640px) {
+  .tool-list, .tool-card { padding: var(--space-5); }
+  .tool :is(th, td) { padding-inline: var(--space-2); }
+  .tool-date { display: table-cell; }
+  .tool-row-more { display: table-row; }
+  .tool td:first-child span, .tool-tabs span:last-child { display: inline-flex; }
+  .tool td:first-child span { display: block; }
+}
+@media (min-width: 1024px) {
+  .svc-hero.svc-hero-wide > .container { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-7); }
+  .svc-hero-wide .lead { max-width: 60ch; }
+  .tool { grid-template-columns: 184px minmax(0, 1fr) 320px; }
+  .tool-nav { display: grid; gap: 2px; align-content: start; padding: var(--space-4) var(--space-3); border-right: 1px solid var(--color-line); }
+  .tool-nav span { display: flex; justify-content: space-between; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); color: var(--color-muted); font-weight: 500; }
+  .tool-nav .is-on { background: var(--color-card); color: var(--color-text); font-weight: 600; }
+  .tool-nav strong { padding: var(--space-1) var(--space-3) var(--space-3); font-weight: 600; }
+  .tool-card { border-top: 0; border-left: 1px solid var(--color-line); }
+}
+.svc-proof { display: grid; gap: var(--space-3); margin-top: var(--space-5); padding: var(--space-5); border: 1px solid var(--color-link); border-radius: var(--radius-md); background: var(--color-card); }
+.svc-proof > * { margin: 0; }
+.svc-proof dl { display: grid; gap: var(--space-4); margin: var(--space-2) 0 0; }
+.svc-proof dt { font: 500 var(--text-stat)/1.1 var(--font-mono); font-variant-numeric: tabular-nums; }
+.svc-proof dd { margin: var(--space-1) 0 0; color: var(--color-muted); }
+.svc-proof .source { margin: 0; }
+@media (min-width: 640px) { .svc-proof dl { grid-template-columns: repeat(2, auto); justify-content: start; column-gap: var(--space-8); } }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Custom tool",
+  "serviceType": "Custom business software development",
+  "description": "I build a tool shaped around the way you work, connected to your calendar, your phone system and your payments.",
+  "url": "https://aristidebamenou.github.io/portfolio/en/services/outil-sur-mesure/",
+  "audience": { "@type": "Audience", "audienceType": "Tradespeople, entrepreneurs and non-profits" },
+  "provider": {
+    "@type": "Person",
+    "name": "Aristide B.",
+    "jobTitle": "Full-stack Developer",
+    "url": "https://aristidebamenou.github.io/portfolio/en/",
+    "email": "mailto:aristide.bamenou@proton.me"
+  }
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../../" aria-label="Aristide B., back to the home page">Aristide B<i>.</i></a>
+  <nav class="anchors" aria-label="Sections">
+    <a href="../../#realisations">Work</a>
+    <a href="../../#besoin">Services</a>
+    <a href="../../#cv">Hiring</a>
+  </nav>
+  <a class="lang" href="../../../services/outil-sur-mesure/" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
+  <a class="btn-ghost" id="top-contact" href="#contact">Contact</a>
+</header>
+
+<main>
+
+<section class="band svc-hero svc-hero-wide"><div class="container">
+  <div>
+    <p class="kicker">Services · Custom tool</p>
+    <h1>All your information in one place</h1>
+    <p class="lead">Is your information scattered across spreadsheets, notebooks and messages? Do you copy the same data from one app to another? I build a tool shaped around the way you work, connected to your calendar, your phone system and your payments.</p>
+    <dl class="facts"><dt>Timeline</dt><dd>First version in 4 to 8 weeks</dd><dt>Then, if needed</dt><dd>Monthly support</dd><dt>First call</dt><dd>Free, then a quote</dd></dl>
+  </div>
+  <div>
+    <figure class="svc-demo svc-tool svc-play" data-svc="outil-sur-mesure" role="img" aria-label="Example tool with made-up data: the list of quote requests, each with its status (new, quote sent, follow up, accepted) and its amount. Next to it, the card for Sophie Laurent, bathroom renovation, €4,850: the tool noticed she has not replied for 7 days and suggests a follow-up.">
+      <div class="tool" aria-hidden="true">
+        <div class="tool-nav">
+          <strong>Your business</strong>
+          <span class="is-on">Requests<b class="tool-num">6</b></span>
+          <span>Quotes</span>
+          <span>Invoices<b class="tool-num">2</b></span>
+          <span>Clients</span>
+          <span>Automations<b class="tool-num">6</b></span>
+        </div>
+        <div class="tool-list">
+          <p class="tool-label">Example · made-up data</p>
+          <p class="tool-title">Requests<i>.</i></p>
+          <p class="tool-tabs"><span class="is-on">All<b>6</b></span><span>Follow up<b>2</b></span><span>Quotes sent<b>2</b></span></p>
+          <table data-step="in" style="--delay: 0.2s">
+            <tr><th>Client</th><th>Status</th><th class="tool-date tool-num">Received</th><th class="tool-num">Amount</th></tr>
+            <tr class="is-sel"><td><b>Sophie Laurent</b><span>Bathroom renovation</span></td><td><span class="pill pill-todo" data-step="pop" style="--delay: 0.5s">Follow up</span></td><td class="tool-date tool-num">8 Dec</td><td class="tool-num">€4,850</td></tr>
+            <tr><td><b>Julien Moreau</b><span>Parquet flooring</span></td><td><span class="pill pill-ok" data-step="pop" style="--delay: 0.6s">Accepted</span></td><td class="tool-date tool-num">2 Dec</td><td class="tool-num">€2,240</td></tr>
+            <tr><td><b>Lina Garcia</b><span>Living room painting</span></td><td><span class="pill" data-step="pop" style="--delay: 0.7s">New</span></td><td class="tool-date tool-num">20 Dec</td><td class="tool-num">To quote</td></tr>
+            <tr><td><b>Thomas Petit</b><span>Custom kitchen</span></td><td><span class="pill" data-step="pop" style="--delay: 0.8s">Quote sent</span></td><td class="tool-date tool-num">15 Dec</td><td class="tool-num">€9,600</td></tr>
+            <tr class="tool-row-more"><td><b>Hugo Blanc</b><span>Window replacement</span></td><td><span class="pill" data-step="pop" style="--delay: 0.9s">Quote sent</span></td><td class="tool-date tool-num">17 Dec</td><td class="tool-num">€5,380</td></tr>
+            <tr class="tool-row-more"><td><b>Emma Fontaine</b><span>Wooden deck</span></td><td><span class="pill pill-todo" data-step="pop" style="--delay: 1.0s">Follow up</span></td><td class="tool-date tool-num">10 Dec</td><td class="tool-num">€6,720</td></tr>
+          </table>
+        </div>
+        <div class="tool-card" data-step="in" style="--delay: 1.2s">
+          <div>
+            <span class="pill pill-todo">Follow up</span>
+            <span class="tool-name">Sophie Laurent</span>
+            <span>Bathroom renovation</span>
+            <span class="tool-amount">€4,850</span>
+          </div>
+          <div class="tool-actions"><span class="tool-btn is-main" data-step="pop" style="--delay: 2.6s">Follow up with client</span><span class="tool-btn">Call</span><span class="tool-link">Edit the quote</span></div>
+          <ol>
+            <li class="is-auto" data-step="in" style="--delay: 1.6s"><span>No reply for 7 days<span class="tool-when">Automatic · this morning 08:00</span></span></li>
+            <li class="is-auto" data-step="in" style="--delay: 1.9s"><span>Quote opened by the client<span class="tool-when">Automatic · 12 Dec 19:42</span></span></li>
+            <li data-step="in" style="--delay: 2.2s"><span>Quote sent by email<span class="tool-when">11 Dec 10:15</span></span></li>
+          </ol>
+        </div>
+      </div>
+    </figure>
+    <button class="btn-ghost svc-replay" type="button" hidden>Replay the example</button>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="container">
+  <h2>What it looks like for you</h2>
+  <div class="svc-cases">
+    <div class="svc-case"><p class="kicker">Carpenter</p><h3>An online configurator</h3><p>Your clients choose the size, the wood and the finish. You receive a complete request, ready to quote.</p><p class="svc-case-cta"><a href="mailto:aristide.bamenou@proton.me?subject=Custom%20tool%20%C2%B7%20Carpenter">Sounds like you? Write to me →</a></p></div>
+    <div class="svc-case"><p class="kicker">Home services</p><h3>A space for your clients</h3><p>Your clients find their visits and invoices in their own space, instead of calling you to ask for them.</p><p class="svc-case-cta"><a href="mailto:aristide.bamenou@proton.me?subject=Custom%20tool%20%C2%B7%20Home%20services">Sounds like you? Write to me →</a></p></div>
+    <div class="svc-case"><p class="kicker">Non-profit</p><h3>Every family followed in one place</h3><p>Calls, appointments and SMS reminders are linked to each family's record. That is the platform I keep improving at 1001mots.</p><p class="svc-case-cta"><a href="mailto:aristide.bamenou@proton.me?subject=Custom%20tool%20%C2%B7%20Non-profit">Sounds like you? Write to me →</a></p></div>
+  </div>
+  <div class="svc-proof">
+    <p class="kicker">Already done: <a href="https://1001mots.org/" target="_blank" rel="noopener">1001mots</a>, non-profit</p>
+    <h3>Over 4,000 appointments booked with no one stepping in</h3>
+    <p>Every day, the team calls and writes to thousands of families. I keep improving its internal platform: connected phone system, automatic appointments and SMS reminders, about twenty tasks that run on their own.</p>
+    <dl><div><dt>800,000</dt><dd>SMS sent per year</dd></div><div><dt>13,000</dt><dd>calls per year, about 70 accounts</dd></div></dl>
+    <p class="source">Appointments counted since February 2026 · the non-profit's internal figures</p>
+  </div>
+</div></section>
+
+<section class="band svc-split"><div class="container">
+  <div>
+    <h2>What I can set up</h2>
+    <ul class="checks">
+      <li>Your client follow-up, in one place</li>
+      <li>A client portal or a configurator, if needed</li>
+      <li>Your software connected: calendar, phone, CRM, payments</li>
+      <li>Repetitive tasks automated</li>
+      <li>AI where it actually saves time</li>
+    </ul>
+  </div>
+  <aside class="svc-safe" aria-labelledby="securite">
+    <h3 id="securite">Security included</h3>
+    <p>Two-factor authentication and role-based access: everyone sees only what concerns them. Your clients' data is anonymised before any test, and the tool complies with GDPR.</p>
+  </aside>
+</div></section>
+
+<section class="band alt"><div class="container">
+  <h2>How it works</h2>
+  <div class="method-steps">
+    <div><h3>We talk</h3><p>You show me how you work and the tools you use, for free. You receive a quote.</p></div>
+    <div><h3>You try it</h3><p>A mockup or a prototype before the build. We adjust while changes are still cheap.</p></div>
+    <div><h3>I build</h3><p>Regular deliveries, a check-in every week, automated tests.</p></div>
+    <div><h3>You run it</h3><p>Your team learns the tool, then monthly support if you want it.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="container">
+  <h2>Your questions</h2>
+  <div class="svc-faq">
+    <details><summary>How much does it cost?</summary><p>Each project is quoted after the first call, which is free. You receive a detailed quote before any commitment. If you don't know where to start, the <a href="../../../services/diagnostic/" hreflang="fr">diagnostic</a> (in French) gives you the priorities.</p></details>
+    <details><summary>Do we have to build everything at once?</summary><p>No. The first version covers the essentials in 4 to 8 weeks, then the tool grows with you.</p></details>
+    <details><summary>Do I need to change my tools?</summary><p>No, I start from what you already use. If a tool cannot be connected, I tell you from the start.</p></details>
+    <details><summary>What if something stops working?</summary><p>Monthly support covers monitoring and fixes. I reply within 48 hours.</p></details>
+  </div>
+</div></section>
+
+<section class="band" id="contact"><div class="container contact-card">
+  <div>
+    <h2>Let's talk about your tool</h2>
+    <p>Tell me how you work today and what wastes your time. I reply within 48 hours with a first opinion and a quote, for free.</p>
+    <p class="mail">aristide.bamenou@proton.me</p>
+  </div>
+  <a class="btn" href="mailto:aristide.bamenou@proton.me?subject=Custom%20tool">Describe my project</a>
+  <p class="switch"><a href="../../#besoin">See all my services →</a></p>
+</div></section>
+
+</main>
+
+<footer class="site-footer"><div class="container"><span>Aristide B. · Full-stack Developer · Paris</span><span class="mono">3 fonts, 62 KB · no trackers</span></div></footer>
+
+<script src="../../../js/service.js?v=2026-12-16d"></script>
+</body>
+</html>

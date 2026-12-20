@@ -46,6 +46,8 @@ a:not([class]):focus-visible { border-radius: var(--radius-sm); }
 .tap-target { display: inline-flex; align-items: center; min-height: 44px; }
 .kicker, .mono, .delay, .mail, time { font-family: var(--font-mono); font-weight: 500; }
 .kicker { font-size: var(--text-xs); line-height: 1.5; letter-spacing: .02em; color: var(--color-link); margin: 0 0 var(--space-3); }
+/* Les séparateurs du titre d'accueil reprennent le point orange (décoratifs, le texte reste vert) */
+.hero .kicker .sep { font-style: normal; color: var(--color-accent); }
 .lead { font-size: var(--text-lg); line-height: 1.5; max-width: 48ch; }
 .switch { margin: var(--space-5) 0 0; font-size: var(--text-md); }
 .offer-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
