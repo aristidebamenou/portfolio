@@ -187,10 +187,14 @@ input[type=file]::file-selector-button { min-height: 44px; margin-right: var(--s
 .at-tile { display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 0 var(--space-4); border: 1px solid rgb(0 0 0 / .08); border-radius: var(--radius-sm); }
 .at-tile-aa { font-size: var(--text-2xl); line-height: 1; }
 .at-tile-btn { width: 40px; height: 16px; border-radius: var(--radius-pill); }
-.at-ok { position: absolute; top: -8px; right: -8px; width: 26px; height: 26px; }
-.at-ok circle { fill: var(--color-link); stroke: var(--color-bg); stroke-width: 2; }
-.at-ok path { fill: none; stroke: var(--color-card); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.at-amb:not(:has(input:checked)) .at-ok { opacity: 0; }
+/* Coche verte du choix : un rond (::before) et un trait coudé (::after) */
+.at-amb::before, .at-amb::after { content: ""; position: absolute; pointer-events: none; }
+.at-amb::before { top: -8px; right: -8px; width: 26px; height: 26px; border-radius: var(--radius-pill); background: var(--color-link); box-shadow: 0 0 0 2px var(--color-bg); }
+.at-amb::after { top: -2px; right: 1px; width: 6px; height: 11px; border: solid var(--color-card); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.at-f1 { font-family: "Young Serif", serif; }
+.at-f2 { font-family: Manrope, sans-serif; font-weight: 700; }
+.at-f3 { font-family: "DM Serif Display", serif; }
+.at-amb:not(:has(input:checked))::before, .at-amb:not(:has(input:checked))::after { opacity: 0; }
 .at-amb:has(input:checked) { border-color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-text); }
 .at-amb:has(input:focus-visible) { outline: 2px solid var(--color-text); outline-offset: 3px; }
 .at-grid[data-humeur=chaleureux] .at-amb:not([data-humeur=chaleureux]), .at-grid[data-humeur=calme] .at-amb:not([data-humeur=calme]),
@@ -230,8 +234,8 @@ input[type=file]::file-selector-button { min-height: 44px; margin-right: var(--s
 @media (prefers-reduced-motion: no-preference) {
   .at-thumb { transition: transform .25s cubic-bezier(.77, 0, .175, 1), width .25s cubic-bezier(.77, 0, .175, 1), opacity .15s; }
   :is(.at-chips, .at-seg) button:active, .at-amb:active, .at-duo:active, .at-colors label:active { transform: scale(.97); }
-  .at-ok { transition: opacity .2s cubic-bezier(.23, 1, .32, 1), transform .2s cubic-bezier(.23, 1, .32, 1), filter .2s; }
-  .at-amb:not(:has(input:checked)) .at-ok { transform: scale(.5); filter: blur(4px); }
+  .at-amb::before, .at-amb::after { transition: opacity .2s cubic-bezier(.23, 1, .32, 1), scale .2s cubic-bezier(.23, 1, .32, 1), filter .2s; }
+  .at-amb:not(:has(input:checked))::before, .at-amb:not(:has(input:checked))::after { scale: .5; filter: blur(4px); }
   .at-amb.is-pop .at-tile-aa, .at-amb.is-pop .at-tile-btn { animation: at-pop .3s cubic-bezier(.23, 1, .32, 1); }
   .at-amb.is-pop .at-tile-btn { animation-delay: .06s; }
   .at-colors label.is-pop input { animation: at-pop .3s cubic-bezier(.23, 1, .32, 1); }

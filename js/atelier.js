@@ -65,7 +65,7 @@
     const k = e.target.dataset.fix; if (!k) return;
     if (k === 'texte') E.texte.value = reach(E.texte.value.toUpperCase(), E.fond.value.toUpperCase(), 4.5).toLowerCase();
     if (k === 'accent') { const acc = E.accent.value.toUpperCase(); E.accent.value = reach(acc, lum(acc) > .18 ? '#111111' : '#FFFFFF', 4.5).toLowerCase(); }
-    checkContrast(); redraw(); unpick();
+    checkContrast(); redraw(); amb.unpick();
     const box = $('contraste');
     if (box.hidden) { box.hidden = false; box.dataset.tone = 'ok'; box.innerHTML = `<p>${t('<b>Corrigé ✓</b> le texte se lit bien.')}</p>`; setTimeout(() => { if (box.dataset.tone === 'ok') { box.hidden = true; delete box.dataset.tone; } }, 1600); }
   });
@@ -229,79 +229,21 @@
   let pending = 0;
   const redraw = () => { cancelAnimationFrame(pending); pending = requestAnimationFrame(paint); };
   function paint() { draw(); after(); }
-  const mini = $('mini'); const mctx = mini && mini.querySelector('canvas').getContext('2d');
-  const zonesBox = $('zones');
+  const UI = window.atelierUI;
   const LABELS = { nom: t("Nom de l'activité"), metier: t('Métier'), accroche: t("Phrase d'accroche"), bouton: t('Bouton principal'), tel_site: t('Téléphone'), adresse: t('Adresse'), horaires: t('Horaires') };
+  const label = (k) => { const y = T(); return /^p\d$/.test(k) ? `${y.i} ${k[1]}` : k === 'adresse' ? (y.a || LABELS.adresse) : k === 'horaires' ? (y.h || LABELS.horaires) : LABELS[k]; };
+  const ui = UI && UI.ecrire({ cv, scene: $('scene'), box: $('zones'), form, zones: () => state.zones, label, shown: (k) => own(k) || values()[k], colors: palette, repaint: paint });
+  const fade = UI ? UI.fondu(cv, $('scene'), () => state.stage >= 99) : () => {};
+  const toMini = UI ? UI.mini(form, cv) : () => {};
+  const amb = UI ? UI.ambiances(form, () => { state.colorsTouched = true; checkContrast(); fade(); refresh(); }) : { unpick() {} };
   function after() {
-    if (mctx) {
-      // Avant la première construction, la petite maquette montre déjà la version complète
-      const s0 = state.stage; const early = s0 < 99 && !timer;
-      if (early) { state.stage = 99; draw(); }
-      mctx.clearRect(0, 0, 320, 200); mctx.drawImage(cv, 0, 0, 320, 200);
-      if (early) { state.stage = s0; draw(); }
-    }
-    if (state.stage < 99 || editing) { zonesBox.hidden = state.stage < 99; return; }
-    zonesBox.hidden = false;
-    const y = T();
-    const keys = state.zones.map((z) => z.k).join();
-    if (zonesBox.dataset.keys !== keys) { zonesBox.innerHTML = state.zones.map((z) => `<button type="button" class="at-zone" data-k="${z.k}"></button>`).join(''); zonesBox.dataset.keys = keys; }
-    [...zonesBox.children].forEach((b, i) => {
-      const z = state.zones[i]; const pad = 8;
-      Object.assign(b.style, { left: (z.x - pad) / 16 + '%', top: (z.y - pad / 2) / 10 + '%', width: (z.w + pad * 2) / 16 + '%', height: (z.h + pad) / 10 + '%' });
-      b.style.setProperty('--i', i);
-      const lab = /^p\d$/.test(z.k) ? `${y.i} ${z.k[1]}` : z.k === 'adresse' ? (y.a || LABELS.adresse) : z.k === 'horaires' ? (y.h || LABELS.horaires) : LABELS[z.k];
-      b.setAttribute('aria-label', t('Modifier : {0}', lab));
-    });
+    // Avant la première construction, la petite maquette montre déjà la version complète
+    const s0 = state.stage; const early = s0 < 99 && !timer;
+    if (early) { state.stage = 99; draw(); }
+    toMini();
+    if (early) { state.stage = s0; draw(); }
+    if (ui) ui.place(state.stage >= 99);
   }
-  // Le champ s'ouvre à la place du texte, à la taille de la maquette (16 px au moins pour rester lisible)
-  let editing = null;
-  zonesBox.addEventListener('click', (e) => { const b = e.target.closest('.at-zone'); if (b) edit(b.dataset.k, b); });
-  function edit(k, btn) {
-    const z = state.zones.find((x) => x.k === k); if (!z) return;
-    const field = E[k]; const before = field.value; const c = palette(); const d = DUOS[E.duo.value];
-    const sc = cv.clientWidth / 1600;
-    const el = document.createElement(k === 'bouton' ? 'select' : k === 'accroche' || z.lines > 1 ? 'textarea' : 'input');
-    el.className = 'at-edit';
-    if (k === 'bouton') el.innerHTML = [...field.options].map((o) => `<option${o.selected ? ' selected' : ''}>${o.text}</option>`).join('');
-    else { el.value = own(k) || values()[k]; el.maxLength = field.maxLength; if (el.tagName === 'TEXTAREA') el.rows = 1; }
-    el.setAttribute('aria-label', btn.getAttribute('aria-label'));
-    const fs = Math.max(16, Math.round(z.size * sc));
-    const w = Math.min(cv.clientWidth, Math.max(240, ((z.maxW || z.w) + 16) * sc));
-    const left = Math.max(0, Math.min(cv.clientWidth - w, (z.x - 8) * sc));
-    Object.assign(el.style, { left: left + 'px', top: Math.max(0, (z.y - 4) * sc) + 'px', width: w + 'px', font: z.f.replace(/\d+px/, fs + 'px'), lineHeight: Math.round(z.lh * sc > fs ? z.lh * sc : fs * 1.3) + 'px', background: c.fond, color: c.texte, letterSpacing: 'normal' });
-    if (k === 'metier') el.style.textTransform = 'none';
-    $('scene').append(el);
-    editing = el; zonesBox.hidden = true;
-    const grow = () => { if (el.tagName === 'TEXTAREA') { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; } };
-    grow(); el.focus(); if (el.select) el.select();
-    const sync = () => { field.value = el.value; field.dispatchEvent(new Event('input', { bubbles: true })); grow(); };
-    el.addEventListener(k === 'bouton' ? 'change' : 'input', sync);
-    let done = false;
-    const close = (keep) => {
-      if (done) return; done = true;
-      if (!keep) { field.value = before; field.dispatchEvent(new Event('input', { bubbles: true })); }
-      el.remove(); editing = null; paint();
-      const nb = zonesBox.querySelector(`[data-k="${k}"]`);
-      if (nb) { nb.focus({ preventScroll: true }); if (keep) { nb.classList.remove('is-saved'); void nb.offsetWidth; nb.classList.add('is-saved'); } }
-    };
-    el.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { e.preventDefault(); close(false); }
-      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); close(true); }
-    });
-    el.addEventListener('blur', () => close(true));
-  }
-  // Fondu entre l'ancienne et la nouvelle maquette quand l'ambiance, les polices ou le type changent
-  let lastFade = 0;
-  function fade() {
-    if (still.matches || state.stage < 99 || performance.now() - lastFade < 260 || cv.hidden) return;
-    lastFade = performance.now();
-    const g = document.createElement('canvas'); g.width = 1600; g.height = 1000; g.className = 'at-ghost';
-    g.getContext('2d').drawImage(cv, 0, 0); g.setAttribute('aria-hidden', 'true');
-    $('scene').append(g);
-    requestAnimationFrame(() => requestAnimationFrame(() => g.classList.add('is-gone')));
-    setTimeout(() => g.remove(), 320);
-  }
-  const pop = (el) => { if (!el || still.matches) return; el.classList.remove('is-pop'); void el.offsetWidth; el.classList.add('is-pop'); };
   async function fonts() {
     const d = DUOS[E.duo.value];
     await Promise.all([font(d.t[0], d.t[1], 20), font(d.b[0], 400, 20), font(d.b[0], d.b[1], 20)].map((f) => document.fonts.load(f).catch(() => null)));
@@ -313,13 +255,7 @@
     clearInterval(timer);
     if (still.matches) { state.stage = 99; return redraw(); }
     state.stage = 0; paint();
-    timer = setInterval(() => { state.stage += 1; draw(); if (state.stage >= 6) { clearInterval(timer); timer = 0; state.stage = 99; paint(); invite(); } }, 260);
-  }
-  // Une seule fois, à la fin de la première construction : les zones s'allument l'une après l'autre pour montrer qu'on peut écrire dessus
-  let invited = false;
-  function invite() {
-    if (invited || still.matches) return; invited = true;
-    zonesBox.classList.add('is-invite'); setTimeout(() => zonesBox.classList.remove('is-invite'), 1600);
+    timer = setInterval(() => { state.stage += 1; draw(); if (state.stage >= 6) { clearInterval(timer); timer = 0; state.stage = 99; paint(); if (ui) ui.invite(); } }, 260);
   }
   async function readPhoto(file) {
     state.photo = null; state.photoColors = [];
@@ -341,7 +277,7 @@
     const sat = (h) => { const c = rgb(h); return Math.max(...c) - Math.min(...c); };
     const acc = [...state.photoColors].sort((a, b) => sat(b) - sat(a))[0];
     if (!acc) return;
-    state.colorsTouched = true;
+    state.colorsTouched = true; amb.unpick(); fade();
     setColors({ fond: mix(acc, '#FFFFFF', .9), texte: mix(acc, '#000000', .82), accent: acc });
     redraw();
   }
@@ -365,7 +301,7 @@
       (d.prestations || []).slice(0, 3).forEach((p, i) => { E['p' + (i + 1)].value = p.titre || ''; state.phrases[i] = p.phrase || ''; });
       if (!state.boutonTouched && [...E.bouton.options].some((o) => o.text === t(d.bouton))) E.bouton.value = t(d.bouton);
       state.suggestion = null;
-      if (d.couleurs && !state.colorsTouched) setColors(d.couleurs); else state.suggestion = d.couleurs || null;
+      if (d.couleurs && !state.colorsTouched) { setColors(d.couleurs); amb.unpick(); } else state.suggestion = d.couleurs || null;
       const reste = d.restant >= 0 ? t(" Il vous reste {0} proposition{1} aujourd'hui.", d.restant, d.restant > 1 ? 's' : '') : '';
       say(st, t('Voici une proposition : modifiez-la librement.') + reste, 'ok');
       $('ia-couleurs').hidden = !state.suggestion;
@@ -424,70 +360,18 @@
   form.addEventListener('input', (e) => {
     const n = e.target.name;
     if (/^p[123]$/.test(n)) state.phrases[+n[1] - 1] = '';
-    if (n === 'fond' || n === 'texte' || n === 'accent') { state.colorsTouched = true; checkContrast(); unpick(); }
-    if (n === 'ambiance') { choose(e.target); return; }
+    if (n === 'fond' || n === 'texte' || n === 'accent') { state.colorsTouched = true; checkContrast(); }
+    if (n === 'ambiance') return;
     if (n === 'nom' || n === 'metier' || n === 'ville') placeholders();
     if (n === 'bouton') state.boutonTouched = true;
     if (n === 'type') { setType(); fade(); }
-    if (n === 'duo') { unpick(); fade(); refresh(); return; }
+    if (n === 'duo') { fade(); refresh(); return; }
     redraw();
   });
   E.photo.addEventListener('change', async (e) => { await readPhoto(e.target.files[0]); redraw(); });
   form.addEventListener('submit', (e) => e.preventDefault());
-  form.addEventListener('change', (e) => { if (e.target.type === 'color') pop(e.target.closest('label')); });
-  // Ambiances : un choix règle couleurs et polices ; un réglage à la main les rend « personnalisées »
-  function choose(input) {
-    const d = input.dataset;
-    fade();
-    setColors({ fond: d.fond, texte: d.texte, accent: d.accent });
-    E.duo.value = d.duo; state.colorsTouched = true; $('perso').hidden = true;
-    pop(input.closest('.at-amb'));
-    refresh();
-  }
-  function unpick() { const on = form.querySelector('input[name=ambiance]:checked'); if (on) on.checked = false; $('perso').hidden = false; }
-  // Filtres : on affine sans quitter la grille ; la pastille glisse, les cartes s'écartent (View Transitions si le navigateur les connaît)
-  const grid = $('grille'); const filtres = $('filtres');
-  const cards = [...grid.querySelectorAll('.at-amb')];
-  cards.forEach((c, i) => { c.style.viewTransitionName = 'amb-' + i; c.style.viewTransitionClass = 'amb'; });
-  function slide(group) {
-    const on = group.querySelector('[aria-pressed=true]'); const th = group.querySelector('.at-thumb');
-    th.style.setProperty('--x', on.offsetLeft + 'px'); th.style.setProperty('--y', on.offsetTop + 'px');
-    th.style.setProperty('--w', on.offsetWidth + 'px'); th.style.setProperty('--h', on.offsetHeight + 'px');
-  }
-  function count() {
-    const n = cards.filter((c) => c.offsetParent !== null).length; const nb = $('nb');
-    if (nb.textContent !== String(n)) { nb.textContent = n; if (!still.matches) { nb.classList.remove('is-tick'); void nb.offsetWidth; nb.classList.add('is-tick'); } }
-    $('nb-mot').textContent = n > 1 ? t('ambiances') : t('ambiance');
-    $('vide').hidden = n > 0;
-  }
-  function filter(group, v) {
-    const apply = () => {
-      group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
-      if (v) grid.dataset[group.dataset.filtre] = v; else delete grid.dataset[group.dataset.filtre];
-      slide(group); count();
-    };
-    if (!document.startViewTransition || still.matches) return apply();
-    document.documentElement.classList.add('is-filtering');
-    document.startViewTransition(apply).finished.finally(() => document.documentElement.classList.remove('is-filtering'));
-  }
-  filtres.querySelectorAll('[data-filtre]').forEach((g) => g.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && b.getAttribute('aria-pressed') !== 'true') { filter(g, b.dataset.v); b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } }));
-  $('vide-ok').addEventListener('click', () => { const g = filtres.querySelector('[data-filtre=ton]'); filter(g, ''); });
-  filtres.hidden = false; count();
-  requestAnimationFrame(() => filtres.querySelectorAll('[data-filtre]').forEach((g) => { slide(g); requestAnimationFrame(() => g.classList.add('is-sliding')); }));
-  addEventListener('resize', () => filtres.querySelectorAll('[data-filtre]').forEach(slide));
-  // Sur ordinateur, la maquette est à côté : on y écrit, la liste des textes reste repliée
-  const wide = matchMedia('(min-width: 1024px)');
-  $('liste').open = !wide.matches; $('ecrire').hidden = false;
-  // Petite maquette sur téléphone et tablette, tant que la grande n'est pas à l'écran
-  if (mini && 'IntersectionObserver' in window) {
-    let formIn = false, prevIn = false;
-    const upd = () => mini.classList.toggle('is-away', !formIn || prevIn);
-    mini.classList.add('is-away'); mini.hidden = false;
-    new IntersectionObserver((es) => { es.forEach((x) => { if (x.target === form) formIn = x.isIntersecting; else prevIn = x.isIntersecting; }); upd(); }, { threshold: [0, .25] }).observe(form);
-    new IntersectionObserver((es) => { prevIn = es[0].intersectionRatio > .25; upd(); }, { threshold: [0, .25, .5] }).observe(cv);
-  }
   $('photo-couleurs').addEventListener('click', photoColors);
-  $('ia-couleurs').addEventListener('click', () => { setColors(state.suggestion || {}); $('ia-couleurs').hidden = true; redraw(); });
+  $('ia-couleurs').addEventListener('click', () => { amb.unpick(); fade(); setColors(state.suggestion || {}); $('ia-couleurs').hidden = true; redraw(); });
   png.addEventListener('click', download);
   $('rejouer').addEventListener('click', build);
   $('demande').addEventListener('click', ask);
@@ -499,6 +383,8 @@
   ['nom', 'metier'].forEach((f) => { if (q.get(f)) E[f].value = q.get(f).slice(0, 40); });
   ['fond', 'texte', 'accent'].forEach((k) => { if (/^#[0-9A-F]{6}$/i.test(q.get(k) || '')) { E[k].value = q.get(k).toLowerCase(); state.colorsTouched = true; } });
   if (DUOS[q.get('duo')]) E.duo.value = q.get('duo');
+  // Couleurs ou polices venues de l'atelier identité : plus aucune ambiance cochée
+  if (state.colorsTouched || DUOS[q.get('duo')]) amb.unpick();
   if (TYPES[q.get('type')]) E.type.value = q.get('type');
   setType(); checkContrast();
   if (E.photo.files[0]) readPhoto(E.photo.files[0]).then(redraw);

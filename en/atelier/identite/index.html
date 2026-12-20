@@ -21,8 +21,8 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="preload" href="../../../fonts/fraunces-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../css/tokens.css?v=2026-12-18a">
-<link rel="stylesheet" href="../../../css/atelier.css?v=2026-12-19a">
-<link rel="stylesheet" href="../../../css/identite.css?v=2026-12-17c">
+<link rel="stylesheet" href="../../../css/atelier.css?v=2026-12-20a">
+<link rel="stylesheet" href="../../../css/identite.css?v=2026-12-20a">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Workshop: your visual identity","description":"Free online workshop: symbol, colours and fonts on an identity board, as an image.","url":"https://aristidebamenou.github.io/portfolio/en/atelier/identite/","inLanguage":"en","applicationCategory":"DesignApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Aristide B.","url":"https://aristidebamenou.github.io/portfolio/en/"}}</script>
 </head>
 <body>
@@ -55,6 +55,7 @@
 <label>Your trade <input name="metier" maxlength="40" placeholder="Florist"></label>
 <label class="at-wide">Your tagline, in a few words <input name="phrase" maxlength="60" placeholder="Seasonal flowers, arranged for you."></label>
 </div>
+<p class="at-write" id="ecrire" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg>You can also write straight on the board: click your name, your trade or your tagline.</p>
 </fieldset>
 <fieldset class="at-step" id="choix-style">
 <legend><span class="kicker">Choice 2</span><span class="at-title">Colours and fonts</span></legend>
@@ -62,25 +63,67 @@
 <input type="file" name="photo" accept="image/*">
 <span class="at-help">It stays on your device: it is never sent anywhere.</span>
 </label>
-<fieldset class="at-group">
+<fieldset class="at-group" id="ambiances">
+<legend>Your mood</legend>
+<p class="at-help">Colours and fonts that go together. Filter, pick one: the preview changes alongside, and you can adjust everything afterwards.</p>
+<div class="at-filters" id="filtres" hidden>
+<div class="at-chips" role="group" aria-label="Filter by mood" data-filtre="humeur">
+<span class="at-thumb" aria-hidden="true"></span>
+<button type="button" aria-pressed="true" data-v="">All</button>
+<button type="button" aria-pressed="false" data-v="chaleureux">Warm</button>
+<button type="button" aria-pressed="false" data-v="calme">Calm</button>
+<button type="button" aria-pressed="false" data-v="elegant">Elegant</button>
+<button type="button" aria-pressed="false" data-v="energique">Lively</button>
+<button type="button" aria-pressed="false" data-v="naturel">Natural</button>
+</div>
+<div class="at-seg" role="group" aria-label="Filter by background" data-filtre="ton">
+<span class="at-thumb" aria-hidden="true"></span>
+<button type="button" aria-pressed="true" data-v="">All backgrounds</button>
+<button type="button" aria-pressed="false" data-v="clair">Light</button>
+<button type="button" aria-pressed="false" data-v="sombre">Dark</button>
+</div>
+<p class="at-count" role="status"><span class="mono" id="nb">14</span> <span id="nb-mot">moods</span></p>
+</div>
+<div class="at-grid" id="grille">
+<label class="at-amb" data-humeur="chaleureux" data-ton="clair"><input type="radio" name="ambiance" value="terre" data-fond="#f6efe6" data-texte="#2e2620" data-accent="#b4532a" data-duo="chaleureux"><span class="at-tile" style="background:#f6efe6;color:#2e2620" aria-hidden="true"><span class="at-tile-aa at-f1">Aa</span><span class="at-tile-btn" style="background:#b4532a"></span></span><b>Terracotta</b><span class="at-pour">Bakery, carpenter</span><span class="at-tag">Warm</span></label>
+<label class="at-amb" data-humeur="chaleureux" data-ton="clair"><input type="radio" name="ambiance" value="miel" data-fond="#fbf3e2" data-texte="#33261a" data-accent="#b87a12" data-duo="chaleureux"><span class="at-tile" style="background:#fbf3e2;color:#33261a" aria-hidden="true"><span class="at-tile-aa at-f1">Aa</span><span class="at-tile-btn" style="background:#b87a12"></span></span><b>Honey</b><span class="at-pour">Grocer, caterer</span><span class="at-tag">Warm</span></label>
+<label class="at-amb" data-humeur="chaleureux" data-ton="clair"><input type="radio" name="ambiance" value="brique" data-fond="#fff4ee" data-texte="#3a1f1a" data-accent="#b23a2e" data-duo="chaleureux"><span class="at-tile" style="background:#fff4ee;color:#3a1f1a" aria-hidden="true"><span class="at-tile-aa at-f1">Aa</span><span class="at-tile-btn" style="background:#b23a2e"></span></span><b>Brick</b><span class="at-pour">Pizzeria, restaurant</span><span class="at-tag">Warm</span></label>
+<label class="at-amb" data-humeur="calme" data-ton="clair"><input type="radio" name="ambiance" value="mer" data-fond="#f1f6f8" data-texte="#14303d" data-accent="#1f6f8b" data-duo="net"><span class="at-tile" style="background:#f1f6f8;color:#14303d" aria-hidden="true"><span class="at-tile-aa at-f2">Aa</span><span class="at-tile-btn" style="background:#1f6f8b"></span></span><b>Seaside</b><span class="at-pour">Physio, medical practice</span><span class="at-tag">Calm</span></label>
+<label class="at-amb" data-humeur="calme" data-ton="clair"><input type="radio" name="ambiance" value="ardoise" data-fond="#f7f8fa" data-texte="#14202e" data-accent="#2457c5" data-duo="net"><span class="at-tile" style="background:#f7f8fa;color:#14202e" aria-hidden="true"><span class="at-tile-aa at-f2">Aa</span><span class="at-tile-btn" style="background:#2457c5"></span></span><b>Slate</b><span class="at-pour">Accountant, consultant</span><span class="at-tag">Calm</span></label>
+<label class="at-amb" data-humeur="calme" data-ton="clair"><input type="radio" name="ambiance" value="lin" data-fond="#f5f2ec" data-texte="#2a2b2e" data-accent="#5b6b7a" data-duo="net"><span class="at-tile" style="background:#f5f2ec;color:#2a2b2e" aria-hidden="true"><span class="at-tile-aa at-f2">Aa</span><span class="at-tile-btn" style="background:#5b6b7a"></span></span><b>Grey linen</b><span class="at-pour">Plumber, electrician</span><span class="at-tag">Calm</span></label>
+<label class="at-amb" data-humeur="elegant" data-ton="clair"><input type="radio" name="ambiance" value="poudre" data-fond="#fbf3f1" data-texte="#3a262c" data-accent="#8a3b5c" data-duo="elegant"><span class="at-tile" style="background:#fbf3f1;color:#3a262c" aria-hidden="true"><span class="at-tile-aa at-f3">Aa</span><span class="at-tile-btn" style="background:#8a3b5c"></span></span><b>Powder</b><span class="at-pour">Hair salon, beauty salon</span><span class="at-tag">Elegant</span></label>
+<label class="at-amb" data-humeur="elegant" data-ton="sombre"><input type="radio" name="ambiance" value="nuit" data-fond="#1e1b24" data-texte="#f3eee6" data-accent="#d4af6a" data-duo="elegant"><span class="at-tile" style="background:#1e1b24;color:#f3eee6" aria-hidden="true"><span class="at-tile-aa at-f3">Aa</span><span class="at-tile-btn" style="background:#d4af6a"></span></span><b>Night</b><span class="at-pour">Wine bar, jeweller</span><span class="at-tag">Elegant · dark background</span></label>
+<label class="at-amb" data-humeur="elegant" data-ton="clair"><input type="radio" name="ambiance" value="champagne" data-fond="#f8f4ec" data-texte="#2b2622" data-accent="#8c6d3f" data-duo="elegant" checked><span class="at-tile" style="background:#f8f4ec;color:#2b2622" aria-hidden="true"><span class="at-tile-aa at-f3">Aa</span><span class="at-tile-btn" style="background:#8c6d3f"></span></span><b>Champagne</b><span class="at-pour">Florist, photographer</span><span class="at-tag">Elegant</span></label>
+<label class="at-amb" data-humeur="energique" data-ton="sombre"><input type="radio" name="ambiance" value="stade" data-fond="#15171c" data-texte="#f4f4f1" data-accent="#f2c230" data-duo="net"><span class="at-tile" style="background:#15171c;color:#f4f4f1" aria-hidden="true"><span class="at-tile-aa at-f2">Aa</span><span class="at-tile-btn" style="background:#f2c230"></span></span><b>Stadium</b><span class="at-pour">Gym, coach</span><span class="at-tag">Lively · dark background</span></label>
+<label class="at-amb" data-humeur="energique" data-ton="clair"><input type="radio" name="ambiance" value="agrume" data-fond="#fff7e6" data-texte="#2a1e12" data-accent="#e2611b" data-duo="chaleureux"><span class="at-tile" style="background:#fff7e6;color:#2a1e12" aria-hidden="true"><span class="at-tile-aa at-f1">Aa</span><span class="at-tile-btn" style="background:#e2611b"></span></span><b>Citrus</b><span class="at-pour">Food truck, juice bar</span><span class="at-tag">Lively</span></label>
+<label class="at-amb" data-humeur="naturel" data-ton="clair"><input type="radio" name="ambiance" value="potager" data-fond="#f2f4ec" data-texte="#22301f" data-accent="#4c6b45" data-duo="chaleureux"><span class="at-tile" style="background:#f2f4ec;color:#22301f" aria-hidden="true"><span class="at-tile-aa at-f1">Aa</span><span class="at-tile-btn" style="background:#4c6b45"></span></span><b>Kitchen garden</b><span class="at-pour">Market gardener, landscaper</span><span class="at-tag">Natural</span></label>
+<label class="at-amb" data-humeur="naturel" data-ton="clair"><input type="radio" name="ambiance" value="sauge" data-fond="#eef2ec" data-texte="#26332b" data-accent="#557463" data-duo="elegant"><span class="at-tile" style="background:#eef2ec;color:#26332b" aria-hidden="true"><span class="at-tile-aa at-f3">Aa</span><span class="at-tile-btn" style="background:#557463"></span></span><b>Sage</b><span class="at-pour">Relaxation therapist, yoga</span><span class="at-tag">Natural</span></label>
+<label class="at-amb" data-humeur="naturel" data-ton="sombre"><input type="radio" name="ambiance" value="foret" data-fond="#1c2620" data-texte="#eef0e8" data-accent="#9cc48a" data-duo="net"><span class="at-tile" style="background:#1c2620;color:#eef0e8" aria-hidden="true"><span class="at-tile-aa at-f2">Aa</span><span class="at-tile-btn" style="background:#9cc48a"></span></span><b>Forest</b><span class="at-pour">Holiday cottage, hiking</span><span class="at-tag">Natural · dark background</span></label>
+</div>
+<p class="at-empty" id="vide" hidden>No mood matches both filters. <button class="btn-ghost at-small" type="button" id="vide-ok">See all backgrounds</button></p>
+<details class="at-adjust" id="ajuster">
+<summary><span>Adjust the colours and fonts <span class="at-perso" id="perso" hidden>· customised</span></span></summary>
+<fieldset class="at-group at-group-in">
 <legend>Your colours</legend>
 <p class="at-help">Choose freely. If some text becomes hard to read, I will tell you.</p>
 <div class="at-colors">
-<label><input type="color" name="fond" value="#f7f1ea"> Background</label>
-<label><input type="color" name="texte" value="#2b2a26"> Text</label>
-<label><input type="color" name="accent" value="#7a4e8c"> Accent</label>
+<label><input type="color" name="fond" value="#f8f4ec"> Background</label>
+<label><input type="color" name="texte" value="#2b2622"> Text</label>
+<label><input type="color" name="accent" value="#8c6d3f"> Accent</label>
 </div>
 <button class="btn-ghost at-small" type="button" id="photo-couleurs" hidden>Use the colours of my photo</button>
 <div class="at-alert" id="contraste" role="status" hidden></div>
 </fieldset>
-<fieldset class="at-group">
+<fieldset class="at-group at-group-in">
 <legend>Your fonts</legend>
 <p class="at-help">Three pairs: one font for headings, one for text.</p>
 <div class="at-duos">
-<label class="at-duo"><input type="radio" name="duo" value="chaleureux" checked><span class="at-aa" style="font-family:'Young Serif',serif">Aa</span><b>Warm</b><span>Young Serif and Work Sans. A rounded serif, a frank sans: crafted and reassuring.</span></label>
+<label class="at-duo"><input type="radio" name="duo" value="chaleureux"><span class="at-aa" style="font-family:'Young Serif',serif">Aa</span><b>Warm</b><span>Young Serif and Work Sans. A rounded serif, a frank sans: crafted and reassuring.</span></label>
 <label class="at-duo"><input type="radio" name="duo" value="net"><span class="at-aa" style="font-family:Manrope,sans-serif;font-weight:700">Aa</span><b>Clean</b><span>Manrope and Inter. Two crisp sans serifs: modern, clear, professional.</span></label>
-<label class="at-duo"><input type="radio" name="duo" value="elegant"><span class="at-aa" style="font-family:'DM Serif Display',serif">Aa</span><b>Elegant</b><span>DM Serif Display and DM Sans. A fine, high-contrast serif: refined and gentle.</span></label>
+<label class="at-duo"><input type="radio" name="duo" value="elegant" checked><span class="at-aa" style="font-family:'DM Serif Display',serif">Aa</span><b>Elegant</b><span>DM Serif Display and DM Sans. A fine, high-contrast serif: refined and gentle.</span></label>
 </div>
+</fieldset>
+</details>
 </fieldset>
 </fieldset>
 <fieldset class="at-step" id="choix-symbole">
@@ -94,10 +137,11 @@
 </div>
 </fieldset>
 </form>
+<a class="at-mini" id="mini" href="#apercu" hidden><canvas width="320" height="200" aria-hidden="true"></canvas><span>My board ↓</span></a>
 <section class="at-preview" id="apercu" aria-labelledby="apercu-titre">
 <div class="at-preview-in">
 <h2 id="apercu-titre">Your identity board</h2>
-<canvas id="planche" width="1600" height="1000" role="img" aria-label="Your identity board: symbol and name, colours, fonts, business card, social post and profile picture" hidden></canvas>
+<div class="at-stage" id="scene"><canvas id="planche" width="1600" height="1000" role="img" aria-label="Your identity board: symbol and name, colours, fonts, business card, social post and profile picture" hidden></canvas><div class="at-zones" id="zones"></div></div>
 <noscript><p class="at-help">The board is drawn with JavaScript, which seems to be turned off. You can <a href="mailto:aristide.bamenou@proton.me?subject=My%20visual%20identity">email me directly</a>.</p></noscript>
 <p class="at-help" id="apercu-aide" hidden>A first version: while a field is empty, it shows an example. Symbol, colours and fonts are refined together afterwards.</p>
 <div class="at-row"><button class="btn-ghost" type="button" id="png" hidden>Download the board (PNG)</button><button class="btn-ghost" type="button" id="rejouer" hidden>Watch it build again</button><a class="btn-ghost" id="vers-site" href="../">Continue with my one-page website →</a></div>
@@ -111,8 +155,9 @@
 </section>
 </main>
 <footer class="site-footer"><div class="container"><span>Aristide B. · Full-stack Developer · Paris</span><span class="mono">Workshop: no trackers or cookies · <a href="../../confidentialite/">Your data</a></span></div></footer>
-<script src="../../../js/atelier-en.js?v=2026-12-19a"></script>
+<script src="../../../js/atelier-en.js?v=2026-12-20a"></script>
 <script src="../../../js/contact.js?v=2026-12-17e"></script>
-<script src="../../../js/identite.js?v=2026-12-19a"></script>
+<script src="../../../js/atelier-commun.js?v=2026-12-20a"></script>
+<script src="../../../js/identite.js?v=2026-12-20a"></script>
 </body>
 </html>

@@ -58,13 +58,19 @@ Puis ouvrir http://localhost:8000. Les stories ne s'affichent que sous 640 px de
 
 Sans JavaScript, les ateliers proposent d'écrire par e-mail. La photo reste dans le navigateur.
 
-- `css/atelier.css` (charge `tokens.css` seul, pas `site.css`) et `js/atelier.js` ; l'atelier identité ajoute `css/identite.css` et `js/identite.js`.
+Dans les deux ateliers (`js/atelier-commun.js`) :
+
+- Ambiances : 14 points de départ (trois couleurs et un duo de polices), avec des exemples parlants (Terre cuite : boulangerie, menuiserie). On filtre par humeur et par fond sans quitter la grille, l'aperçu reste à côté (ou en petit en bas de l'écran sur téléphone). Les couleurs restent libres sous « Ajuster les couleurs et les polices » ; un réglage à la main affiche « personnalisé ». Les ambiances sont écrites dans le HTML des quatre pages (FR et EN), avec leurs contrastes vérifiés.
+- Écrire sur la maquette : chaque texte dessiné a sa zone ; au clic, un champ s'ouvre à sa place (Entrée valide, Échap annule) et le champ du formulaire suit. Sur ordinateur, la liste des textes de l'atelier site est repliée ; sur téléphone, elle reste ouverte.
+- Micro-interactions : pastille d'encre qui glisse entre les filtres, cartes qui s'écartent au filtrage (View Transitions), coche qui apparaît, fondu de l'aperçu, pulsation des couleurs, « Corrigé ✓ », zones qui s'allument une fois après la première construction. Tout se coupe avec `prefers-reduced-motion`.
+
+- `css/atelier.css` (charge `tokens.css` seul, pas `site.css`), `js/atelier-commun.js` et `js/atelier.js` ; l'atelier identité ajoute `css/identite.css` et `js/identite.js`.
 - `fonts/atelier/` : Young Serif, Work Sans, Manrope, Inter, DM Serif Display, DM Sans (OFL), chargées seulement quand le duo est choisi.
 - `js/contact.js` : la fenêtre des coordonnées, commune aux deux ateliers (seulement si `data-api` est rempli).
 - `api/` : le Cloudflare Worker (contacts, textes de l'IA, e-mail à chaque envoi, page privée « Mes contacts » sur `/admin`). Mise en ligne depuis GitHub par `.github/workflows/api.yml`, guide dans `api/README.md`. Tant que `data-api` est vide dans les deux pages, les ateliers marchent sans IA ni enregistrement des contacts.
 
 ```bash
-cat atelier/index.html css/tokens.css css/atelier.css js/atelier.js | wc -c
+cat atelier/index.html css/tokens.css css/atelier.css js/atelier-commun.js js/atelier.js | wc -c
 ```
 
 ## Mise en ligne

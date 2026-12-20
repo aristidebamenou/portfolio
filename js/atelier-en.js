@@ -46,5 +46,8 @@ window.ATELIER_EN = {
   'Vos données': 'Your data', 'Continuer': 'Continue', 'Annuler': 'Cancel',
   'Indiquez un e-mail valide.': 'Enter a valid email.', 'Cochez la case pour que je puisse vous recontacter.': 'Tick the box so I can contact you.',
   'Vérifiez votre e-mail et votre téléphone.': 'Check your email and phone.', "Trop d'essais depuis cette connexion aujourd'hui.": 'Too many attempts from this connection today.',
-  'Le serveur ne répond pas. Réessayez dans un instant.': 'The server is not answering. Try again in a moment.'
+  'Le serveur ne répond pas. Réessayez dans un instant.': 'The server is not answering. Try again in a moment.',
+  // Ambiances, écriture sur la maquette (js/atelier-commun.js)
+  ambiances: 'moods', ambiance: 'mood', 'Modifier : {0}': 'Edit: {0}', "Nom de l'activité": 'Business name', 'Métier': 'Trade',
+  "Phrase d'accroche": 'Tagline', 'Bouton principal': 'Main button', 'Votre phrase': 'Your tagline', '<b>Corrigé ✓</b> le texte se lit bien.': '<b>Fixed ✓</b> the text reads well.'
 };
