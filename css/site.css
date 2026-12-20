@@ -253,6 +253,10 @@ a:not([class]):focus-visible { border-radius: var(--radius-sm); }
   #cv .container > * { grid-column: 1; }
   #cv .facts { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
   #cv .stack { grid-column: 2; grid-row: 3; margin-top: var(--space-5); }
+  /* Pastilles alignées en grille : 3 colonnes pour la stack, une colonne pour « Aussi » */
+  .recruiters .stack { display: grid; grid-template-columns: max-content; }
+  #cv .stack { grid-template-columns: repeat(3, max-content); }
+  .recruiters .stack li { text-align: center; }
   .recruiters > :not(#cv) { padding: 0; }
   .recruiters > :not(#cv) h2 { font-size: var(--text-xl); }
   #parcours-pro h2.vh { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
