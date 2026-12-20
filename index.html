@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/fraunces-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/tokens.css?v=2026-12-20b">
-<link rel="stylesheet" href="css/site.css?v=2026-12-20b">
+<link rel="stylesheet" href="css/site.css?v=2026-12-20d">
 <link rel="stylesheet" href="css/parcours.css?v=2026-12-18b">
 <script type="application/ld+json">
 {
@@ -223,7 +223,7 @@
   <p class="kicker">Vous recrutez</p>
   <h2>Développeur fullstack qui pilote l'IA,<br> du besoin métier à la production</h2>
   <dl class="facts"><dt>Expérience</dt><dd><span data-xp>5</span> ans</dd><dt>Statut</dt><dd>Ouvert aux propositions</dd><dt>Lieu</dt><dd>Paris ou remote</dd></dl>
-  <ul class="stack" aria-label="Stack principale"><li>Ruby on Rails</li><li>PostgreSQL</li><li>Redis</li><li>Sidekiq</li><li>RSpec</li><li>API et webhooks</li><li>CI</li></ul>
+  <ul class="stack" aria-label="Stack principale"><li>Ruby on Rails</li><li>Claude Code</li><li>API Claude</li><li>PostgreSQL</li><li>Redis</li><li>Sidekiq</li><li>RSpec</li><li>API et webhooks</li><li>CI</li></ul>
   <div class="cta-row">
     <a class="btn-light" href="cv-aristide-bamenou.pdf" target="_blank" rel="noopener">Télécharger mon CV</a>
     <a class="btn-ghost" href="https://www.linkedin.com/in/aristide-bamenou" target="_blank" rel="noopener">LinkedIn</a>
@@ -247,16 +247,14 @@
 
 <section class="screen band" id="methode-dev" data-tone="pro"><div class="container">
   <h2>Ma façon de travailler</h2>
-  <h3>Qualité</h3>
-  <p>Tests RSpec, code relu, déploiement en intégration continue, à partir des besoins de l'équipe terrain.</p>
-  <h3>Données</h3>
-  <p>Double authentification, droits d'accès par rôle, données anonymisées hors production.</p>
-  <h3>En ce moment</h3>
-  <p>Je pars de scénarios Gherkin écrits en français (BDD). Claude Code travaille ensuite dans un cadre que j'ai construit : skills, commandes et garde-fous, de la spécification à la revue.</p>
-  <h3 class="optional">Projet en ligne</h3>
-  <p class="optional">Deux ateliers gratuits sur ce site : JavaScript sans framework, maquette dessinée en canvas, API sur Cloudflare Workers et D1, Claude appelé côté serveur avec une réponse JSON imposée, déploiement par GitHub Actions. <a href="atelier/">Essayer l'atelier</a></p>
-  <h3>Aussi</h3>
-  <ul class="stack" aria-label="Autres technologies"><li>Python, Django, Flask</li><li>JavaScript, TypeScript</li><li>React, Angular</li><li>Astro, Tailwind CSS</li></ul>
+  <div class="ways">
+    <div><h3>Avec l'IA</h3><p>Je ne tape plus le code ligne à ligne : je pilote l'IA. J'écris les scénarios en Gherkin (BDD), Claude Code les met en œuvre dans mon cadre : skills, commandes, garde-fous. Je relis, les tests valident, je livre.</p></div>
+    <div><h3>Qualité</h3><p>Tests RSpec, code relu, déploiement en intégration continue, à partir des besoins de l'équipe terrain.</p></div>
+    <div><h3>Données</h3><p>Double authentification, droits d'accès par rôle, données anonymisées hors production.</p></div>
+    <div class="optional"><h3>Projet en ligne</h3><p>Deux ateliers gratuits sur ce site : JavaScript sans framework, canvas, API sur Cloudflare Workers et D1, Claude côté serveur. <a href="atelier/">Essayer l'atelier</a></p></div>
+  </div>
+  <div class="also"><h3>Aussi</h3>
+  <ul class="stack" aria-label="Autres technologies"><li>Python, Django, Flask</li><li>JavaScript, TypeScript</li><li>React, Angular</li><li>Astro, Tailwind CSS</li></ul></div>
 </div></section>
 
 <section class="screen band" id="recrutement" data-tone="pro"><div class="container">

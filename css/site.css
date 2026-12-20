@@ -253,6 +253,20 @@ a:not([class]):focus-visible { border-radius: var(--radius-sm); }
   #cv .container > * { grid-column: 1; }
   #cv .facts { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
   #cv .stack { grid-column: 2; grid-row: 3; margin-top: var(--space-5); }
+  /* Pastilles alignées en grille : 3 colonnes pour la stack, une colonne pour « Aussi » */
+  .recruiters .stack { display: grid; grid-template-columns: max-content; }
+  #cv .stack { grid-template-columns: repeat(3, max-content); }
+  .recruiters .stack li { text-align: center; }
+  /* Ma façon de travailler en bandeau de quatre colonnes, puis parcours (deux colonnes) et contact */
+  .recruiters > #methode-dev.band { grid-column: 1 / -1; grid-row: 2; margin-bottom: var(--space-7); padding-bottom: var(--space-7); border-bottom: 1px solid var(--color-pro-line); }
+  .recruiters > #parcours-pro { grid-column: 1 / span 2; grid-row: 3; }
+  .recruiters > #recrutement { grid-column: 3; grid-row: 3; }
+  .ways { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6); margin-top: var(--space-5); }
+  .ways h3:not(.kicker) { margin-top: 0; }
+  .ways p { margin-bottom: 0; }
+  .also { display: flex; align-items: center; gap: var(--space-4); margin-top: var(--space-6); }
+  .recruiters .also h3:not(.kicker) { margin: 0; }
+  .recruiters .also .stack { display: flex; margin: 0; }
   .recruiters > :not(#cv) { padding: 0; }
   .recruiters > :not(#cv) h2 { font-size: var(--text-xl); }
   #parcours-pro h2.vh { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
