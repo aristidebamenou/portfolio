@@ -1,0 +1,88 @@
+# Photos des plats
+
+Photos d'illustration de Pexels (https://www.pexels.com/fr-fr/license/), recadrées en 640 × 400 et en vignettes de 160 × 160 (`-p`). Choisies une par une : une recette sans photo ressemblante n'en a pas.
+
+- 65173.webp : Quiche aux poireaux et salade verte. https://www.pexels.com/photo/65173/
+- 116738.webp : Pâtes bolognaise au bœuf 5%. https://www.pexels.com/photo/116738/
+- 724669.webp : Salade grecque et pain complet. https://www.pexels.com/photo/724669/
+- 3981486.webp : Ragoût de bœuf aux légumes. https://www.pexels.com/photo/3981486/
+- 4109233.webp : Burger maison et frites au four. https://www.pexels.com/photo/4109233/
+- 4887992.webp : Tarte à la tomate et à la moutarde, salade. https://www.pexels.com/photo/4887992/
+- 5041500.webp : Pâtes aux crevettes, courgette et citron. https://www.pexels.com/photo/5041500/
+- 5175574.webp : Pâtes au saumon et à la crème. https://www.pexels.com/photo/5175574/
+- 5640020.webp : Pizza maison aux légumes. https://www.pexels.com/photo/5640020/
+- 5724557.webp : Lasagnes à la bolognaise. https://www.pexels.com/photo/5724557/
+- 5864346.webp : Moussaka. https://www.pexels.com/photo/5864346/
+- 6065696.webp : Courge rôtie, boulgour et feta. https://www.pexels.com/photo/6065696/
+- 6109498.webp : Œufs brouillés et tartines. https://www.pexels.com/photo/6109498/
+- 6275160.webp : Chakchouka, œufs aux tomates et poivrons. https://www.pexels.com/photo/6275160/
+- 6358974.webp : Chili aux haricots rouges. https://www.pexels.com/photo/6358974/
+- 6544221.webp : Salade niçoise. https://www.pexels.com/photo/6544221/
+- 6823324.webp : Bol skyr, fruits rouges et avoine. https://www.pexels.com/photo/6823324/
+- 6823339.webp : Fromage blanc, fruits rouges, avoine, Fromage blanc, muesli et fruits rouges. https://www.pexels.com/photo/6823339/
+- 7937471.webp : Tartines œuf avocat et fromage blanc. https://www.pexels.com/photo/7937471/
+- 8357688.webp : Gaspacho, jambon et tartines. https://www.pexels.com/photo/8357688/
+- 8599861.webp : Soupe de légumes et tartines au fromage. https://www.pexels.com/photo/8599861/
+- 8599863.webp : Minestrone. https://www.pexels.com/photo/8599863/
+- 8696556.webp : Salade de betteraves, chèvre et amandes. https://www.pexels.com/photo/8696556/
+- 9218779.webp : Quinoa, pois chiches et légumes rôtis. https://www.pexels.com/photo/9218779/
+- 9219092.webp : Patate douce farcie aux haricots rouges. https://www.pexels.com/photo/9219092/
+- 9226325.webp : Porridge protéiné banane. https://www.pexels.com/photo/9226325/
+- 9287035.webp : Curry de pois chiches et épinards. https://www.pexels.com/photo/9287035/
+- 9624298.webp : Wraps poulet, crudités, sauce fromage blanc. https://www.pexels.com/photo/9624298/
+- 9928340.webp : Soupe de lentilles corail et carottes. https://www.pexels.com/photo/9928340/
+- 10232459.webp : Pain perdu à la banane. https://www.pexels.com/photo/10232459/
+- 10692534.webp : Curry de dinde au lait de coco et petits pois. https://www.pexels.com/photo/10692534/
+- 11813473.webp : Spaghettis au pesto, tomates et mozzarella. https://www.pexels.com/photo/11813473/
+- 14263510.webp : Pancakes avoine banane. https://www.pexels.com/photo/14263510/
+- 14537683.webp : Risotto aux champignons. https://www.pexels.com/photo/14537683/
+- 14930606.webp : Quesadillas aux haricots rouges et maïs. https://www.pexels.com/photo/14930606/
+- 14941246.webp : Tortilla de pommes de terre et haricots verts. https://www.pexels.com/photo/14941246/
+- 15110223.webp : Croque-monsieur et salade verte. https://www.pexels.com/photo/15110223/
+- 15362507.webp : Club sandwich poulet, œuf et mozzarella. https://www.pexels.com/photo/15362507/
+- 15881322.webp : Chili con carne. https://www.pexels.com/photo/15881322/
+- 17216562.webp : Filet mignon à la crème et aux champignons, pâtes. https://www.pexels.com/photo/17216562/
+- 17952745.webp : Riz jollof au poulet. https://www.pexels.com/photo/17952745/
+- 18275671.webp : Escalope milanaise et spaghettis à la tomate. https://www.pexels.com/photo/18275671/
+- 18286721.webp : Smoothie banane et fruits rouges. https://www.pexels.com/photo/18286721/
+- 18890239.webp : Pâtes à la ricotta, citron et petits pois. https://www.pexels.com/photo/18890239/
+- 19202829.webp : Sandwich jambon, fromage et crudités. https://www.pexels.com/photo/19202829/
+- 19532174.webp : Pâtes aux lardons façon carbonara. https://www.pexels.com/photo/19532174/
+- 19552439.webp : Houmous maison et pain. https://www.pexels.com/photo/19552439/
+- 19674153.webp : Aubergines à la parmigiana. https://www.pexels.com/photo/19674153/
+- 20446401.webp : Poulet tikka masala. https://www.pexels.com/photo/20446401/
+- 20605008.webp : Tartines beurre de cacahuète et banane. https://www.pexels.com/photo/20605008/
+- 21517324.webp : Poulet rôti, courge et carottes. https://www.pexels.com/photo/21517324/
+- 21558630.webp : Tartines de chèvre chaud au miel et salade. https://www.pexels.com/photo/21558630/
+- 23384616.webp : Salade de pois chiches, feta et concombre. https://www.pexels.com/photo/23384616/
+- 25402351.webp : Omelette épinards et pain complet. https://www.pexels.com/photo/25402351/
+- 25524076.webp : Gratin de pâtes au thon. https://www.pexels.com/photo/25524076/
+- 27219790.webp : Soupe de nouilles, œuf et champignons. https://www.pexels.com/photo/27219790/
+- 27556971.webp : Alloco, œufs et haricots rouges. https://www.pexels.com/photo/27556971/
+- 27850091.webp : Overnight oats soja et beurre de cacahuète. https://www.pexels.com/photo/27850091/
+- 29172203.webp : Velouté de butternut et croûtons au fromage. https://www.pexels.com/photo/29172203/
+- 29283884.webp : Chou-fleur et pois chiches rôtis au curry. https://www.pexels.com/photo/29283884/
+- 29306505.webp : Pita au poulet épicé. https://www.pexels.com/photo/29306505/
+- 29594950.webp : Couscous aux légumes et pois chiches, Couscous poulet et légumes. https://www.pexels.com/photo/29594950/
+- 30910213.webp : Sandwich thon, tomate et salade. https://www.pexels.com/photo/30910213/
+- 31779537.webp : Risotto aux crevettes. https://www.pexels.com/photo/31779537/
+- 31911031.webp : Gnocchis à la tomate et mozzarella. https://www.pexels.com/photo/31911031/
+- 33301772.webp : Tartines beurre, confiture et lait. https://www.pexels.com/photo/33301772/
+- 33312938.webp : Lasagnes au poulet et aux champignons. https://www.pexels.com/photo/33312938/
+- 33332968.webp : Fajitas de poulet. https://www.pexels.com/photo/33332968/
+- 34583386.webp : Soupe à l'oignon gratinée. https://www.pexels.com/photo/34583386/
+- 34636456.webp : Poisson pané maison et purée. https://www.pexels.com/photo/34636456/
+- 34668500.webp : Riz sauté au poulet, œufs et petits pois. https://www.pexels.com/photo/34668500/
+- 34890641.webp : Penne à l'arrabbiata. https://www.pexels.com/photo/34890641/
+- 34985106.webp : Tartiflette et salade verte. https://www.pexels.com/photo/34985106/
+- 35532828.webp : Poisson au curry et lait de coco. https://www.pexels.com/photo/35532828/
+- 36040894.webp : Hachis parmentier, Hachis végétarien aux lentilles. https://www.pexels.com/photo/36040894/
+- 36040965.webp : Ratatouille, œufs au plat et semoule. https://www.pexels.com/photo/36040965/
+- 36878063.webp : Riz façon paella. https://www.pexels.com/photo/36878063/
+- 36998500.webp : Brochettes de poulet sauce cacahuète, riz. https://www.pexels.com/photo/36998500/
+- 37100056.webp : Poulet rôti, pommes de terre et haricots verts. https://www.pexels.com/photo/37100056/
+- 37825038.webp : Riz au lait et banane. https://www.pexels.com/photo/37825038/
+- 38501031.webp : Courgettes farcies au bœuf et riz. https://www.pexels.com/photo/38501031/
+- 39831724.webp : Œufs durs et banane. https://www.pexels.com/photo/39831724/
+- 39853099.webp : Nuggets de poulet maison, petits pois et carottes. https://www.pexels.com/photo/39853099/
+- 40263070.webp : Nouilles sautées au poulet et légumes. https://www.pexels.com/photo/40263070/

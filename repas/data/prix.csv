@@ -73,23 +73,23 @@ bread,naturalia,Pain de mie complet bio sans sucres ajoutés,500,2.99,4,"Organic
 wrap,lidl,6 tortillas,370,1.29,3,,estime,2026-12
 wrap,auchan,8 tortillas,320,1.69,3,,estime,2026-12
 potato,lidl,"Pommes de terre, filet 2,5 kg",2500,2.99,3,,estime,2026-12
-potato,auchan,Pommes de terre vrac (1 kg),1000,2.49,3,,vu,2026-12
-potato,naturalia,Pommes de terre bio (1 kg),1000,2.79,4,Organic,vu,2026-12
-sweet,lidl,Patates douces (1 kg),1000,2.79,3,,vu,2026-12
-sweet,auchan,Patates douces (1 kg),1000,2.99,3,,estime,2026-12
-sweet,naturalia,Patates douces bio (1 kg),1000,4.99,4,Organic,vu,2026-12
-plantain,auchan,Bananes plantain (1 kg),1000,2.99,3,Not always ripe,estime,2026-12
-plantain,other,"Bananes plantain, épicerie africaine (1 kg)",1000,2.50,4,"Riper, more choice",estime,2026-12
+potato,auchan,Pommes de terre vrac,1000,2.49,3,,vu,2026-12
+potato,naturalia,Pommes de terre bio,1000,2.79,4,Organic,vu,2026-12
+sweet,lidl,Patates douces,1000,2.79,3,,vu,2026-12
+sweet,auchan,Patates douces,1000,2.99,3,,estime,2026-12
+sweet,naturalia,Patates douces bio,1000,4.99,4,Organic,vu,2026-12
+plantain,auchan,Bananes plantain,1000,2.99,3,Not always ripe,estime,2026-12
+plantain,other,"Bananes plantain, épicerie africaine",1000,2.50,4,"Riper, more choice",estime,2026-12
 attieke,other,"Attiéké, épicerie africaine",500,2.50,4,Fresh or frozen,estime,2026-12
 attieke,auchan,"Attiéké, rayon produits du monde",500,2.99,3,Not in every store,estime,2026-12
-banana,lidl,Bananes (1 kg),1000,1.99,3,Often on promo near 1 €,vu,2026-12
-banana,auchan,Bananes (1 kg),1000,1.99,3,,vu,2026-12
-banana,naturalia,Bananes bio (1 kg),1000,1.99,4,Organic,vu,2026-12
-apple,lidl,Pommes (1 kg),1000,1.99,3,,vu,2026-12
-apple,auchan,Pommes (1 kg),1000,3.99,3,,vu,2026-12
-apple,naturalia,Pommes bio (1 kg),1000,1.99,4,Organic,vu,2026-12
-berries,lidl,Fruits rouges surgelés,750,2.99,3,,estime,2026-12
-berries,auchan,Fruits rouges surgelés,500,2.79,3,,estime,2026-12
+banana,lidl,Bananes,1000,1.99,3,Often on promo near 1 €,vu,2026-12
+banana,auchan,Bananes,1000,1.99,3,,vu,2026-12
+banana,naturalia,Bananes bio,1000,1.99,4,Organic,vu,2026-12
+apple,lidl,Pommes,1000,1.99,3,,vu,2026-12
+apple,auchan,Pommes,1000,3.99,3,,vu,2026-12
+apple,naturalia,Pommes bio,1000,1.99,4,Organic,vu,2026-12
+berries,lidl,Fruits rouges surgelés,750,5.69,3,,estime,2026-12
+berries,auchan,Fruits rouges surgelés,500,4.29,3,,estime,2026-12
 berries,picard,Mélange de fruits rouges,500,4.20,4,,estime,2026-12
 broc,lidl,Brocolis en fleurettes,1000,2.19,3,,estime,2026-12
 broc,auchan,Brocolis en fleurettes,900,2.29,3,Some stems,estime,2026-12
@@ -100,27 +100,27 @@ spin,picard,Épinards en branches,1000,3.30,4,,estime,2026-12
 gbeans,lidl,Haricots verts extra-fins,1000,2.29,3,,estime,2026-12
 gbeans,auchan,Haricots verts extra-fins déjà cuits,750,1.65,3,Ready in 3 min,vu,2026-12
 gbeans,picard,Haricots verts extra-fins,1000,4.25,4,Grown in France,estime,2026-12
-onion,lidl,Oignons (1 kg),1000,1.49,3,,estime,2026-12
-onion,auchan,Oignons (1 kg),1000,1.69,3,,estime,2026-12
-onion,naturalia,Oignons bio (1 kg),1000,3.50,4,Organic,estime,2026-12
+onion,lidl,Oignons,1000,1.49,3,,estime,2026-12
+onion,auchan,Oignons,1000,1.69,3,,estime,2026-12
+onion,naturalia,Oignons bio,1000,3.50,4,Organic,estime,2026-12
 tomcan,lidl,Tomates concassées,400,0.65,3,,estime,2026-12
 tomcan,auchan,Tomates entières pelées,240,0.93,3,Small can,vu,2026-12
 tomcan,naturalia,Tomates concassées bio,400,1.79,4,Organic,estime,2026-12
 tompaste,lidl,Double concentré de tomate,140,0.69,3,,estime,2026-12
 tompaste,auchan,Double concentré de tomate,140,0.75,3,,estime,2026-12
 tompaste,naturalia,Concentré de tomate bio,200,1.69,4,Organic,estime,2026-12
-carrot,lidl,Carottes (1 kg),1000,1.25,3,,vu,2026-12
+carrot,lidl,Carottes,1000,1.25,3,,vu,2026-12
 carrot,auchan,Carottes,750,1.89,3,,vu,2026-12
-carrot,naturalia,Carottes bio (1 kg),1000,2.29,4,Organic,vu,2026-12
-zuc,lidl,Courgettes (1 kg),1000,1.94,3,,vu,2026-12
-zuc,auchan,Courgettes (1 kg),1000,1.99,3,,vu,2026-12
-zuc,naturalia,Courgettes bio (1 kg),1000,4.49,4,Organic,vu,2026-12
+carrot,naturalia,Carottes bio,1000,2.29,4,Organic,vu,2026-12
+zuc,lidl,Courgettes,1000,1.94,3,,vu,2026-12
+zuc,auchan,Courgettes,1000,1.99,3,,vu,2026-12
+zuc,naturalia,Courgettes bio,1000,4.49,4,Organic,vu,2026-12
 pepper,lidl,3 poivrons,500,1.99,3,,estime,2026-12
-pepper,auchan,Poivrons (500 g),500,2.49,3,,estime,2026-12
-pepper,naturalia,Poivrons rouges bio (1 kg),1000,7.99,4,Organic,vu,2026-12
+pepper,auchan,Poivrons,500,2.49,3,,estime,2026-12
+pepper,naturalia,Poivrons rouges bio,1000,7.99,4,Organic,vu,2026-12
 lemon,lidl,"Citrons, filet 500 g",500,0.99,3,,vu,2026-12
-lemon,auchan,Citrons vrac (1 kg),1000,4.79,3,,vu,2026-12
-lemon,naturalia,Citrons bio (500 g),500,2.95,4,Organic,estime,2026-12
+lemon,auchan,Citrons vrac,1000,4.79,3,,vu,2026-12
+lemon,naturalia,Citrons bio,500,2.95,4,Organic,estime,2026-12
 avocado,lidl,Avocat,150,0.76,3,,vu,2026-12
 avocado,auchan,Avocat,150,0.99,3,,estime,2026-12
 avocado,naturalia,Avocat bio,150,1.74,4,Organic,vu,2026-12
@@ -134,7 +134,7 @@ oil,auchan,Huile de tournesol 3 L,3000,4.86,3,,vu,2026-12
 pb,lidl,Beurre de cacahuète,500,2.40,3,,vu,2026-12
 pb,auchan,Peanut butter,500,4.95,3,,vu,2026-12
 pb,naturalia,Beurre de cacahuètes bio,500,8.35,4,Organic,vu,2026-12
-pb,other,"Pâte d'arachide, épicerie africaine",500,3.50,4,Best for mafé,estime,2026-12
+pb,other,"Pâte d'arachide, grand pot",500,3.50,4,Bigger jar,estime,2026-12
 almond,lidl,Amandes décortiquées,500,4.89,3,USA,vu,2026-12
 almond,auchan,Amandes,100,1.44,3,Small pack,vu,2026-12
 almond,naturalia,Amandes bio,200,4.99,4,Organic,estime,2026-12
@@ -174,12 +174,12 @@ choc,naturalia,Chocolat noir bio,100,2.79,4,Organic,estime,2026-12
 mush,lidl,Champignons de Paris,500,1.99,3,,estime,2026-12
 mush,auchan,Champignons de Paris,500,2.29,3,,estime,2026-12
 mush,naturalia,Champignons de Paris bio,250,2.49,4,Organic,estime,2026-12
-leek,lidl,Poireaux (1 kg),1000,1.99,3,,estime,2026-12
-leek,auchan,Poireaux (1 kg),1000,2.49,3,,estime,2026-12
-leek,naturalia,Poireaux bio (1 kg),1000,3.99,4,Organic,estime,2026-12
-tomato,lidl,Tomates (1 kg),1000,2.49,3,,estime,2026-12
-tomato,auchan,Tomates (1 kg),1000,2.99,3,,estime,2026-12
-tomato,naturalia,Tomates bio (1 kg),1000,4.99,4,Organic,estime,2026-12
+leek,lidl,Poireaux,1000,1.99,3,,estime,2026-12
+leek,auchan,Poireaux,1000,2.49,3,,estime,2026-12
+leek,naturalia,Poireaux bio,1000,3.99,4,Organic,estime,2026-12
+tomato,lidl,Tomates,1000,2.49,3,,estime,2026-12
+tomato,auchan,Tomates,1000,2.99,3,,estime,2026-12
+tomato,naturalia,Tomates bio,1000,4.99,4,Organic,estime,2026-12
 lettuce,lidl,Laitue,300,0.99,3,,estime,2026-12
 lettuce,auchan,Laitue,300,1.09,3,,estime,2026-12
 lettuce,naturalia,Laitue bio,300,1.79,4,Organic,estime,2026-12
@@ -205,9 +205,84 @@ flour,naturalia,Farine de blé bio,1000,1.89,4,Organic,estime,2026-12
 quinoa,lidl,Quinoa,500,2.49,3,,estime,2026-12
 quinoa,auchan,Quinoa,400,2.69,3,,estime,2026-12
 quinoa,naturalia,Quinoa bio,500,4.49,4,Organic,estime,2026-12
-endive,lidl,Endives (1 kg),1000,1.99,3,,estime,2026-12
-endive,auchan,Endives (1 kg),1000,2.49,3,,estime,2026-12
+endive,lidl,Endives,1000,1.99,3,,estime,2026-12
+endive,auchan,Endives,1000,2.49,3,,estime,2026-12
 endive,naturalia,Endives bio,500,2.99,4,Organic,estime,2026-12
 gfbread,lidl,Pain sans gluten tranché,300,2.49,3,,estime,2026-12
 gfbread,auchan,Pain sans gluten tranché,300,2.99,3,,estime,2026-12
 gfbread,naturalia,Pain sans gluten bio,350,4.49,4,Organic,estime,2026-12
+cucum,lidl,Concombre,400,0.99,3,,estime,2026-12
+cucum,auchan,Concombre,400,1.19,3,,estime,2026-12
+cucum,naturalia,Concombre bio,400,1.99,4,Organic,estime,2026-12
+feta,lidl,Feta,200,1.99,3,,estime,2026-12
+feta,auchan,Feta,200,2.29,3,,estime,2026-12
+feta,naturalia,Feta bio,200,3.59,4,Organic,estime,2026-12
+ssalmon,lidl,Saumon fumé,200,5.49,3,,estime,2026-12
+ssalmon,auchan,Saumon fumé,200,6.49,3,,estime,2026-12
+ssalmon,naturalia,Saumon fumé bio,100,6.49,4,Organic,estime,2026-12
+corn,lidl,Maïs en boîte,285,0.89,3,,estime,2026-12
+corn,auchan,Maïs en boîte,285,1.09,3,,estime,2026-12
+corn,naturalia,Maïs en boîte bio,230,1.99,4,Organic,estime,2026-12
+beet,lidl,Betteraves cuites,500,1.49,3,,estime,2026-12
+beet,auchan,Betteraves cuites,500,1.79,3,,estime,2026-12
+beet,naturalia,Betteraves cuites bio,500,2.79,4,Organic,estime,2026-12
+goat,lidl,Bûche de chèvre,180,1.89,3,,estime,2026-12
+goat,auchan,Bûche de chèvre,180,2.29,3,,estime,2026-12
+goat,naturalia,Bûche de chèvre bio,180,3.79,4,Organic,estime,2026-12
+turkey,lidl,Escalopes de dinde,500,6.49,3,,estime,2026-12
+turkey,auchan,Escalopes de dinde,400,5.49,3,,estime,2026-12
+turkey,naturalia,Escalopes de dinde bio,240,7.49,4,Organic,estime,2026-12
+reblo,lidl,Reblochon,450,6.49,3,,estime,2026-12
+reblo,auchan,Reblochon,450,6.99,3,,estime,2026-12
+reblo,naturalia,Reblochon bio,450,9.99,4,Organic,estime,2026-12
+lasagna,lidl,Feuilles de lasagne,500,1.29,3,,estime,2026-12
+lasagna,auchan,Feuilles de lasagne,500,1.55,3,,estime,2026-12
+lasagna,naturalia,Feuilles de lasagne bio,500,2.79,4,Organic,estime,2026-12
+mozza,lidl,Mozzarella,125,0.95,3,,estime,2026-12
+mozza,auchan,Mozzarella,125,1.05,3,,estime,2026-12
+mozza,naturalia,Mozzarella bio,125,2.09,4,Organic,estime,2026-12
+parm,lidl,Parmesan râpé,100,2.09,3,,estime,2026-12
+parm,auchan,Parmesan râpé,100,2.39,3,,estime,2026-12
+parm,naturalia,Parmesan râpé bio,100,3.49,4,Organic,estime,2026-12
+auberg,lidl,Aubergines,1000,2.49,3,,estime,2026-12
+auberg,auchan,Aubergines,1000,2.99,3,,estime,2026-12
+auberg,naturalia,Aubergines bio,1000,4.99,4,Organic,estime,2026-12
+gnocchi,lidl,Gnocchis,500,1.19,3,,estime,2026-12
+gnocchi,auchan,Gnocchis,500,1.49,3,,estime,2026-12
+gnocchi,naturalia,Gnocchis bio,500,2.99,4,Organic,estime,2026-12
+cauli,lidl,Chou-fleur,900,1.99,3,,estime,2026-12
+cauli,auchan,Chou-fleur,900,2.49,3,,estime,2026-12
+cauli,naturalia,Chou-fleur bio,900,3.99,4,Organic,estime,2026-12
+squash,lidl,Courge butternut,1000,1.99,3,,estime,2026-12
+squash,auchan,Courge butternut,1000,2.29,3,,estime,2026-12
+squash,naturalia,Courge butternut bio,1000,2.99,4,Organic,estime,2026-12
+bulgur,lidl,Boulgour,500,1.39,3,,estime,2026-12
+bulgur,auchan,Boulgour,500,1.75,3,,estime,2026-12
+bulgur,naturalia,Boulgour bio,500,2.29,4,Organic,estime,2026-12
+shrimp,lidl,Crevettes décortiquées surgelées,300,6.29,3,,estime,2026-12
+shrimp,auchan,Crevettes décortiquées surgelées,300,6.99,3,,estime,2026-12
+shrimp,picard,Crevettes décortiquées surgelées,300,7.95,3,Frozen,estime,2026-12
+pork,lidl,Filet mignon de porc,500,5.99,3,,estime,2026-12
+pork,auchan,Filet mignon de porc,500,6.99,3,,estime,2026-12
+pork,naturalia,Filet mignon de porc bio,400,10.99,4,Organic,estime,2026-12
+ricotta,lidl,Ricotta,250,1.39,3,,estime,2026-12
+ricotta,auchan,Ricotta,250,1.69,3,,estime,2026-12
+ricotta,naturalia,Ricotta bio,250,2.79,4,Organic,estime,2026-12
+pita,lidl,Pains pita,400,1.19,3,,estime,2026-12
+pita,auchan,Pains pita,400,1.59,3,,estime,2026-12
+pita,naturalia,Pains pita bio,320,2.99,4,Organic,estime,2026-12
+noodle,lidl,Nouilles chinoises (blé),250,1.49,3,,estime,2026-12
+noodle,auchan,Nouilles chinoises (blé),250,1.89,3,,estime,2026-12
+noodle,naturalia,Nouilles chinoises (blé) bio,250,2.69,4,Organic,estime,2026-12
+pesto,lidl,Pesto,190,1.49,3,,estime,2026-12
+pesto,auchan,Pesto,190,1.89,3,,estime,2026-12
+pesto,naturalia,Pesto bio,180,3.69,4,Organic,estime,2026-12
+chorizo,lidl,Chorizo,225,2.29,3,,estime,2026-12
+chorizo,auchan,Chorizo,225,2.59,3,,estime,2026-12
+chorizo,naturalia,Chorizo bio,150,5.49,4,Organic,estime,2026-12
+muesli,lidl,Muesli,750,2.29,3,,estime,2026-12
+muesli,auchan,Muesli,500,2.29,3,,estime,2026-12
+muesli,naturalia,Muesli bio,500,3.79,4,Organic,estime,2026-12
+orange,lidl,Oranges,1000,1.99,3,,estime,2026-12
+orange,auchan,Oranges,1000,2.49,3,,estime,2026-12
+orange,naturalia,Oranges bio,1000,3.49,4,Organic,estime,2026-12

@@ -9,6 +9,10 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+  # On the 3rd of each month: rebuild the site with fresh store prices for the meal planner
+  schedule:
+    - cron: "17 5 3 * *"
+
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
@@ -38,6 +42,12 @@ jobs:
       - name: Test the meal planner
         # A failing test stops the deploy: the site online stays as it was
         run: node --test tests/repas.test.mjs
+      - name: Refresh the store prices of the meal planner
+        # Open Prices exports (ODbL). If the download, a safeguard or a test fails, the prices in the repo are published instead.
+        timeout-minutes: 5
+        continue-on-error: true
+        run: |
+          node outils/prix/releves.mjs && node --test tests/repas.test.mjs || git checkout -- repas/data/prix-releves.csv
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Prepare site files

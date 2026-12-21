@@ -1,12 +1,16 @@
 /* Ma semaine de repas : les réglages, pas à pas */
 export function init(C){
-const {S,D:{I,R,RB},M,T,EN,$,esc,eur,rn,inm,note,unit,STORES,CATS,CUIS,DAYS,SLOTS,DIETS,PMODES,save}=C;
-const {macros,allowed,target,normF,yourFactor,others,pick,costServing,gen,shop,fitBudget,swap}=M;
+const {S,T,$,esc,rn,inm,STORES,CUIS,DAYS,DIETS,PMODES,save}=C;
+/* la première étape s'affiche sans les données ; elles sont là dès la deuxième (C.pret) */
+let I,R,RB,allowed,target,gen,fitBudget;
+C.brancher=()=>{({I,R,RB}=C.D);({allowed,target,gen,fitBudget}=C.M)};
 /* ---------- RÉGLAGES, PAS À PAS : le foyer, puis le budget, puis les préférences ---------- */
 const STEPS=[
  ()=>`<h2>${T.s0}</h2><p class="sub">${T.s0s}</p>
   <div class="row"><div><b>${T.adults}</b><small>${T.adultsS}</small></div>${stp('adults',1,8)}</div>
-  <div class="row"><div><b>${T.kids}</b><small>${T.kidsS}</small></div>${stp('kids',0,8)}</div>`,
+  <div class="row"><div><b>${T.kids}</b><small>${T.kidsS}</small></div>${stp('kids',0,8)}</div>
+  <p class="lab" id="apl">${T.apL}</p><div class="chips" id="apc" role="group" aria-labelledby="apl">${Object.entries(T.aps).map(([k,l])=>chip(k,l,S.ap.includes(k))).join('')}</div>
+  <p class="hint">${T.apH}</p>`,
  ()=>`<h2>${T.s5}</h2><p class="sub">${T.s5s}</p>
   <div class="row"><div><b><label for="budget">${T.budget}</label></b><small>${T.euros}</small></div><input type="number" id="budget" min="10" max="500" step="5" value="${S.budget}"></div>
   <p class="lab">${T.storesL}</p><div class="chips" id="storec">${Object.keys(STORES).filter(k=>k!=='other').map(k=>`<button type="button" class="chip" data-v="${k}" aria-pressed="${S.stores.includes(k)}">${STORES[k]}</button>`).join('')}</div><p class="hint">${T.storesH}</p>
@@ -17,15 +21,14 @@ const STEPS=[
   <p class="lab">${T.trainL}</p><div class="chips" id="trainc">${DAYS.map((d,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${S.train.includes(i)}">${d}</button>`).join('')}</div>
   <p class="lab">${T.goal}</p><div class="chips" id="goalc">${[0,-10,8].map((v,i)=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${S.goal==v}">${T.goals[i]}</button>`).join('')}</div>
   <p class="hint" id="kcalhint"></p>`:`<p class="hint">${T.fitNo}</p>`}`,
- ()=>`<h2>${T.s2}</h2><p class="sub">${T.s2s}</p>
-  <div class="chips pre">${Object.keys(PRE).map(k=>`<button type="button" class="chip" data-pre="${k}">${T.pre[k]}</button>`).join('')}</div>
-  <div class="scroll"><div class="grid7"><span></span>${DAYS.map(d=>`<span>${d}</span>`).join('')}
-  ${Object.keys(SLOTS).map(k=>`<b>${SLOTS[k]}</b>${DAYS.map((d,i)=>`<button type="button" data-k="${k}" data-i="${i}" aria-pressed="${!!S.meals[k][i]}" aria-label="${SLOTS[k]} ${d}">${S.meals[k][i]?'✓':''}</button>`).join('')}`).join('')}</div></div>
-  <div class="row" style="margin-top:12px"><div><b>${T.left}</b><small>${T.leftS}</small></div>${tg('left')}</div>
-  <div class="row"><div><b>${T.quick}</b><small>${T.quickS}</small></div>${tg('quick')}</div>
-  <div class="row"><div><b>${T.quickd}</b><small>${T.quickdS}</small></div>${tg('quickd')}</div>
-  <div class="row"><div><b>${T.oven}</b><small>${T.ovenS}</small></div>${tg('oven')}</div>
-  ${S.kids?`<div class="row"><div><b>${T.canteen}</b><small>${T.canteenS}</small></div>${tg('canteen')}</div>`:''}`,
+ ()=>{const n=k=>S.meals[k].reduce((a,b)=>a+b,0),j=joursVoulus();return`<h2>${T.s2}</h2><p class="sub">${T.s2s}</p>
+  <p class="lab" id="repl">${T.repL}</p><div class="chips" id="repc" role="group" aria-labelledby="repl">${KS.map(k=>chip(k,T.slotsL[k],n(k)>0)).join('')}</div>
+  <p class="lab" id="joul">${T.jouL}</p><div class="chips" id="jouc" role="group" aria-labelledby="joul">${Object.keys(JOURS).map(k=>chip(k,T.jours[k],JOURS[k].every((x,i)=>x===j[i]))).join('')}</div>
+  <p class="res-n" role="status">${T.repN(KS.map(n))}</p>
+  <button type="button" class="lnk" id="adj" aria-expanded="${grille}" aria-controls="gr">${grille?T.adjH:T.adj}</button>
+  ${grille?`<div class="gr4" id="gr"><span></span>${KS.map(k=>`<button type="button" class="hd" data-col="${k}">${T.slotsC[k]}</button>`).join('')}
+  ${DAYS.map((d,i)=>`<button type="button" class="hd" data-lig="${i}">${d}</button>${KS.map(k=>`<button type="button" class="ca" data-k="${k}" data-i="${i}" aria-pressed="${!!S.meals[k][i]}" aria-label="${T.slotsL[k]}, ${T.daysL[i]}">${S.meals[k][i]?'✓':''}</button>`).join('')}`).join('')}</div>`:''}
+  <div class="opts">${n('d')&&n('l')?ligne('left'):''}${n('l')?ligne('quick'):''}${n('d')?ligne('quickd'):''}${S.kids&&n('l')?ligne('canteen'):''}</div>`},
  ()=>`<h2>${T.s3}</h2><p class="sub">${T.s3s}</p>
   <p class="lab">${T.algL}</p><div class="chips" id="algc">${Object.entries(T.algs).map(([k,l])=>`<button type="button" class="chip no" data-v="${k}" aria-pressed="${S.allergy.includes(k)}">${l}</button>`).join('')}</div><p class="hint">${T.algH}</p>
   <p class="lab">${T.diet}</p><div class="chips" id="dietc">${Object.entries(DIETS).map(([k,l])=>`<button type="button" class="chip" data-v="${k}" aria-pressed="${S.diet===k}">${l}</button>`).join('')}</div>
@@ -38,9 +41,17 @@ const STEPS=[
   ${picker('pantry','',T.search)}
   <button type="button" class="btn big" id="make">${T.make}</button>`
 ];
-/* raccourcis pour la grille des repas */
-const PRE={all:()=>poser('blds',()=>1),din:()=>poser('blds',k=>+(k==='d')),lun:()=>poser('l',(k,i)=>+(i>4)),sna:()=>poser('s',()=>0)};
-function poser(ks,f){for(const k of ks)S.meals[k]=S.meals[k].map((x,i)=>f(k,i))}
+/* les repas de la semaine : quels repas, quels jours ; la grille jour par jour reste cachée derrière un lien */
+const KS=['b','l','d','s'],JOURS={tous:[1,1,1,1,1,1,1],sem:[1,1,1,1,1,0,0],we:[0,0,0,0,0,1,1]};
+let grille=false;
+/* les jours où au moins un repas est prévu ; aucun repas choisi : les derniers jours voulus */
+function joursVoulus(){return KS.some(k=>S.meals[k].some(x=>x))?S.jours.map((x,i)=>KS.some(k=>S.meals[k][i])?1:0):S.jours}
+function repas(k){const j=joursVoulus(),on=S.meals[k].some(x=>x);S.jours=j;S.meals[k]=on?j.map(()=>0):[...j]}
+function jours(j){S.jours=[...j];for(const k of KS)if(S.meals[k].some(x=>x))S.meals[k]=[...j]}
+function chip(v,l,on){return`<button type="button" class="chip" data-v="${v}" aria-pressed="${!!on}">${l}</button>`}
+function ligne(k){return`<div class="row"><div><b>${T[k]}</b><small>${T[k+'S']}</small></div>${tg(k)}</div>`}
+/* redessine l'étape et garde le clavier au même endroit */
+function redessine(sel){renderStep();const f=document.querySelector(sel);if(f)f.focus({preventScroll:true})}
 /* listes longues (aliments, plats, placard) : on cherche, on touche pour ajouter ; les choix restent en haut, touchez-les pour les retirer */
 const norm=x=>x.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/œ/g,'oe').replace(/æ/g,'ae');
 const PICKS={
@@ -70,8 +81,7 @@ $('stepbox').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   const st=b.closest('.stepper');
   if(st){const k=st.dataset.k;S[k]=Math.min(+st.dataset.mx,Math.max(+st.dataset.mn,S[k]+(+b.dataset.d)));st.querySelector('output').textContent=S[k];save();return}
-  if(b.dataset.pre){const k=b.dataset.pre;PRE[k]();save();renderStep();document.querySelector(`[data-pre=${k}]`).focus({preventScroll:true});return}
-  if(b.dataset.tg){const k=b.dataset.tg;S[k]=S[k]?0:1;if(k==='oven')S.must=S.must.filter(id=>allowed(RB[id]));b.setAttribute('aria-pressed',!!S[k]);b.textContent=S[k]?T.on:T.off;save();return}
+  if(b.dataset.tg){const k=b.dataset.tg;S[k]=S[k]?0:1;b.setAttribute('aria-pressed',!!S[k]);b.textContent=S[k]?T.on:T.off;save();return}
   if(b.id==='make'){make();return}
   const pk=b.closest('.pick');
   if(pk){const k=pk.dataset.pk,inp=pk.querySelector('input'),res=pk.querySelector('.res'),add=!!b.closest('.res');
@@ -79,13 +89,19 @@ $('stepbox').addEventListener('click',e=>{
     if(add){inp.value='';res.innerHTML='';inp.focus()}else res.innerHTML=resHTML(k,inp.value);
     save();return}
   const p=b.parentElement.id;
-  if(b.dataset.k){const k=b.dataset.k,i=+b.dataset.i;S.meals[k][i]=S.meals[k][i]?0:1;b.setAttribute('aria-pressed',!!S.meals[k][i]);b.textContent=S.meals[k][i]?'✓':'';save();return}
+  if(p==='repc'){repas(b.dataset.v);save();redessine(`#repc [data-v=${b.dataset.v}]`);return}
+  if(p==='jouc'){jours(JOURS[b.dataset.v]);save();redessine(`#jouc [data-v=${b.dataset.v}]`);return}
+  if(b.id==='adj'){grille=!grille;redessine('#adj');return}
+  if(b.dataset.k){const k=b.dataset.k,i=+b.dataset.i;S.meals[k][i]=S.meals[k][i]?0:1;save();redessine(`[data-k=${k}][data-i="${i}"]`);return}
+  /* un titre de colonne ou de ligne : tout, ou rien si tout y est déjà */
+  if(b.dataset.col){const k=b.dataset.col,v=+!S.meals[k].every(x=>x);S.meals[k]=S.meals[k].map(()=>v);save();redessine(`[data-col=${k}]`);return}
+  if(b.dataset.lig){const i=+b.dataset.lig,v=+!KS.every(k=>S.meals[k][i]);for(const k of KS)S.meals[k][i]=v;save();redessine(`[data-lig="${i}"]`);return}
   if(p==='fitc'){S.fit=+b.dataset.v;save();renderStep();return}
   if(p==='trainc'){tog(S.train,+b.dataset.i);S.train.sort();b.setAttribute('aria-pressed',S.train.includes(+b.dataset.i));hint();save();return}
   if(p==='goalc'){S.goal=+b.dataset.v;[...b.parentElement.children].forEach(c=>c.setAttribute('aria-pressed',c===b));hint();save();return}
   if(p==='dietc'){S.diet=b.dataset.v;[...b.parentElement.children].forEach(c=>c.setAttribute('aria-pressed',c===b));save();return}
-  const lists={cuisc:'cuis',algc:'allergy',storec:'stores'};
-  if(lists[p]){tog(S[lists[p]],b.dataset.v);b.setAttribute('aria-pressed',S[lists[p]].includes(b.dataset.v));if(p==='algc'){S.must=S.must.filter(id=>allowed(RB[id]))}if(p==='storec')S.ovr={};save();return}
+  const lists={cuisc:'cuis',algc:'allergy',storec:'stores',apc:'ap'};
+  if(lists[p]){tog(S[lists[p]],b.dataset.v);b.setAttribute('aria-pressed',S[lists[p]].includes(b.dataset.v));if((p==='algc'||p==='apc')&&RB)S.must=S.must.filter(id=>allowed(RB[id]));if(p==='storec')S.ovr={};save();return}
 });
 $('stepbox').addEventListener('input',e=>{const t=e.target;
   if(t.id==='weight'){S.weight=Math.min(150,Math.max(40,+t.value||70));hint()}
@@ -97,8 +113,12 @@ $('stepbox').addEventListener('input',e=>{const t=e.target;
 /* Entrée dans une recherche : ajoute le premier résultat */
 $('stepbox').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.pk){e.preventDefault();const f=e.target.closest('.pick').querySelector('.res .chip');if(f)f.click()}});
 $('back').onclick=()=>{if(S.step>0){S.step--;renderStep();save()}};
-$('next').onclick=()=>{if(S.step<STEPS.length-1){S.step++;renderStep();save();$('stepbox').scrollIntoView({block:'nearest'})}};
-function make(){S.ovr={};gen(Date.now());fitBudget();save();C.renderAll('week');C.haut()}
+$('next').onclick=async()=>{if(S.step>=STEPS.length-1)return;try{await C.pret()}catch(e){return C.echec(e)}
+  S.step++;renderStep();save();$('stepbox').scrollIntoView({block:'nearest'})};
+function make(){
+  /* aucun repas choisi : on revient à la question, sa réponse le dit */
+  if(!KS.some(k=>S.meals[k].some(x=>x))){S.step=3;save();redessine('#repc button');return}
+  S.plis=null;S.ovr={};gen(Date.now());fitBudget();save();C.renderAll('week');C.haut()}
 C.renderStep=renderStep;
 C.make=make;
 }

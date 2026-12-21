@@ -29,7 +29,7 @@ const {S,M:{shop},T,EN,eur,inm,STORES,qtyTxt}=A;
       const pr=eur(it.p);x.fillStyle=C.ink;x.font=`500 32px ${F.m}`;x.textAlign='right';x.fillText(pr,W-P-28,y+58);x.textAlign='left';
       const tw=W-2*P-84-x.measureText(pr).width-56;
       x.font=`600 30px ${F.b}`;x.fillText(fit(inm(it.id),tw),P+84,y+42);
-      x.fillStyle=C.mut;x.font=`400 22px ${F.b}`;x.fillText(fit(`${it.packs} × ${it.o[1]} · ${qtyTxt(it)}`,tw),P+84,y+74);
+      x.fillStyle=C.mut;x.font=`400 22px ${F.b}`;x.fillText(fit(`${A.lot(it)} · ${qtyTxt(it)}`,tw),P+84,y+74);
       y+=RH;
     }
   }
