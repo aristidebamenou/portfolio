@@ -39,6 +39,12 @@ jobs:
           mkdir _site
           cp index.html sitemap.xml google*.html *.webp *.png *.avif *.svg *.pdf _site/
           cp -R css js en fonts services atelier confidentialite repas _site/
+      - name: Minify JS and CSS
+        # Lighter pages (rule: 100 KB per page). Sources in the repo stay readable; only the published copy is minified.
+        run: |
+          npm install --no-save --no-package-lock --prefix /tmp/min terser@5 lightningcss-cli@1
+          for f in _site/js/*.js; do /tmp/min/node_modules/.bin/terser "$f" --compress --mangle --output "$f"; done
+          for f in _site/css/*.css; do /tmp/min/node_modules/.bin/lightningcss --minify "$f" -o "$f"; done
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
