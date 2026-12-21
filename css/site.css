@@ -289,7 +289,7 @@ a:not([class]):focus-visible { border-radius: var(--radius-sm); }
 
 /* Appels à l'action */
 
-/* Réalisations sur ordinateur : trois cartes résumées ; le détail reste dans les stories */
+/* Réalisations sur ordinateur et tablette : cartes résumées ; le détail reste dans les stories */
 .works { display: none; }
 @media (min-width: 640px) {
   .proofs { display: none; }
@@ -318,9 +318,17 @@ a:not([class]):focus-visible { border-radius: var(--radius-sm); }
   .v-rp span { display: grid; place-items: center; aspect-ratio: 1; border: 1px solid var(--color-success-line); border-radius: var(--radius-sm); background: var(--color-success-bg); color: var(--color-success-text); font: 500 var(--text-xs)/1 var(--font-mono); }
   .v-rp span:nth-of-type(3), .v-rp span:nth-of-type(6) { background: none; border-color: var(--color-line); color: var(--color-muted); }
 }
-/* 5 cartes : 2 + 2 + 1 large sur tablette, 3 + 2 sur ordinateur */
-@media (min-width: 640px) and (max-width: 1023px) { .works li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
-@media (min-width: 1024px) { .works { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-5); } .works li { grid-column: span 2; } .works li:nth-child(n+4) { grid-column: span 3; } .work-v { height: 128px; } .v-1001 strong { font-size: var(--text-3xl); } .v-ab .brand { font-size: var(--text-xl); } .v-ab span { display: block; } }
+/* 1001mots en vedette sur toute la largeur, puis les autres cartes à égalité : 2 x 2 jusqu'à 1180 px, 4 au-delà */
+@media (min-width: 640px) {
+  .works li:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: 1fr auto auto auto auto 1fr; column-gap: var(--space-6); align-items: start; }
+  .works li:first-child .kicker { grid-row: 2; } .works li:first-child h3 { grid-row: 3; } .works li:first-child > p:not(.kicker) { grid-row: 4; } .works li:first-child > a { grid-row: 5; justify-self: start; }
+  .works li:first-child .work-v { grid-row: 1 / -1; height: 100%; min-height: 168px; margin: 0; }
+  .works li:first-child > :not(.work-v) { grid-column: 2; }
+  .works li:first-child h3 { font-size: var(--text-lg); }
+  .works li:first-child > p:not(.kicker) { font-size: var(--text-base); }
+}
+@media (min-width: 1180px) { .works { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .works { gap: var(--space-5); } .work-v { height: 128px; } .works li:first-child .work-v { min-height: 200px; } .v-1001 strong { font-size: var(--text-4xl); } .works li:first-child h3 { font-size: var(--text-xl); } .v-ab .brand { font-size: var(--text-xl); } }
 .stories .to-contact { display: none; }
 
 /* Entre deux pages du site : fondu enchaîné court ; la vignette de l'atelier s'agrandit en maquette (le nom est posé par parcours.js au clic) */
