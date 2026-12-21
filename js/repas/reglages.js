@@ -2,11 +2,15 @@
 export function init(C){
 const {S,D:{I,R,RB},M,T,EN,$,esc,eur,rn,inm,note,unit,STORES,CATS,CUIS,DAYS,SLOTS,DIETS,PMODES,save}=C;
 const {macros,allowed,target,normF,yourFactor,others,pick,costServing,gen,shop,fitBudget,swap}=M;
-/* ---------- RÉGLAGES, PAS À PAS ---------- */
+/* ---------- RÉGLAGES, PAS À PAS : le foyer, puis le budget, puis les préférences ---------- */
 const STEPS=[
  ()=>`<h2>${T.s0}</h2><p class="sub">${T.s0s}</p>
   <div class="row"><div><b>${T.adults}</b><small>${T.adultsS}</small></div>${stp('adults',1,8)}</div>
   <div class="row"><div><b>${T.kids}</b><small>${T.kidsS}</small></div>${stp('kids',0,8)}</div>`,
+ ()=>`<h2>${T.s5}</h2><p class="sub">${T.s5s}</p>
+  <div class="row"><div><b><label for="budget">${T.budget}</label></b><small>${T.euros}</small></div><input type="number" id="budget" min="10" max="500" step="5" value="${S.budget}"></div>
+  <p class="lab">${T.storesL}</p><div class="chips" id="storec">${Object.keys(STORES).filter(k=>k!=='other').map(k=>`<button type="button" class="chip" data-v="${k}" aria-pressed="${S.stores.includes(k)}">${STORES[k]}</button>`).join('')}</div><p class="hint">${T.storesH}</p>
+  <label class="lab" for="pmode">${T.pmode}</label><select id="pmode">${Object.entries(PMODES).map(([k,l])=>`<option value="${k}" ${S.pmode===k?'selected':''}>${l}</option>`).join('')}</select>`,
  ()=>`<h2>${T.s1}</h2><p class="sub">${T.s1s}</p>
   <div class="chips" id="fitc"><button type="button" class="chip" data-v="0" aria-pressed="${!S.fit}">${T.fit0}</button><button type="button" class="chip" data-v="1" aria-pressed="${!!S.fit}">${T.fit1}</button></div>
   ${S.fit?`<div class="row" style="margin-top:12px"><div><b><label for="weight">${T.weight}</label></b><small>kg</small></div><input type="number" id="weight" min="40" max="150" value="${S.weight}"></div>
@@ -23,15 +27,11 @@ const STEPS=[
   <p class="lab">${T.diet}</p><div class="chips" id="dietc">${Object.entries(DIETS).map(([k,l])=>`<button type="button" class="chip" data-v="${k}" aria-pressed="${S.diet===k}">${l}</button>`).join('')}</div>
   <p class="lab">${T.cuisL}</p><div class="chips" id="cuisc">${Object.entries(CUIS).map(([k,l])=>`<button type="button" class="chip" data-v="${k}" aria-pressed="${S.cuis.includes(k)}">${l}</button>`).join('')}</div>
   <p class="lab">${T.dis}</p><div class="chips" id="disc">${Object.keys(I).filter(id=>!['spice','oil','olive'].includes(id)).map(id=>`<button type="button" class="chip no" data-v="${id}" aria-pressed="${S.dis.includes(id)}">${esc(inm(id))}</button>`).join('')}</div>
-  <p class="lab">${T.must}</p><div class="chips" id="mustc">${R.filter(r=>r.t==='m'&&allowed(r)).map(r=>`<button type="button" class="chip" data-v="${r.id}" aria-pressed="${S.must.includes(r.id)}">${esc(rn(r))}</button>`).join('')}</div>`,
+  <p class="lab">${T.must}</p><div class="chips" id="mustc">${R.filter(r=>r.t==='m'&&allowed(r)).map(r=>`<button type="button" class="chip" data-v="${r.id}" aria-pressed="${S.must.includes(r.id)}">${esc(rn(r))}</button>`).join('')}</div>
+  <label class="lab" for="gour">${T.gour}</label><input type="range" id="gour" min="0" max="7" value="${S.gourmand}"><div class="slide"><span>${T.allH}</span><span id="gourl"></span><span>${T.allG}</span></div>`,
  ()=>`<h2>${T.s4}</h2><p class="sub">${T.s4s}</p>
   <input type="search" id="pq" placeholder="${T.search}" aria-label="${T.search}">
-  <div class="pan" id="panl">${Object.entries(CATS).map(([c,l])=>`<h3>${l}</h3><div class="chips">${Object.keys(I).filter(id=>I[id].cat===c).map(id=>`<button type="button" class="chip" data-v="${id}" aria-pressed="${S.pantry.includes(id)}">${esc(inm(id))}</button>`).join('')}</div>`).join('')}</div>`,
- ()=>`<h2>${T.s5}</h2><p class="sub">${T.s5s}</p>
-  <div class="row"><div><b><label for="budget">${T.budget}</label></b><small>${T.euros}</small></div><input type="number" id="budget" min="10" max="500" step="5" value="${S.budget}"></div>
-  <p class="lab">${T.storesL}</p><div class="chips" id="storec">${Object.keys(STORES).filter(k=>k!=='other').map(k=>`<button type="button" class="chip" data-v="${k}" aria-pressed="${S.stores.includes(k)}">${STORES[k]}</button>`).join('')}</div><p class="hint">${T.storesH}</p>
-  <label class="lab" for="pmode">${T.pmode}</label><select id="pmode">${Object.entries(PMODES).map(([k,l])=>`<option value="${k}" ${S.pmode===k?'selected':''}>${l}</option>`).join('')}</select>
-  <label class="lab" for="gour">${T.gour}</label><input type="range" id="gour" min="0" max="7" value="${S.gourmand}"><div class="slide"><span>${T.allH}</span><span id="gourl"></span><span>${T.allG}</span></div>
+  <div class="pan" id="panl">${Object.entries(CATS).map(([c,l])=>`<h3>${l}</h3><div class="chips">${Object.keys(I).filter(id=>I[id].cat===c).map(id=>`<button type="button" class="chip" data-v="${id}" aria-pressed="${S.pantry.includes(id)}">${esc(inm(id))}</button>`).join('')}</div>`).join('')}</div>
   <button type="button" class="btn big" id="make">${T.make}</button>`
 ];
 function stp(k,mn,mx){return`<div class="stepper" data-k="${k}" data-mn="${mn}" data-mx="${mx}"><button type="button" data-d="-1" aria-label="${T.less}">−</button><output aria-live="polite">${S[k]}</output><button type="button" data-d="1" aria-label="${T.more}">+</button></div>`}
