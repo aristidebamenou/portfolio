@@ -159,6 +159,31 @@ dialog .mac span { background: var(--color-bg); border: 1px solid var(--color-li
 dialog .ft { padding: 0 var(--space-5) var(--space-5); }
 dialog .ft .btn-ghost { width: 100%; }
 
+/* Liste : un aperçu, puis la liste complète à télécharger */
+.lock { position: relative; max-width: 760px; margin-top: var(--space-2); padding: var(--space-5); border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-card); }
+.lock-fake { display: grid; gap: var(--space-2); margin-bottom: var(--space-4); }
+.lock-fake i { display: block; height: 48px; border-radius: var(--radius-sm); background: linear-gradient(90deg, var(--color-line) 0 45%, transparent 45% 80%, var(--color-line) 80%); opacity: .6; }
+.lock-fake i:nth-child(2) { opacity: .4; }
+.lock-fake i:nth-child(3) { opacity: .2; }
+.lock-n { margin: 0 0 var(--space-1); font: 500 var(--text-md) var(--font-mono); }
+.lock p:not(.lock-n) { color: var(--color-muted); }
+/* Fenêtre des coordonnées (js/contact.js, commune aux ateliers) */
+.at-dialog { width: min(100% - 32px, 480px); max-height: calc(100% - 32px); padding: var(--space-6) var(--space-5); border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-card); color: var(--color-text); box-shadow: var(--shadow-4); }
+.at-dialog::backdrop { background: color-mix(in srgb, var(--ink-950) 45%, transparent); }
+.at-dialog form { display: grid; gap: var(--space-4); }
+.at-dialog :is(h2, p) { margin: 0; }
+.at-dialog h2 { font-size: var(--text-xl); }
+.at-dialog label { display: grid; gap: var(--space-1); font-size: var(--text-md); font-weight: 600; }
+.at-dialog input:not([type=checkbox]) { width: 100%; min-height: 48px; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-bg); font: 400 var(--text-base)/1.5 var(--font-body); box-shadow: var(--shadow-inset); }
+.at-help, .at-opt { font-size: var(--text-sm); font-weight: 400; line-height: 1.6; color: var(--color-muted); }
+.at-dialog .at-check { display: flex; gap: var(--space-3); align-items: flex-start; font-weight: 400; }
+.at-check input { width: 20px; height: 20px; margin-top: 4px; accent-color: var(--color-link); }
+.at-hp { position: absolute; left: -9999px; }
+.at-status { font-size: var(--text-md); }
+.at-status:empty { display: none; }
+.at-status[data-tone=err] { color: var(--color-danger); }
+.at-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
 /* Vos réglages, gardés dans ce navigateur */
 .rp-local { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin-top: var(--space-7); padding-top: var(--space-5); border-top: 1px solid var(--color-line); font-size: var(--text-sm); color: var(--color-muted); }
 .rp-local p { margin: 0; }

@@ -159,12 +159,12 @@ const T=EN?{
  s4:'What do you already have at home?',s4s:'Ticked food stays off the shopping list. Dishes that use it get picked more often.',search:'Search food',
  s5:'Budget and style',s5s:'For the whole household, per week.',budget:'Weekly budget',euros:'euros',pmode:'How to choose products',gour:'Healthy or gourmand?',allH:'All healthy',allG:'All gourmand',gourl:(h,g)=>`${h} healthy, ${g} gourmand dinners`,make:'Make my week',less:'Less',more:'More',
  finish:'Finish the settings to make your week.',out:'Eating out',gourmand:'gourmand',leftT:'leftovers',training:'training',reheat:'reheat 3',protein:'g protein',swap:'Swap this meal',
- you:'You:',toPay:'To pay this week',over:b=>`⚠ Over your ${b} € budget`,under:b=>`✓ Under your ${b} € budget`,eaten:'Food eaten this week',packs:'Big packs last longer than one week',protAvg:'Your protein, average',target:p=>`Target ${p} g a day`,household:'Household',
+ you:'You:',toPay:'To pay this week',over:b=>`⚠ Over your €${b} budget`,under:b=>`✓ Under your €${b} budget`,eaten:'Food eaten this week',packs:'Big packs last longer than one week',protAvg:'Your protein, average',target:p=>`Target ${p} g a day`,household:'Household',
  people:(a,k)=>`${a} adult${a>1?'s':''}${k?`, ${k} child${k>1?'ren':''}`:''}`,
  fitFail:'Already as cheap as I can: try "Cheapest" or remove meals',fit:'Fit my budget',
  fromYesterday:'leftovers from the day before',portion:'Your portion:',xPortion:f=>`x${f} of a normal portion`,cookHalf:'Cook this amount tonight: half is tomorrow\'s lunch.',ingr:'Ingredients',forAll:'whole household',forYou:'for you',atHome:'at home',halalMeat:'Buy halal meat for this dish.',steps:'Steps',
  first:'Make your week first.',need:'Need',hide:'Hide',compare:n=>`Compare ${n} options`,got:'Got:',seen:'seen',est:'est.',chosen:'chosen',total:'Total to pay',leftItems:'Items left',byStore:'By store',
- home:'Already at home, check you have enough:',halalList:'Halal: choose halal chicken and beef. Lidl and Auchan both sell halal ranges.',copied:'Copied',copyFail:'Copy failed',copy:'Copy list',totalTxt:'Total',sep:': ',cleared:'Settings cleared'
+ home:'Already at home, check you have enough:',halalList:'Halal: choose halal chicken and beef. Lidl and Auchan both sell halal ranges.',articles:'Items',lockT:n=>`+ ${n} more item${n>1?'s':''}`,lockP:'The full list, by store, comes as an image to download. Handy in the shop, even offline.',dl:'Download my list',dlWhy:'Your list is ready. Leave your email to download it: I may ask what you think of the tool.',dlDone:'List downloaded ✓',imgTitle:'My shopping list',imgSub:(p,n)=>`${p} · ${n} items`,file:'shopping-list',totalTxt:'Total',sep:': ',cleared:'Settings cleared'
 }:{
  other:'Autre commerce',
  cats:{meat:'Viande et poisson',dairy:'Frais : laitages, œufs, tofu',veg:'Fruits et légumes',frozen:'Surgelés',dry:'Épicerie'},
@@ -187,7 +187,7 @@ const T=EN?{
  fitFail:'Déjà au plus bas : essayez « Le moins cher » ou retirez des repas',fit:'Tenir mon budget',
  fromYesterday:'restes de la veille',portion:'Votre portion :',xPortion:f=>`×${f.replace('.',',')} d'une portion normale`,cookHalf:'Cuisinez cette quantité ce soir : la moitié fait le déjeuner de demain.',ingr:'Ingrédients',forAll:'tout le foyer',forYou:'pour vous',atHome:'à la maison',halalMeat:'Prenez de la viande halal pour ce plat.',steps:'Étapes',
  first:'Préparez d\'abord votre semaine.',need:'Il faut',hide:'Masquer',compare:n=>`Comparer ${n} offres`,got:'Acheté :',seen:'vu',est:'estim.',chosen:'choisi',total:'Total à payer',leftItems:'Reste à acheter',byStore:'Par magasin',
- home:'Déjà à la maison, vérifiez qu\'il en reste assez :',halalList:'Halal : prenez du poulet et du bœuf halal. Lidl et Auchan ont des gammes halal.',copied:'Liste copiée',copyFail:'Copie impossible',copy:'Copier la liste',totalTxt:'Total',sep:' : ',cleared:'Réglages effacés'
+ home:'Déjà à la maison, vérifiez qu\'il en reste assez :',halalList:'Halal : prenez du poulet et du bœuf halal. Lidl et Auchan ont des gammes halal.',articles:'Articles',lockT:n=>`+ ${n} autre${n>1?'s':''} article${n>1?'s':''}`,lockP:'La liste complète, rangée par magasin, se télécharge en image. Pratique en magasin, même sans réseau.',dl:'Télécharger ma liste',dlWhy:'Votre liste est prête. Laissez votre e-mail pour la télécharger : je pourrai vous demander votre avis sur l\'outil.',dlDone:'Liste téléchargée ✓',imgTitle:'Ma liste de courses',imgSub:(p,n)=>`${p} · ${n} articles`,file:'liste-de-courses',totalTxt:'Total',sep:' : ',cleared:'Réglages effacés'
 };
 const rn=r=>EN?REC_EN[r.id]:r.n;
 const inm=id=>EN?ING_EN[id]:I[id].n;
@@ -435,14 +435,14 @@ function openRecipe(di,k){
 $('dclose').onclick=()=>$('dlg').close();
 
 /* ---------- LISTE DE COURSES ---------- */
+const PREVIEW=4;
 const stars=q=>'★'.repeat(q)+'☆'.repeat(5-q);
 function qtyTxt(it){const ing=I[it.id];if(ing.u){const n=Math.round(it.g/ing.u[0]);return n+' '+unit(ing.u,n)}return it.g>=1000?(it.g/1000).toFixed(1).replace('.',EN?'.':',')+' kg':Math.round(it.g/10)*10+' g'}
 function stTag(s){return`<span class="st">${esc(STORES[s])}</span>`}
 function itemHTML(it){
   const ing=I[it.id],o=it.o,open=S.open[it.id];
   const ppk=x=>x[3]/x[2]*1000;
-  return`<div class="it ${S.done[it.id]?'done':''}"><div class="top"><input type="checkbox" data-c="${it.id}" ${S.done[it.id]?'checked':''} aria-label="${T.got} ${esc(inm(it.id))}">
-  <div class="nm"><b>${esc(inm(it.id))}</b><small>${T.need} ${qtyTxt(it)} · ${it.packs} × ${esc(o[1])}</small><br>${stTag(o[0])} <button type="button" class="cmpb" data-x="${it.id}" aria-expanded="${!!open}">${open?T.hide:T.compare(ing.o.length)}</button></div>
+  return`<div class="it"><div class="top"><div class="nm"><b>${esc(inm(it.id))}</b><small>${T.need} ${qtyTxt(it)} · ${it.packs} × ${esc(o[1])}</small><br>${stTag(o[0])} <button type="button" class="cmpb" data-x="${it.id}" aria-expanded="${!!open}">${open?T.hide:T.compare(ing.o.length)}</button></div>
   <div class="pr"><b>${eur(it.p)}</b><small class="q" aria-label="${o[4]}/5">${stars(o[4])}</small></div></div>
   ${open?`<div class="cmp">${ing.o.map((x,i)=>`<button type="button" class="op" data-p="${it.id},${i}" aria-pressed="${i===it.oi}">${stTag(x[0])}<span><b>${esc(x[1])}</b> · ${eur(x[3])}<span class="src">${x[6]==='c'?T.seen:T.est}</span></span><span class="ppk">${eur(ppk(x))}/kg</span><small><span class="q">${stars(x[4])}</span> ${esc(note(x[5])||'')}${i===it.oi?` <span class="tag">${T.chosen}</span>`:''}</small></button>`).join('')}</div>`:''}</div>`}
 function renderList(){
@@ -454,25 +454,84 @@ function renderList(){
   const names=S.lmode==='store'?STORES:CATS;
   const groups={};sh.items.forEach(it=>(groups[by(it)]??=[]).push(it));
   const stTot={};sh.items.forEach(it=>stTot[it.o[0]]=(stTot[it.o[0]]||0)+it.p);
-  const left=sh.items.filter(it=>!S.done[it.id]).length;
   $('lsum').innerHTML=`<div><small>${T.total}</small><strong>${eur(sh.pay)}</strong><div class="bar ${sh.pay>S.budget?'over':''}"><i style="width:${Math.min(100,sh.pay/S.budget*100)}%"></i></div><small>${sh.pay>S.budget?T.over(S.budget):T.under(S.budget)}</small></div>
-  <div><small>${T.leftItems}</small><strong>${left} / ${sh.items.length}</strong></div>
+  <div><small>${T.articles}</small><strong>${sh.items.length}</strong></div>
   <div class="wide"><small>${T.byStore}</small><div class="chips">${Object.entries(stTot).map(([s,v])=>`<span>${stTag(s)} <b>${eur(v)}</b></span>`).join('')}</div></div>`;
-  $('list').innerHTML=Object.keys(names).filter(g=>groups[g]).map(g=>`<div class="grp"><h3>${esc(names[g])}<small>${eur(groups[g].reduce((a,b)=>a+b.p,0))}</small></h3>${groups[g].map(itemHTML).join('')}</div>`).join('')+
-  (sh.home.length?`<div class="home"><b>${T.home}</b> ${sh.home.map(id=>esc(inm(id))).join(', ')}</div>`:'')+
+  /* Aperçu : les premiers articles seulement ; la liste complète se télécharge en image, après l'e-mail */
+  let room=PREVIEW;
+  const shown=Object.keys(names).filter(g=>groups[g]).map(g=>{if(room<=0)return'';const its=groups[g].slice(0,room);room-=its.length;
+    return`<div class="grp"><h3>${esc(names[g])}<small>${eur(groups[g].reduce((a,b)=>a+b.p,0))}</small></h3>${its.map(itemHTML).join('')}</div>`}).join('');
+  const rest=Math.max(0,sh.items.length-PREVIEW);
+  $('list').innerHTML=shown+`<div class="lock"><div class="lock-fake" aria-hidden="true"><i></i><i></i><i></i></div><p class="lock-n">${rest?T.lockT(rest):''}</p><p>${T.lockP}</p><button type="button" class="btn" id="dl">${T.dl}</button></div>`+
   (S.diet==='halal'?`<p class="hint">${T.halalList}</p>`:'');
 }
-$('list').addEventListener('click',e=>{const t=e.target;
-  if(t.dataset&&t.dataset.c)return;
-  const b=t.closest('button');if(!b)return;
+$('list').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='dl'){download(b);return}
   if(b.dataset.x){S.open[b.dataset.x]=!S.open[b.dataset.x];save();renderList();return}
   if(b.dataset.p){const[id,i]=b.dataset.p.split(',');S.ovr[id]=+i;save();renderList();renderWeek()}});
-$('list').addEventListener('change',e=>{const t=e.target;if(t.dataset.c){S.done[t.dataset.c]=t.checked;save();renderList()}});
 $('lmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.lmode=b.dataset.m;save();renderList()};
 $('pmode2').onchange=e=>{S.pmode=e.target.value;S.ovr={};save();renderList();renderWeek()};
-$('copy').onclick=async()=>{const sh=shop();const g={};sh.items.forEach(it=>(g[it.o[0]]??=[]).push(it));
-  const txt=Object.entries(g).map(([s,its])=>STORES[s]+'\n'+its.map(it=>`- ${inm(it.id)}${T.sep}${it.packs} × ${it.o[1]} (${eur(it.p)})`).join('\n')).join('\n\n')+`\n\n${T.totalTxt}${T.sep}${eur(sh.pay)}`;
-  try{await navigator.clipboard.writeText(txt);$('copy').textContent=T.copied}catch(err){$('copy').textContent=T.copyFail}setTimeout(()=>$('copy').textContent=T.copy,1800)};
+/* Image de la liste complète, rangée par magasin : 1080 px de large, couleurs et polices de la charte */
+function listPNG(){
+  const sh=shop(),cs=getComputedStyle(document.documentElement),v=k=>cs.getPropertyValue(k).trim();
+  const C={bg:v('--ink-100'),card:v('--ink-50'),line:v('--ink-200'),ink:v('--ink-900'),mut:v('--ink-600'),green:v('--green-500'),or:v('--orange-500')};
+  const F={t:v('--font-title'),b:v('--font-body'),m:v('--font-mono')};
+  const g={};sh.items.forEach(it=>(g[it.o[0]]??=[]).push(it));
+  const stores=Object.keys(STORES).filter(k=>g[k]);
+  const W=1080,P=72,RH=104;
+  const H=P+250+stores.reduce((a,k)=>a+96+g[k].length*RH,0)+(sh.home.length?174:0)+150;
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const fit=(t,w)=>{if(x.measureText(t).width<=w)return t;while(t&&x.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'};
+  x.fillStyle=C.bg;x.fillRect(0,0,W,H);
+  let y=P+56;
+  x.fillStyle=C.ink;x.font=`700 60px ${F.t}`;x.fillText(T.imgTitle,P,y);
+  x.fillStyle=C.or;x.fillText('.',P+x.measureText(T.imgTitle).width,y);
+  y+=56;x.fillStyle=C.green;x.font=`500 26px ${F.m}`;x.fillText(T.imgSub(T.people(S.adults,S.kids),sh.items.length),P,y);
+  y+=70;const tp=eur(sh.pay);x.fillStyle=C.ink;x.font=`500 44px ${F.m}`;x.fillText(tp,P,y);
+  const tw0=x.measureText(tp).width;x.fillStyle=C.mut;x.font=`400 26px ${F.b}`;x.fillText(T.total,P+tw0+20,y);
+  y+=36;
+  for(const k of stores){
+    y+=72;const tot=g[k].reduce((a,b)=>a+b.p,0);
+    x.fillStyle=C.ink;x.font=`700 40px ${F.t}`;x.fillText(STORES[k],P,y);
+    x.font=`500 30px ${F.m}`;x.textAlign='right';x.fillText(eur(tot),W-P,y);x.textAlign='left';
+    y+=24;
+    for(const it of g[k]){
+      x.fillStyle=C.card;x.strokeStyle=C.line;x.lineWidth=2;x.beginPath();x.roundRect(P,y,W-2*P,RH-12,16);x.fill();x.stroke();
+      x.strokeStyle=C.green;x.lineWidth=3;x.beginPath();x.roundRect(P+28,y+30,32,32,6);x.stroke();
+      const pr=eur(it.p);x.fillStyle=C.ink;x.font=`500 32px ${F.m}`;x.textAlign='right';x.fillText(pr,W-P-28,y+58);x.textAlign='left';
+      const tw=W-2*P-84-x.measureText(pr).width-56;
+      x.font=`600 30px ${F.b}`;x.fillText(fit(inm(it.id),tw),P+84,y+42);
+      x.fillStyle=C.mut;x.font=`400 22px ${F.b}`;x.fillText(fit(`${it.packs} × ${it.o[1]} · ${qtyTxt(it)}`,tw),P+84,y+74);
+      y+=RH;
+    }
+  }
+  if(sh.home.length){y+=64;x.fillStyle=C.green;x.font=`500 24px ${F.m}`;x.fillText(T.home,P,y);
+    x.fillStyle=C.mut;x.font=`400 24px ${F.b}`;let ln='';const words=sh.home.map(inm).join(', ').split(' '),lines=[];
+    for(const w of words){const t=ln?ln+' '+w:w;if(x.measureText(t).width>W-2*P&&ln){lines.push(ln);ln=w}else ln=t}lines.push(ln);
+    lines.slice(0,2).forEach((l,i)=>x.fillText(i===1&&lines.length>2?fit(l+' …',W-2*P):l,P,y+40+i*34));}
+  y=H-P;x.fillStyle=C.line;x.fillRect(P,y-56,W-2*P,2);
+  x.fillStyle=C.ink;x.font=`700 30px ${F.t}`;x.fillText('Aristide B',P,y);x.fillStyle=C.or;x.fillText('.',P+x.measureText('Aristide B').width,y);
+  x.fillStyle=C.mut;x.font=`500 22px ${F.m}`;x.textAlign='right';x.fillText(EN?'aristidebamenou.github.io/portfolio/en/repas':'aristidebamenou.github.io/portfolio/repas',W-P,y);x.textAlign='left';
+  return cv;
+}
+function saveList(b){
+  document.fonts.ready.then(()=>listPNG().toBlob(blob=>{
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=T.file+'.png';
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    b.textContent=T.dlDone;setTimeout(()=>{b.textContent=T.dl},1800);
+  },'image/png'));
+}
+/* L'e-mail d'abord (fenêtre commune aux ateliers, js/contact.js) ; si le serveur ne répond pas, la liste se télécharge quand même */
+async function download(b){
+  const Ct=window.atelierContact;
+  if(!Ct)return saveList(b);
+  let jeton;
+  try{jeton=await Ct.need(T.dlWhy)}catch(e){if(e.local)return}
+  saveList(b);
+  if(jeton){const sh=shop(),st={};sh.items.forEach(it=>st[it.o[0]]=Math.round(((st[it.o[0]]||0)+it.p)*100)/100);
+    Ct.call('/demande',{jeton,atelier:'repas',motif:'telechargement',maquette:{langue:EN?'en':'fr',adultes:S.adults,enfants:S.kids,budget:S.budget,total:Math.round(sh.pay*100)/100,articles:sh.items.length,regime:S.diet,magasins:st}}).catch(()=>null)}
+}
 
 /* ---------- VUES ---------- */
 function show(v){S.view=v;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));for(const x of['setup','week','list'])$('v-'+x).hidden=x!==v;save()}

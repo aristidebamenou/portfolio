@@ -1,4 +1,4 @@
-/* Coordonnées du visiteur, communes aux deux ateliers. Seulement si data-api est rempli.
+/* Coordonnées du visiteur, communes aux deux ateliers et à « Ma semaine de repas » (texte d'accord propre : data-accord sur <html>). Seulement si data-api est rempli.
    Une fenêtre demande l'e-mail (téléphone facultatif) et l'accord, une fois par onglet ; le jeton reste en mémoire.
    Si le serveur ne répond pas, need() rend null : l'action continue sans enregistrer le contact. */
 window.atelierContact = (() => {
@@ -24,7 +24,7 @@ window.atelierContact = (() => {
 <label>${t('Votre e-mail')} <input type="email" name="email" maxlength="120" autocomplete="email" required></label>
 <label><span>${t('Votre téléphone')} <span class="at-opt">${t('(facultatif)')}</span></span> <input type="tel" name="telephone" maxlength="20" autocomplete="tel"></label>
 <label class="at-hp" aria-hidden="true">Site web <input name="site_web" tabindex="-1" autocomplete="off"></label>
-<label class="at-check"><input type="checkbox" name="consentement" required> ${t("J'accepte qu'Aristide B. me recontacte au sujet de mon projet.")}</label>
+<label class="at-check"><input type="checkbox" name="consentement" required> ${document.documentElement.dataset.accord || t("J'accepte qu'Aristide B. me recontacte au sujet de mon projet.")}</label>
 <p class="at-help">${t("Gardées 12 mois, puis effacées. Un e-mail suffit pour les faire effacer avant. Elles ne sont jamais transmises à l'IA.")} <a href="${CONF}" target="_blank" rel="noopener">${t('Vos données')}</a></p>
 <p class="at-status" role="status"></p>
 <div class="at-row"><button class="btn" value="ok">${t('Continuer')}</button><button class="btn-ghost" value="non" formnovalidate>${t('Annuler')}</button></div>
