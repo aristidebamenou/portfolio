@@ -96,11 +96,6 @@ a:not([class]):focus-visible { border-radius: var(--radius-sm); }
 .tools p { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-3) 0 0; }
 .tools a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-pill); color: var(--color-link); font-size: var(--text-sm); font-weight: 600; text-decoration: none; transition: border-color .15s; }
 @media (hover: hover) { .tools a:hover { border-color: var(--color-link); } }
-/* Même outil depuis l'accueil du téléphone : un lien sur deux lignes à côté du bouton, sans allonger l'écran */
-.hero-tool { display: flex; flex: 1 1 0; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; font-size: var(--text-sm); font-weight: 600; line-height: 1.3; color: var(--color-link); text-decoration: none; }
-.hero-tool em { font: 500 var(--text-xs)/1.3 var(--font-mono); font-style: normal; color: var(--color-muted); }
-.hero-tool em::after { content: " →"; color: var(--color-link); }
-@media (min-width: 640px) { .hero-tool { display: none; } }
 
 /* Cartes plates */
 .card > .container, .contact-card { padding: var(--space-5); border: 1px solid var(--color-line); border-radius: var(--radius-md); background: var(--color-card); }
