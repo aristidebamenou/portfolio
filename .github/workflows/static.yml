@@ -31,6 +31,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test the meal planner
+        # A failing test stops the deploy: the site online stays as it was
+        run: node --test tests/repas.test.mjs
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Prepare site files
@@ -44,6 +51,7 @@ jobs:
         run: |
           npm install --no-save --no-package-lock --prefix /tmp/min terser@5 lightningcss-cli@1
           for f in _site/js/*.js; do /tmp/min/node_modules/.bin/terser "$f" --compress --mangle --output "$f"; done
+          for f in _site/js/repas/*.js; do /tmp/min/node_modules/.bin/terser "$f" --module --compress --mangle --output "$f"; done
           for f in _site/css/*.css; do /tmp/min/node_modules/.bin/lightningcss --minify "$f" -o "$f"; done
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

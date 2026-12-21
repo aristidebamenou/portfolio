@@ -1,0 +1,20 @@
+# Runs the meal planner tests on every pull request, so a red check shows up before merging
+name: Tests
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test the meal planner
+        run: node --test tests/repas.test.mjs
