@@ -128,6 +128,12 @@ input[type=range] { width: 100%; accent-color: var(--color-link); min-height: 44
 .it .nm b { font-weight: 600; display: block; }
 .it .nm small { color: var(--color-muted); font-size: var(--text-sm); line-height: 20px; }
 .it.done .nm b { text-decoration: line-through; color: var(--color-faint); }
+.tick { flex: none; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 2px solid var(--color-link); border-radius: 6px; background: none; color: var(--color-bg); font: 700 16px/1 var(--font-body); cursor: pointer; }
+.tick[aria-pressed="true"] { background: var(--color-link); }
+.tick[aria-pressed="true"]::after { content: "✓"; }
+.it.done { opacity: .6; }
+.gotn { margin: 0 0 var(--space-3); font: 500 var(--text-sm) var(--font-mono); color: var(--color-link); }
+.lock.open { margin-top: var(--space-4); }
 .it .pr { text-align: end; flex: none; }
 .it .pr b { display: block; font: 500 var(--text-lg) var(--font-mono); }
 .q { color: var(--color-link); letter-spacing: 1px; font-size: var(--text-sm); }

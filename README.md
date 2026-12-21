@@ -60,7 +60,7 @@ Sans JavaScript, les ateliers proposent d'écrire par e-mail.
 
 ## Ma semaine de repas
 
-`repas/` et `en/repas/` : un outil gratuit qui prépare le menu de la semaine (petit-déjeuner, déjeuner, dîner, collation) selon le foyer, le poids, les jours de sport, le régime, les goûts, ce qu'on a déjà et le budget, puis la liste de courses avec les produits de Lidl, Auchan, Naturalia et Picard comparés (prix vus en ligne en 2026 ou estimés). Tout est calculé dans le navigateur (`js/repas.js`, commun aux deux langues, `css/repas.css`) ; les réglages restent dans le stockage local du navigateur, avec un bouton « Tout effacer ». Sans JavaScript, la page l'explique. La photo reste dans le navigateur.
+`repas/` et `en/repas/` : un outil gratuit qui prépare le menu de la semaine (petit-déjeuner, déjeuner, dîner, collation) selon le foyer (portions normales par défaut, ou selon le poids et les jours de sport), les allergies, le régime, les goûts, ce qu'on a déjà, les magasins choisis et le budget, puis la liste de courses avec les produits de huit enseignes comparés (prix relevés en décembre 2026 pour Lidl, Auchan, Naturalia et Picard ; estimés pour Leclerc, Carrefour, Intermarché et Aldi d'après l'écart moyen entre enseignes, à revoir chaque trimestre). Après l'e-mail, la liste complète s'affiche sur la page, à cocher en magasin. Tout est calculé dans le navigateur (`js/repas.js`, commun aux deux langues, `css/repas.css`) ; les réglages restent dans le stockage local du navigateur, avec un bouton « Tout effacer ». Sans JavaScript, la page l'explique. La photo reste dans le navigateur.
 
 Dans les deux ateliers (`js/atelier-commun.js`) :
 

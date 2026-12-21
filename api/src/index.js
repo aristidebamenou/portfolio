@@ -188,7 +188,7 @@ async function claude(env, entree) {
 const SYMBOLES = { carre: 'initiale dans un carré', rond: 'initiale dans un cercle', mono: 'monogramme cerclé', point: 'nom et point final' };
 const hexes = (c) => Object.fromEntries(['fond', 'texte', 'accent'].filter((k) => HEX.test(c?.[k] || '')).map((k) => [k, c[k].toUpperCase()]));
 const REGIMES = ['all', 'nopork', 'halal', 'pesc', 'veg', 'vegan'];
-const MAGASINS = ['lidl', 'auchan', 'naturalia', 'picard', 'other'];
+const MAGASINS = ['leclerc', 'carrefour', 'intermarche', 'auchan', 'lidl', 'aldi', 'naturalia', 'picard', 'other'];
 const nb = (x, max) => { const n = Number(x); return Number.isFinite(n) ? Math.min(max, Math.max(0, Math.round(n * 100) / 100)) : 0; };
 function lireMaquette(atelier, m) {
   // « Ma semaine de repas » : seulement le résumé de la liste (foyer, budget, total, magasins), aucun nom
