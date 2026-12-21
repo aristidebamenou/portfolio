@@ -126,3 +126,56 @@ test('textes : chaque recette a ses étapes en français et en anglais, et un no
   for (const k of Object.keys(FR.T)) assert.ok(k in EN.T, `texte EN manquant : ${k}`);
   for (const k of Object.keys(EN.T)) assert.ok(k in FR.T, `texte FR manquant : ${k}`);
 });
+
+test('plats demandés : ils restent dans la semaine, même quand le budget oblige à changer des plats', () => {
+  for (const must of [['mafe', 'thie'], ['burg', 'pure']]) for (const g of GRAINES.slice(0, 20)) {
+    for (const id of must) assert.ok(D.RB[id], `plat inconnu : ${id}`);
+    const { S, M, plats } = semaine({ adults: 1, budget: 30, must }, g);
+    for (const id of must) if (!S.info.miss.includes(id)) assert.ok(plats.some(r => r.id === id), `graine ${g} : ${id} a disparu (${M.shop().pay})`);
+    assert.ok(S.info.miss.length === 0, `graine ${g} : ${S.info.miss} sans place dans une semaine complète`);
+  }
+});
+
+test('allergies et régimes : aucun repas voulu ne reste vide', () => {
+  for (const r of [{ allergy: ['gluten'] }, { diet: 'vegan' }, { allergy: ['lactose', 'egg'] }, { diet: 'vegan', allergy: ['gluten'] }, { oven: 0 }, { nosugar: 1 }, { quick: 1, quickd: 1 }])
+    for (const g of GRAINES.slice(0, 5)) {
+      const { S } = semaine({ adults: 2, budget: 90, ...r }, g);
+      S.plan.forEach((d, i) => { for (const k of ['b', 'l', 'd', 's']) assert.ok(d[k] && (d[k].r || d[k].left), `${JSON.stringify(r)} jour ${i} : ${k} vide`) });
+    }
+});
+
+test('porc : jamais proposé en halal ni « sans porc »', () => {
+  const porc = r => r.i.some(([id]) => D.I[id].fl.includes('pork'));
+  assert.ok(D.R.some(porc), 'aucune recette au porc : ce test ne vérifie rien');
+  for (const diet of ['halal', 'nopork']) for (const r of D.R.filter(porc))
+    assert.ok(!creerMoteur(D, remplir({}, { diet })).allowed(r), `${r.id} proposé en ${diet}`);
+});
+
+test('sans four : aucun plat au four, et les plats marqués le disent dans leurs étapes', () => {
+  for (const g of GRAINES.slice(0, 10)) for (const r of semaine({ oven: 0 }, g).plats) assert.ok(!r.four, `${r.id} demande un four`);
+  for (const r of D.R) if (/\bau four\b|\benfourne/i.test(ETAPES.fr[r.id].join(' ').replace(/ ou au four/g, ''))) assert.ok(r.four, `${r.id} se cuit au four mais n'est pas marqué`);
+});
+
+test('collation retirée : sa part va aux autres repas', () => {
+  const non = Array(7).fill(0), oui = Array(7).fill(1);
+  const { M } = semaine({ budget: 999, meals: { b: oui, l: oui, d: oui, s: non } });
+  let k = 0; for (const x of M.eatenSlots()) k += M.macros(x.r).k * M.yourFactor(x.r, x.k, x.di);
+  assert.ok(k / 7 > 1850 && k / 7 < 2150, `moyenne ${Math.round(k / 7)} kcal`);
+});
+
+test('cantine : les enfants ne sont pas comptés le midi en semaine', () => {
+  const M = creerMoteur(D, remplir({}, { adults: 1, kids: 2, canteen: 1 }));
+  assert.equal(M.others('l', 2), 0);
+  assert.ok(M.others('l', 6) > 0 && M.others('d', 2) > 0);
+});
+
+test('restes : ce qui reste des paquets sort de la liste suivante', () => {
+  for (const g of GRAINES.slice(0, 10)) {
+    const { S, M } = semaine({ adults: 1, budget: 999 }, g), avant = M.shop(), reste = M.restes();
+    assert.ok(Object.keys(reste).length, 'aucun reste après une semaine pour une personne');
+    for (const id in reste) assert.ok(reste[id] > 0 && !D.PERIME.includes(id), `${id} ne se garde pas`);
+    S.stock = reste;
+    const apres = M.shop();
+    assert.ok(apres.pay <= avant.pay + 1e-9, `graine ${g} : ${apres.pay} avec les restes, ${avant.pay} sans`);
+  }
+});

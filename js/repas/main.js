@@ -37,9 +37,14 @@ function demarrer([D, [, { creerMoteur }, { charger, sauver, effacer }, reglages
     inm: id => EN ? L.ing[id] : D.I[id].n,
     note: s => EN || !s ? s : (L.note[s] || s),
     unit: (u, n) => EN ? (n > 1 ? u[2] : u[1]) : UNIT_FR[u[1]][n > 1 ? 1 : 0],
-    STORES: { leclerc: 'Leclerc', carrefour: 'Carrefour', intermarche: 'Intermarché', auchan: 'Auchan', lidl: 'Lidl', aldi: 'Aldi', naturalia: 'Naturalia', picard: 'Picard', other: T.other },
+    STORES: { leclerc: 'Leclerc', carrefour: 'Carrefour', intermarche: 'Intermarché', u: 'Super U', auchan: 'Auchan', lidl: 'Lidl', aldi: 'Aldi', naturalia: 'Naturalia', picard: 'Picard', other: T.other },
     CATS: T.cats, CUIS: T.cuis, DAYS: T.days, SLOTS: T.slots, DIETS: T.diets, PMODES: T.pmodes,
     mois: mois('long'), moisCourt: mois('short'),
+    /* quantité écrite : les liquides en litres, le reste en grammes (arrondi au pas donné) */
+    qte: (id, g, pas) => {
+      const liq = ['milk', 'soymilk', 'coco', 'oil', 'olive'].includes(id), dec = n => String(n).replace('.', EN ? '.' : ',');
+      return g >= 1000 ? dec((g / 1000).toFixed(1)) + (liq ? ' L' : ' kg') : Math.max(pas, Math.round(g / pas) * pas) + (liq ? ' ml' : ' g');
+    },
     save: () => sauver(S),
     /* chargés seulement quand on en a besoin : les étapes à la première recette ouverte, l'image et l'e-mail au téléchargement */
     etapes: () => etapes ??= fetch(data('etapes-' + (EN ? 'en' : 'fr') + '.json')).then(x => { if (!x.ok) { etapes = null; throw new Error(x.status) } return x.json() }),
@@ -63,6 +68,8 @@ function demarrer([D, [, { creerMoteur }, { charger, sauver, effacer }, reglages
     C.save();
   }
   C.renderAll = v => { C.renderStep(); C.renderWeek(); C.renderList(); show(v || (S.plan ? S.view : 'setup')) };
+  /* après « Préparer ma semaine » : on arrive en haut de la semaine, pas au milieu */
+  C.haut = () => { $('v-' + S.view).focus({ preventScroll: true }); $('tabs').scrollIntoView({ block: 'start' }) };
   $('tabs').onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
     show(b.dataset.v);

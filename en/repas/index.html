@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My food week: meal plan and shopping list · Aristide B.</title>
-<meta name="description" content="Free tool: a week of meals that fits your habits and budget, and one shopping list with prices from eight chains compared.">
+<meta name="description" content="Free tool: a week of meals that fits your habits and budget, and one shopping list with prices from nine chains compared.">
 <link rel="canonical" href="https://aristidebamenou.github.io/portfolio/en/repas/">
 <link rel="alternate" hreflang="fr" href="https://aristidebamenou.github.io/portfolio/repas/">
 <link rel="alternate" hreflang="en" href="https://aristidebamenou.github.io/portfolio/en/repas/">
@@ -20,8 +20,8 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="preload" href="../../fonts/fraunces-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../css/tokens.css?v=2026-12-20b">
-<link rel="stylesheet" href="../../css/repas.css?v=2026-12-21f">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"My food week","description":"Free online tool: a week of meals that fits your habits and budget, and a shopping list with prices from eight chains compared.","url":"https://aristidebamenou.github.io/portfolio/en/repas/","inLanguage":"en","applicationCategory":"LifestyleApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Aristide B.","url":"https://aristidebamenou.github.io/portfolio/en/"}}</script>
+<link rel="stylesheet" href="../../css/repas.css?v=2026-12-22a">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"My food week","description":"Free online tool: a week of meals that fits your habits and budget, and a shopping list with prices from nine chains compared.","url":"https://aristidebamenou.github.io/portfolio/en/repas/","inLanguage":"en","applicationCategory":"LifestyleApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Aristide B.","url":"https://aristidebamenou.github.io/portfolio/en/"}}</script>
 </head>
 <body>
 <header class="site-header">
@@ -39,7 +39,7 @@
 <div>
 <p class="kicker">Free tool · shopping list</p>
 <h1>My food week</h1>
-<p class="lead">Your habits, your budget, what you already have: a week of meals and one shopping list, with prices from eight chains compared.</p>
+<p class="lead">Your habits, your budget, what you already have: a week of meals and one shopping list, with prices from nine chains compared.</p>
 </div>
 <nav class="tabs" id="tabs" aria-label="Views">
 <button type="button" data-v="setup" aria-pressed="true">Settings</button>
@@ -50,7 +50,7 @@
 <noscript><p>This tool plans your week in your browser with JavaScript, which seems to be turned off. Turn it on to make your meal plan and shopping list.</p></noscript>
 
 <div class="rp-app">
-<section id="v-setup" aria-label="Settings">
+<section id="v-setup" tabindex="-1" aria-label="Settings">
 <div class="card step">
 <div class="prog"><i id="progbar"></i></div>
 <div id="stepbox"></div>
@@ -58,20 +58,22 @@
 </div>
 </section>
 
-<section id="v-week" aria-label="Week" hidden>
+<section id="v-week" tabindex="-1" aria-label="Week" hidden>
 <div class="sum" id="sum"></div>
-<div class="tools"><button type="button" class="btn-ghost" id="regen">New ideas for the week</button><button type="button" class="btn-ghost" id="fitb">Fit my budget</button></div>
+<div class="tools"><button type="button" class="btn-ghost" id="regen">New ideas for the week</button><button type="button" class="btn-ghost" id="fitb">Fit my budget</button><button type="button" class="btn-ghost" id="nextw">Next week with my leftovers</button></div>
+<div id="infos" class="infos" role="status"></div>
 <div id="days" class="days"></div>
 </section>
 
-<section id="v-list" aria-label="Shopping list" hidden>
+<section id="v-list" tabindex="-1" aria-label="Shopping list" hidden>
 <div class="sum" id="lsum"></div>
 <div class="lhead">
 <div class="chips" id="lmode"><button type="button" class="chip" data-m="aisle" aria-pressed="true">By aisle</button><button type="button" class="chip" data-m="store" aria-pressed="false">By store</button></div>
 <div class="chips"><select id="pmode2" aria-label="How to choose products"></select></div>
 </div>
+<div id="hors" class="infos"></div>
 <div id="list"></div>
-<p class="note">Indicative prices, checked in <span id="releve">December 2026</span>. <span class="src">seen</span> means I found this price online (store sites, Lidl price sheets, panierprix.fr, promo catalogues). <span class="src">est.</span> means my estimate. Prices change with promos and stores, so check in store. Product names stay in French, as you will find them on the shelf. The quality score (1 to 5) is my rating: organic, MSC fish, French origin and simple ingredients score higher. Lidl and Naturalia prices are the same in every store; Auchan and Picard can vary. Leclerc, Carrefour, Intermarché and Aldi: estimated from the usual Auchan or Lidl product and the average price gap between chains.</p>
+<p class="note">Indicative prices, checked in <span id="releve">December 2026</span>. <span class="src">seen</span> means I found this price online (store sites, Lidl price sheets, panierprix.fr, promo catalogues). <span class="src">est.</span> means my estimate. Prices change with promos and stores, so check in store. Product names stay in French, as you will find them on the shelf. The quality score (1 to 5) is my rating: organic, MSC fish, French origin and simple ingredients score higher. Lidl and Naturalia prices are the same in every store; Auchan and Picard can vary. Leclerc, Carrefour, Intermarché, Super U and Aldi: estimated from the usual Auchan or Lidl product and the average price gap between chains.</p>
 </section>
 
 <div class="rp-local">
@@ -85,7 +87,7 @@
 
 <footer class="site-footer"><div class="container"><span>Aristide B. · Full-stack Developer · Paris</span><span class="mono">Free tool · no trackers, no cookies · settings kept in your browser · <a href="../confidentialite/#repas">Your data</a></span></div></footer>
 <script>window.ATELIER_EN={'../confidentialite/':'../en/confidentialite/','Vos coordonnées':'Your details','Votre e-mail':'Your email','Votre téléphone':'Your phone','(facultatif)':'(optional)',"Gardées 12 mois, puis effacées. Un e-mail suffit pour les faire effacer avant. Elles ne sont jamais transmises à l'IA.":'Kept for 12 months, then deleted. One email is enough to have them deleted sooner.','Vos données':'Your data','Continuer':'Continue','Annuler':'Cancel','Indiquez un e-mail valide.':'Enter a valid email.','Cochez la case pour que je puisse vous recontacter.':'Tick the box so I can contact you.','Vérifiez votre e-mail et votre téléphone.':'Check your email and phone.',"Trop d'essais depuis cette connexion aujourd'hui.":'Too many attempts from this connection today.','Le serveur ne répond pas. Réessayez dans un instant.':'The server is not answering. Try again in a moment.'};</script>
-<script src="../../js/repas-en.js?v=2026-12-21f"></script>
-<script type="module" src="../../js/repas/main.js?v=2026-12-21f"></script>
+<script src="../../js/repas-en.js?v=2026-12-22a"></script>
+<script type="module" src="../../js/repas/main.js?v=2026-12-22a"></script>
 </body>
 </html>

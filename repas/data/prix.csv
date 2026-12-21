@@ -187,3 +187,27 @@ peas,lidl,Petits pois,1000,1.99,3,,estime,2026-12
 peas,auchan,Petits pois,1000,2.19,3,,estime,2026-12
 peas,picard,Petits pois extra-fins,1000,3.95,4,,estime,2026-12
 whey,other,Whey isolate (Decathlon),900,29.99,4,,estime,2026-12
+ham,lidl,Jambon blanc 4 tranches,160,1.99,3,,estime,2026-12
+ham,auchan,Jambon blanc 4 tranches,160,2.09,3,,estime,2026-12
+ham,naturalia,Jambon blanc bio,120,4.29,4,Organic,estime,2026-12
+bacon,lidl,Lardons,200,1.79,3,,estime,2026-12
+bacon,auchan,Lardons,200,1.95,3,,estime,2026-12
+bacon,naturalia,Lardons bio,150,3.69,4,Organic,estime,2026-12
+sausage,lidl,Saucisses de Toulouse,500,4.49,3,,estime,2026-12
+sausage,auchan,Saucisses de Toulouse,500,4.99,3,,estime,2026-12
+sausage,naturalia,Saucisses bio,250,5.49,4,Organic,estime,2026-12
+stew,lidl,Bœuf à mijoter,1000,12.99,3,,estime,2026-12
+stew,auchan,Bœuf à mijoter,800,11.99,3,,estime,2026-12
+stew,naturalia,Bœuf à mijoter bio,500,13.49,4,Organic,estime,2026-12
+flour,lidl,Farine de blé,1000,0.75,3,,estime,2026-12
+flour,auchan,Farine de blé,1000,0.85,3,,estime,2026-12
+flour,naturalia,Farine de blé bio,1000,1.89,4,Organic,estime,2026-12
+quinoa,lidl,Quinoa,500,2.49,3,,estime,2026-12
+quinoa,auchan,Quinoa,400,2.69,3,,estime,2026-12
+quinoa,naturalia,Quinoa bio,500,4.49,4,Organic,estime,2026-12
+endive,lidl,Endives (1 kg),1000,1.99,3,,estime,2026-12
+endive,auchan,Endives (1 kg),1000,2.49,3,,estime,2026-12
+endive,naturalia,Endives bio,500,2.99,4,Organic,estime,2026-12
+gfbread,lidl,Pain sans gluten tranché,300,2.49,3,,estime,2026-12
+gfbread,auchan,Pain sans gluten tranché,300,2.99,3,,estime,2026-12
+gfbread,naturalia,Pain sans gluten bio,350,4.49,4,Organic,estime,2026-12
