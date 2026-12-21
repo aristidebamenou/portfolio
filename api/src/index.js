@@ -1,7 +1,7 @@
 // API de l'atelier « site une page » (Cloudflare Worker).
 // POST /contact : enregistre l'e-mail du visiteur (avec son accord) et rend un jeton de session.
 // POST /generer : propose les textes du site avec Claude, dans un cadre fixe, puis vérifie tout.
-// POST /demande : maquette envoyée ou image téléchargée (atelier site ou identité) ; prévient Aristide par e-mail.
+// POST /demande : maquette envoyée ou image téléchargée (atelier site ou identité), ou liste de courses téléchargée (repas) ; prévient Aristide par e-mail.
 // GET /admin : page privée « Mes contacts » (mot de passe ADMIN_MOT_DE_PASSE), export CSV, effacement.
 // Tâche planifiée : efface les contacts après 12 mois.
 // Aucun cookie. La photo du visiteur n'arrive jamais ici : seulement trois codes couleur.
@@ -187,7 +187,16 @@ async function claude(env, entree) {
 // depuis l'atelier site ou l'atelier identité. La maquette est gardée en JSON, sans photo.
 const SYMBOLES = { carre: 'initiale dans un carré', rond: 'initiale dans un cercle', mono: 'monogramme cerclé', point: 'nom et point final' };
 const hexes = (c) => Object.fromEntries(['fond', 'texte', 'accent'].filter((k) => HEX.test(c?.[k] || '')).map((k) => [k, c[k].toUpperCase()]));
+const REGIMES = ['all', 'nopork', 'halal', 'pesc', 'veg', 'vegan'];
+const MAGASINS = ['lidl', 'auchan', 'naturalia', 'picard', 'other'];
+const nb = (x, max) => { const n = Number(x); return Number.isFinite(n) ? Math.min(max, Math.max(0, Math.round(n * 100) / 100)) : 0; };
 function lireMaquette(atelier, m) {
+  // « Ma semaine de repas » : seulement le résumé de la liste (foyer, budget, total, magasins), aucun nom
+  if (atelier === 'repas') {
+    return { langue: m.langue === 'en' ? 'en' : 'fr', adultes: nb(m.adultes, 8), enfants: nb(m.enfants, 8), budget: nb(m.budget, 1000), total: nb(m.total, 5000),
+      articles: nb(m.articles, 200), regime: REGIMES.includes(m.regime) ? m.regime : 'all',
+      magasins: Object.fromEntries(MAGASINS.filter((k) => m.magasins?.[k] != null).map((k) => [k, nb(m.magasins[k], 5000)])) };
+  }
   if (atelier === 'identite') {
     return { langue: m.langue === 'en' ? 'en' : 'fr', nom: clean(m.nom, 30), metier: clean(m.metier, 40), phrase: clean(m.phrase, 60), duo: DUOS[m.duo] ? m.duo : 'chaleureux',
       symbole: SYMBOLES[m.symbole] ? m.symbole : 'carre', couleurs: hexes(m.couleurs) };
@@ -202,7 +211,7 @@ function lireMaquette(atelier, m) {
 async function demande(req, env, body, ctx) {
   const c = await session(env, body.jeton);
   if (!c) return reply(req, env, { erreur: 'session' }, 401);
-  const atelier = body.atelier === 'identite' ? 'identite' : 'site';
+  const atelier = ['identite', 'repas'].includes(body.atelier) ? body.atelier : 'site';
   const motif = body.motif === 'telechargement' ? 'telechargement' : 'demande';
   const maquette = lireMaquette(atelier, body.maquette || {});
   const deja = await env.DB.prepare('SELECT COUNT(*) AS n, SUM(motif = ?) AS m FROM demandes WHERE contact_id = ? AND cree_le > ?').bind(motif, c.id, now() - 86400).first();
@@ -220,6 +229,10 @@ async function demande(req, env, body, ctx) {
 }
 
 function resume(atelier, m) {
+  if (atelier === 'repas') {
+    return [`Foyer : ${m.adultes} adulte(s), ${m.enfants} enfant(s)`, `Régime : ${m.regime}`, `Budget : ${m.budget} €, liste à ${m.total} € (${m.articles} articles)`,
+      `Magasins : ${Object.entries(m.magasins || {}).map(([k, v]) => `${k} ${v} €`).join(', ') || 'aucun'}`];
+  }
   const couleurs = `fond ${m.couleurs?.fond || '?'}, texte ${m.couleurs?.texte || '?'}, accent ${m.couleurs?.accent || '?'}`;
   if (atelier === 'identite') {
     return [`Métier : ${m.metier || 'non précisé'}`, `Phrase : ${m.phrase || 'aucune'}`, `Symbole : ${SYMBOLES[m.symbole]}`, `Polices : ${DUOS[m.duo]}`, `Couleurs : ${couleurs}`];
@@ -233,9 +246,12 @@ function resume(atelier, m) {
 async function prevenir(env, email, telephone, atelier, motif, m) {
   if (!env.RESEND_API_KEY || !env.EMAIL_ARISTIDE) { console.log('demande enregistrée, e-mail non configuré'); return; }
   const quoi = atelier === 'identite' ? 'son identité visuelle' : 'son site';
-  const sujet = motif === 'demande' ? `Atelier : ${m.nom} veut peaufiner ${quoi}` : `Atelier : ${m.nom} a téléchargé ${atelier === 'identite' ? 'sa planche' : 'sa maquette'}`;
+  const repas = atelier === 'repas';
+  const sujet = repas ? 'Ma semaine de repas : une liste de courses téléchargée'
+    : motif === 'demande' ? `Atelier : ${m.nom} veut peaufiner ${quoi}` : `Atelier : ${m.nom} a téléchargé ${atelier === 'identite' ? 'sa planche' : 'sa maquette'}`;
   const lignes = [
-    motif === 'demande' ? `${m.nom} vous envoie ${quoi} et veut en parler.` : `${m.nom} a testé l'atelier ${atelier === 'identite' ? 'identité' : 'site'} et téléchargé son image.`, '',
+    repas ? 'Un visiteur a préparé sa semaine et téléchargé sa liste de courses.'
+      : motif === 'demande' ? `${m.nom} vous envoie ${quoi} et veut en parler.` : `${m.nom} a testé l'atelier ${atelier === 'identite' ? 'identité' : 'site'} et téléchargé son image.`, '',
     `E-mail : ${email}`, `Téléphone : ${telephone || 'non donné'}`, '', ...resume(atelier, m), '',
     'Tous vos contacts : ajoutez /admin à l\'adresse de l\'API.', 'Répondez simplement à cet e-mail pour écrire au visiteur.'
   ];
@@ -298,7 +314,7 @@ async function admin(req, env, url) {
   const pl = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
   const cartes = rows.map((r) => `<li>
 <p class="t"><a href="mailto:${esc(r.email)}">${esc(r.email)}</a>${r.telephone ? ` · <a href="tel:${esc(r.telephone.replace(/[^0-9+]/g, ''))}">${esc(r.telephone)}</a>` : ''}</p>
-<p>${r.m.nom ? `<b>${esc(r.m.nom)}</b>${r.m.metier ? `, ${esc(r.m.metier)}` : ''} · ` : ''}${r.atelier === 'identite' ? 'Atelier identité' : r.atelier ? 'Atelier site' : 'Propositions IA seulement'} <span class="c">${pastilles(r.m.couleurs)}</span></p>
+<p>${r.m.nom ? `<b>${esc(r.m.nom)}</b>${r.m.metier ? `, ${esc(r.m.metier)}` : ''} · ` : ''}${r.atelier === 'repas' ? `Ma semaine de repas · liste à ${esc(r.m.total)} €` : r.atelier === 'identite' ? 'Atelier identité' : r.atelier ? 'Atelier site' : 'Propositions IA seulement'} <span class="c">${pastilles(r.m.couleurs)}</span></p>
 <p class="m">${r.demandes ? `<b class="d">${pl(r.demandes, 'demande')}</b> · ` : ''}${pl(r.telechargements, 'téléchargement')} · ${pl(r.ia, 'proposition')} IA · dernier passage ${esc(date(r.maj_le))}</p>
 <form method="post" action="/admin/effacer" onsubmit="return confirm('Effacer ce contact et ses maquettes ?')"><input type="hidden" name="id" value="${r.id}"><button>Effacer</button></form>
 </li>`).join('');

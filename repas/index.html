@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr" data-api="https://atelier-api.aristide-bamenou.workers.dev" data-accord="J'accepte qu'Aristide B. me recontacte par e-mail au sujet de cet outil.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ma semaine de repas : menu et liste de courses · Aristide B.</title>
+<meta name="description" content="Outil gratuit : vos repas de la semaine selon vos habitudes et votre budget, et la liste de courses avec les prix Lidl, Auchan, Naturalia et Picard comparés.">
+<link rel="canonical" href="https://aristidebamenou.github.io/portfolio/repas/">
+<link rel="alternate" hreflang="fr" href="https://aristidebamenou.github.io/portfolio/repas/">
+<link rel="alternate" hreflang="en" href="https://aristidebamenou.github.io/portfolio/en/repas/">
+<link rel="alternate" hreflang="x-default" href="https://aristidebamenou.github.io/portfolio/repas/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aristidebamenou.github.io/portfolio/repas/">
+<meta property="og:title" content="Ma semaine de repas · Aristide B.">
+<meta property="og:description" content="Vos habitudes, votre budget, ce que vous avez déjà : le menu de la semaine et une seule liste de courses, prix comparés.">
+<meta property="og:image" content="https://aristidebamenou.github.io/portfolio/og-image.png?v=4">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/fraunces-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/tokens.css?v=2026-12-20b">
+<link rel="stylesheet" href="../css/repas.css?v=2026-12-21b">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Ma semaine de repas","description":"Outil gratuit en ligne : menu de la semaine selon vos habitudes et votre budget, liste de courses avec les prix Lidl, Auchan, Naturalia et Picard comparés.","url":"https://aristidebamenou.github.io/portfolio/repas/","inLanguage":"fr","applicationCategory":"LifestyleApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Aristide B.","url":"https://aristidebamenou.github.io/portfolio/"}}</script>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../" aria-label="Aristide B., retour à l'accueil">Aristide B<i>.</i></a>
+<nav class="anchors" aria-label="Sections">
+<a href="../#besoin">Offres</a>
+<a href="../#realisations">Réalisations</a>
+<a href="../#cv">Vous recrutez</a>
+</nav>
+<a class="lang" href="../en/repas/" hreflang="en" lang="en" aria-label="English version">EN</a>
+<a class="btn-ghost" href="../#contact">Contact</a>
+</header>
+<main class="repas">
+<section class="rp-intro">
+<div>
+<p class="kicker">Outil gratuit · liste de courses</p>
+<h1>Ma semaine de repas</h1>
+<p class="lead">Vos habitudes, votre budget, ce que vous avez déjà : le menu de la semaine et une seule liste de courses, avec les prix Lidl, Auchan, Naturalia et Picard comparés.</p>
+</div>
+<nav class="tabs" id="tabs" aria-label="Vues">
+<button type="button" data-v="setup" aria-pressed="true">Réglages</button>
+<button type="button" data-v="week" aria-pressed="false">Semaine</button>
+<button type="button" data-v="list" aria-pressed="false">Liste de courses</button>
+</nav>
+</section>
+<noscript><p>Cet outil calcule votre semaine dans votre navigateur, avec JavaScript, qui semble désactivé. Activez-le pour préparer votre menu et votre liste de courses.</p></noscript>
+
+<div class="rp-app">
+<section id="v-setup" aria-label="Réglages">
+<div class="card step">
+<div class="prog"><i id="progbar"></i></div>
+<div id="stepbox"></div>
+<div class="nav"><button type="button" class="btn-ghost" id="back">Retour</button><button type="button" class="btn" id="next">Suivant</button></div>
+</div>
+</section>
+
+<section id="v-week" aria-label="Semaine" hidden>
+<div class="sum" id="sum"></div>
+<div class="tools"><button type="button" class="btn-ghost" id="regen">Nouvelles idées pour la semaine</button><button type="button" class="btn-ghost" id="fitb">Tenir mon budget</button></div>
+<div id="days" class="days"></div>
+</section>
+
+<section id="v-list" aria-label="Liste de courses" hidden>
+<div class="sum" id="lsum"></div>
+<div class="lhead">
+<div class="chips" id="lmode"><button type="button" class="chip" data-m="aisle" aria-pressed="true">Par rayon</button><button type="button" class="chip" data-m="store" aria-pressed="false">Par magasin</button></div>
+<div class="chips"><select id="pmode2" aria-label="Comment choisir les produits"></select></div>
+</div>
+<div id="list"></div>
+<p class="note">Prix : <span class="src">vu</span> veut dire que j'ai trouvé ce prix en ligne en 2026 (sites des magasins, fiches prix Lidl, panierprix.fr, catalogues promo). <span class="src">estim.</span> veut dire que c'est mon estimation. Les prix changent avec les promos et les magasins : vérifiez sur place. La note de qualité (1 à 5) est la mienne : bio, poisson MSC, origine France et ingrédients simples notent plus haut. Les prix Lidl et Naturalia sont les mêmes dans tous les magasins ; Auchan et Picard peuvent varier.</p>
+</section>
+
+<div class="rp-local">
+<p>Vos réglages restent dans ce navigateur : rien n'est envoyé, aucun compte. Seul votre e-mail est demandé pour télécharger la liste.</p>
+<button type="button" id="reset">Tout effacer</button><span id="reset-status" role="status"></span>
+</div>
+</div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="hd"><h2 id="dt"></h2><div id="ds" class="ds"></div></div><div class="bd" id="db"></div><div class="ft"><button type="button" class="btn-ghost" id="dclose">Fermer</button></div></dialog>
+
+<footer class="site-footer"><div class="container"><span>Aristide B. · Développeur Fullstack · Paris</span><span class="mono">Outil gratuit · aucun traceur ni cookie · réglages gardés dans votre navigateur · <a href="../confidentialite/#repas">Vos données</a></span></div></footer>
+<script src="../js/contact.js?v=2026-12-21a"></script>
+<script src="../js/repas.js?v=2026-12-21b"></script>
+</body>
+</html>
