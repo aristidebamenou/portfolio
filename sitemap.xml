@@ -35,4 +35,10 @@
   <url><loc>https://aristidebamenou.github.io/portfolio/services/site-vitrine/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://aristidebamenou.github.io/portfolio/services/suivi-mensuel/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://aristidebamenou.github.io/portfolio/services/visibilite-locale/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://aristidebamenou.github.io/portfolio/repas/</loc><lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aristidebamenou.github.io/portfolio/repas/"/><xhtml:link rel="alternate" hreflang="en" href="https://aristidebamenou.github.io/portfolio/en/repas/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://aristidebamenou.github.io/portfolio/repas/"/>
+  </url>
+  <url><loc>https://aristidebamenou.github.io/portfolio/en/repas/</loc><lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aristidebamenou.github.io/portfolio/repas/"/><xhtml:link rel="alternate" hreflang="en" href="https://aristidebamenou.github.io/portfolio/en/repas/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://aristidebamenou.github.io/portfolio/repas/"/>
+  </url>
 </urlset>

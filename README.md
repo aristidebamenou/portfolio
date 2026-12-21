@@ -56,7 +56,11 @@ Puis ouvrir http://localhost:8000. Les stories ne s'affichent que sous 640 px de
 
 `atelier/identite/` (identité visuelle) : nom, couleurs, duo de polices et symbole (initiale, pastille, monogramme, point final) ; la planche d'identité (couleurs, polices, carte de visite, publication, photo de profil) se télécharge en PNG. Le bouton « Continuer avec mon site d'une page » passe les choix à `atelier/` par l'adresse (`?nom=&metier=&fond=&texte=&accent=&duo=`). Les pages d'offre Site vitrine et Identité visuelle ouvrent les ateliers par un petit formulaire (GET), qui marche aussi sans JavaScript.
 
-Sans JavaScript, les ateliers proposent d'écrire par e-mail. La photo reste dans le navigateur.
+Sans JavaScript, les ateliers proposent d'écrire par e-mail.
+
+## Ma semaine de repas
+
+`repas/` et `en/repas/` : un outil gratuit qui prépare le menu de la semaine (petit-déjeuner, déjeuner, dîner, collation) selon le foyer, le poids, les jours de sport, le régime, les goûts, ce qu'on a déjà et le budget, puis la liste de courses avec les produits de Lidl, Auchan, Naturalia et Picard comparés (prix vus en ligne en 2026 ou estimés). Tout est calculé dans le navigateur (`js/repas.js`, commun aux deux langues, `css/repas.css`) ; les réglages restent dans le stockage local du navigateur, avec un bouton « Tout effacer ». Sans JavaScript, la page l'explique. La photo reste dans le navigateur.
 
 Dans les deux ateliers (`js/atelier-commun.js`) :
 
