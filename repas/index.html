@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../fonts/fraunces-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/tokens.css?v=2026-12-20b">
-<link rel="stylesheet" href="../css/repas.css?v=2026-12-21c">
+<link rel="stylesheet" href="../css/repas.css?v=2026-12-21e">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Ma semaine de repas","description":"Outil gratuit en ligne : menu de la semaine selon vos habitudes et votre budget, liste de courses avec les prix de huit enseignes comparés.","url":"https://aristidebamenou.github.io/portfolio/repas/","inLanguage":"fr","applicationCategory":"LifestyleApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Aristide B.","url":"https://aristidebamenou.github.io/portfolio/"}}</script>
 </head>
 <body>
@@ -71,7 +71,7 @@
 <div class="chips"><select id="pmode2" aria-label="Comment choisir les produits"></select></div>
 </div>
 <div id="list"></div>
-<p class="note">Prix indicatifs, relevés en décembre 2026. <span class="src">vu</span> veut dire que j'ai trouvé ce prix en ligne (sites des magasins, fiches prix Lidl, panierprix.fr, catalogues promo). <span class="src">estim.</span> veut dire que c'est mon estimation. Les prix changent avec les promos et les magasins : vérifiez sur place. La note de qualité (1 à 5) est la mienne : bio, poisson MSC, origine France et ingrédients simples notent plus haut. Les prix Lidl et Naturalia sont les mêmes dans tous les magasins ; Auchan et Picard peuvent varier. Leclerc, Carrefour, Intermarché et Aldi : prix estimés d'après le produit courant Auchan ou Lidl et l'écart moyen de prix entre enseignes.</p>
+<p class="note">Prix indicatifs, relevés en <span id="releve">décembre 2026</span>. <span class="src">vu</span> veut dire que j'ai trouvé ce prix en ligne (sites des magasins, fiches prix Lidl, panierprix.fr, catalogues promo). <span class="src">estim.</span> veut dire que c'est mon estimation. Les prix changent avec les promos et les magasins : vérifiez sur place. La note de qualité (1 à 5) est la mienne : bio, poisson MSC, origine France et ingrédients simples notent plus haut. Les prix Lidl et Naturalia sont les mêmes dans tous les magasins ; Auchan et Picard peuvent varier. Leclerc, Carrefour, Intermarché et Aldi : prix estimés d'après le produit courant Auchan ou Lidl et l'écart moyen de prix entre enseignes.</p>
 </section>
 
 <div class="rp-local">
@@ -84,8 +84,7 @@
 <dialog id="dlg" aria-labelledby="dt"><div class="hd"><h2 id="dt"></h2><div id="ds" class="ds"></div></div><div class="bd" id="db"></div><div class="ft"><button type="button" class="btn-ghost" id="dclose">Fermer</button></div></dialog>
 
 <footer class="site-footer"><div class="container"><span>Aristide B. · Développeur Fullstack · Paris</span><span class="mono">Outil gratuit · aucun traceur ni cookie · réglages gardés dans votre navigateur · <a href="../confidentialite/#repas">Vos données</a></span></div></footer>
-<script src="../js/contact.js?v=2026-12-21a"></script>
-<script src="../js/repas-fr.js?v=2026-12-21d"></script>
-<script src="../js/repas.js?v=2026-12-21d"></script>
+<script src="../js/repas-fr.js?v=2026-12-21e"></script>
+<script type="module" src="../js/repas/main.js?v=2026-12-21e"></script>
 </body>
 </html>
