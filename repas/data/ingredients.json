@@ -63,5 +63,13 @@
 "tomato":{"nom":"Tomates","rayon":"veg","pour100g":{"kcal":18,"proteines":0.9,"glucides":3,"lipides":0.2},"marqueurs":[]},
 "lettuce":{"nom":"Salade verte","rayon":"veg","pour100g":{"kcal":15,"proteines":1.3,"glucides":1.5,"lipides":0.2},"marqueurs":[]},
 "peas":{"nom":"Petits pois surgelés","rayon":"frozen","pour100g":{"kcal":80,"proteines":5.5,"glucides":10,"lipides":0.4},"marqueurs":[]},
-"whey":{"nom":"Whey protéine","rayon":"dry","pour100g":{"kcal":380,"proteines":80,"glucides":6,"lipides":5},"marqueurs":["dairy"]}
+"whey":{"nom":"Whey protéine","rayon":"dry","pour100g":{"kcal":380,"proteines":80,"glucides":6,"lipides":5},"marqueurs":["dairy"]},
+"ham":{"nom":"Jambon blanc","rayon":"meat","pour100g":{"kcal":115,"proteines":20,"glucides":1,"lipides":4},"marqueurs":["meat","pork"]},
+"bacon":{"nom":"Lardons","rayon":"meat","pour100g":{"kcal":280,"proteines":16,"glucides":1,"lipides":24},"marqueurs":["meat","pork"]},
+"sausage":{"nom":"Saucisses de Toulouse","rayon":"meat","pour100g":{"kcal":270,"proteines":15,"glucides":1,"lipides":23},"marqueurs":["meat","pork"]},
+"stew":{"nom":"Bœuf à mijoter","rayon":"meat","pour100g":{"kcal":150,"proteines":21,"glucides":0,"lipides":7},"marqueurs":["meat"]},
+"flour":{"nom":"Farine de blé","rayon":"dry","pour100g":{"kcal":345,"proteines":10,"glucides":72,"lipides":1},"marqueurs":[]},
+"quinoa":{"nom":"Quinoa","rayon":"dry","pour100g":{"kcal":360,"proteines":14,"glucides":60,"lipides":6},"marqueurs":[]},
+"endive":{"nom":"Endives","rayon":"veg","pour100g":{"kcal":17,"proteines":1,"glucides":2.4,"lipides":0.2},"marqueurs":[]},
+"gfbread":{"nom":"Pain sans gluten","rayon":"dry","pour100g":{"kcal":240,"proteines":4,"glucides":44,"lipides":5},"marqueurs":["egg"]}
 }

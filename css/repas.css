@@ -55,6 +55,17 @@ button { cursor: pointer; }
 .lab { display: block; font-weight: 600; margin: var(--space-4) 0 var(--space-2); }
 .hint { font-size: var(--text-sm); line-height: 20px; color: var(--color-muted); margin: var(--space-2) 0 0; }
 .scroll { overflow-x: auto; }
+/* la page ne saute pas quand une vue en remplace une autre ; l'en-tête collé ne cache pas les titres */
+html { overflow-anchor: none; }
+#tabs, #stepbox { scroll-margin-top: var(--space-4); }
+[id^="v-"]:focus { outline: none; }
+.lock .chips { margin-top: var(--space-3); }
+.chips.pre { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: var(--space-4); }
+.pre .chip { padding-inline: var(--space-2); font-size: var(--text-sm); }
+.infos { display: grid; gap: var(--space-2); margin-bottom: var(--space-5); max-width: 760px; }
+.infos:empty { display: none; }
+.infos p { margin: 0; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-card); font-size: var(--text-md); }
+.infos button { border: 0; background: none; padding: 0; min-height: 32px; color: var(--color-link); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .chip { border: 1px solid var(--color-line); background: var(--color-card); border-radius: var(--radius-pill); padding: var(--space-2) var(--space-4); min-height: 44px; font-weight: 500; font-size: var(--text-md); line-height: 24px; transition: transform .1s ease-out; }
 .chip[aria-pressed=true] { background: var(--color-text); border-color: var(--color-text); color: var(--color-bg); }
@@ -104,7 +115,8 @@ input[type=range] { width: 100%; accent-color: var(--color-link); min-height: 44
 .sum .chips { margin-top: var(--space-2); }
 .sum .chips b { font: 500 var(--text-md) var(--font-mono); }
 .sum small { color: var(--color-panel-muted); font-size: var(--text-sm); line-height: 20px; display: block; }
-.sum strong { display: block; font: 500 var(--text-2xl)/36px var(--font-mono); font-variant-numeric: tabular-nums; margin: var(--space-1) 0; }
+.sum strong { display: block; font: 500 var(--text-2xl)/36px var(--font-mono); font-variant-numeric: tabular-nums; margin: var(--space-1) 0; white-space: nowrap; }
+#lsum { grid-template-columns: 1fr 1fr; }
 .sum .st { background: none; border-color: var(--color-panel-line); color: var(--color-panel-text); }
 .bar { height: 8px; border-radius: var(--radius-pill); background: var(--color-panel-line); overflow: hidden; margin: var(--space-2) 0 var(--space-1); }
 .bar i { display: block; height: 100%; background: var(--green-300); }
@@ -127,7 +139,7 @@ input[type=range] { width: 100%; accent-color: var(--color-link); min-height: 44
 .lhead { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: space-between; margin-bottom: var(--space-4); }
 .grp { max-width: 760px; }
 .grp h3 { font-size: var(--text-xl); margin: var(--space-6) 0 var(--space-3); display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); }
-.grp h3 small { font: 500 var(--text-md) var(--font-mono); color: var(--color-muted); }
+.grp h3 small { flex: none; font: 500 var(--text-md) var(--font-mono); color: var(--color-muted); }
 .it { border: 1px solid var(--color-line); border-radius: var(--radius-sm); margin-bottom: var(--space-2); background: var(--color-card); }
 .it .top { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); }
 .it input[type=checkbox] { width: 24px; height: 24px; accent-color: var(--color-link); flex: none; }
@@ -203,6 +215,8 @@ dialog .ft .btn-ghost { width: 100%; }
 .rp-local button { border: 0; background: none; padding: 0; min-height: 44px; color: var(--color-link); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 639px) {
+  .sum > div { padding: var(--space-3); }
+  .sum strong { font-size: clamp(20px, 6.4vw, var(--text-2xl)); }
   .card { padding: var(--space-4); }
   .tabs { flex-wrap: nowrap; gap: var(--space-1); }
   .tabs button { padding: var(--space-2) var(--space-3); font-size: var(--text-sm); }
@@ -213,7 +227,9 @@ dialog .ft .btn-ghost { width: 100%; }
 @media (min-width: 640px) {
   .grid7 { grid-template-columns: 7em repeat(7, minmax(36px, 1fr)); }
   .grid7 b { font-size: var(--text-sm); }
+  #tabs, #stepbox { scroll-margin-top: 96px; }
   .site-header { position: sticky; top: 0; z-index: 3; padding-inline: max(var(--space-6), calc((100% - var(--max-width)) / 2)); }
+  .chips.pre { display: flex; }
   .anchors { display: flex; gap: var(--space-2); }
   .repas { padding-inline: var(--space-6); }
   .site-footer { padding-inline: var(--space-6); }
@@ -224,6 +240,7 @@ dialog .ft .btn-ghost { width: 100%; }
   h1 { font-size: var(--text-4xl); }
   .step h2 { font-size: var(--text-2xl); }
   .days { grid-template-columns: 1fr 1fr; gap: var(--space-5); }
+  .sum { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
   .sum strong { font-size: var(--text-3xl); line-height: 44px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -231,3 +248,17 @@ dialog .ft .btn-ghost { width: 100%; }
   ::view-transition-group(root) { animation-duration: .2s; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Imprimer la liste : les articles seulement, en deux colonnes */
+@media print {
+  :root { color-scheme: light; }
+  body { background: none; }
+  .site-header, .site-footer, .kicker, .lead, .tabs, .tools, .lhead, .lock, .cmp, .cmpb, .note, .gotn, .q, .rp-local, #lsum .bar { display: none !important; }
+  .repas, .rp-intro { padding: 0; margin: 0; border: 0; }
+  .sum > div { background: none; color: inherit; padding: 0; }
+  .sum small, .sum .st { color: inherit; }
+  .grp { max-width: none; columns: 2; }
+  .grp h3 { column-span: all; break-after: avoid; margin: var(--space-4) 0 var(--space-2); }
+  .it { break-inside: avoid; border: 0; background: none; margin: 0; }
+  .it .top { padding: 4px 0; }
+}
