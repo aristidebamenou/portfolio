@@ -405,7 +405,7 @@ function renderWeek(){
       const sl=d[sk];
       if(!S.meals[sk][di]||!sl||!sl.r)return`<div class="meal off"><span class="t">${SLOTS[sk]}</span><span class="n"><small>${T.out}</small></span></div>`;
       const r=RB[sl.r];const f=yourFactor(r,sk,di);const m=macros(r);k+=m.k*f;p+=m.p*f;
-      return`<div class="meal"><span class="t">${SLOTS[sk]}</span><button type="button" class="n" data-o="${di},${sk}"><b>${esc(rn(r))}${r.g?`<span class="tag">${T.gourmand}</span>`:''}${sl.left?`<span class="tag">${T.leftT}</span>`:''}</b><small>${Math.round(m.k*f)} kcal · ${Math.round(m.p*f)} ${T.protein} · ${sl.left?T.reheat:r.min} min</small></button><button type="button" class="ic" data-s="${di},${sk}" aria-label="${T.swap}" title="${T.swap}">↻</button></div>`}).join('');
+      return`<div class="meal"><span class="t">${SLOTS[sk]}</span><button type="button" class="n" data-o="${di},${sk}"><b>${esc(rn(r))}${r.g?`<span class="tag">${T.gourmand}</span>`:''}${sl.left?`<span class="tag">${T.leftT}</span>`:''}</b><small>${Math.round(m.k*f)} kcal · ${Math.round(m.p*f)} ${T.protein} · ${sl.left?T.reheat:r.min} min</small></button><button type="button" class="ic" data-s="${di},${sk}" aria-label="${T.swap}" title="${T.swap}">↻</button></div>`}).join('');
     const t=target(di);pk+=p;
     const tr=S.train.includes(di);
     return`<div class="day"><h3><span>${DAYS[di]} ${tr?`<span class="tag">${T.training}</span>`:''}</span><small>${T.you} ${Math.round(k)} / ${t.k} kcal · ${Math.round(p)} / ${t.p} g</small></h3>${rows}</div>`}).join('');
