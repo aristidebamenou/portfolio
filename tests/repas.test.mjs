@@ -5,14 +5,15 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import { construire, parseCSV, MAGASINS } from '../js/repas/donnees.js';
+import { construire, parseCSV, MAGASINS, NIVEAU } from '../js/repas/donnees.js';
 import { creerMoteur } from '../js/repas/moteur.js';
 import { remplir } from '../js/repas/etat.js';
 
 const lire = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
-const D = construire(JSON.parse(lire('repas/data/ingredients.json')), lire('repas/data/prix.csv'), JSON.parse(lire('repas/data/recettes.json')));
+const D = construire(JSON.parse(lire('repas/data/ingredients.json')), lire('repas/data/prix.csv'), JSON.parse(lire('repas/data/recettes.json')), lire('repas/data/prix-releves.csv'));
 const langue = f => { const ctx = { window: {} }; vm.runInNewContext(lire(f), ctx); return ctx.window.REPAS_L };
 const FR = langue('js/repas-fr.js'), EN = langue('js/repas-en.js');
+const NOMS = JSON.parse(lire('repas/data/noms-en.json'));
 const ETAPES = { fr: JSON.parse(lire('repas/data/etapes-fr.json')), en: JSON.parse(lire('repas/data/etapes-en.json')) };
 
 /* une semaine pour un foyer donné ; Math.random rejoué pour que chaque essai se reproduise */
@@ -120,15 +121,15 @@ test('textes : chaque recette a ses étapes en français et en anglais, et un no
   for (const r of D.R) {
     assert.ok(ETAPES.fr[r.id]?.length, `étapes FR manquantes : ${r.id}`);
     assert.ok(ETAPES.en[r.id]?.length, `étapes EN manquantes : ${r.id}`);
-    assert.ok(EN.rec[r.id], `nom EN manquant : ${r.id}`);
+    assert.ok(NOMS.rec[r.id], `nom EN manquant : ${r.id}`);
   }
-  for (const id in D.I) assert.ok(EN.ing[id], `ingrédient EN manquant : ${id}`);
+  for (const id in D.I) assert.ok(NOMS.ing[id], `ingrédient EN manquant : ${id}`);
   for (const k of Object.keys(FR.T)) assert.ok(k in EN.T, `texte EN manquant : ${k}`);
   for (const k of Object.keys(EN.T)) assert.ok(k in FR.T, `texte FR manquant : ${k}`);
 });
 
 test('plats demandés : ils restent dans la semaine, même quand le budget oblige à changer des plats', () => {
-  for (const must of [['mafe', 'thie'], ['burg', 'pure']]) for (const g of GRAINES.slice(0, 20)) {
+  for (const must of [['gnoc', 'fmig'], ['burg', 'pure']]) for (const g of GRAINES.slice(0, 20)) {
     for (const id of must) assert.ok(D.RB[id], `plat inconnu : ${id}`);
     const { S, M, plats } = semaine({ adults: 1, budget: 30, must }, g);
     for (const id of must) if (!S.info.miss.includes(id)) assert.ok(plats.some(r => r.id === id), `graine ${g} : ${id} a disparu (${M.shop().pay})`);
@@ -137,7 +138,7 @@ test('plats demandés : ils restent dans la semaine, même quand le budget oblig
 });
 
 test('allergies et régimes : aucun repas voulu ne reste vide', () => {
-  for (const r of [{ allergy: ['gluten'] }, { diet: 'vegan' }, { allergy: ['lactose', 'egg'] }, { diet: 'vegan', allergy: ['gluten'] }, { oven: 0 }, { nosugar: 1 }, { quick: 1, quickd: 1 }])
+  for (const r of [{ allergy: ['gluten'] }, { diet: 'vegan' }, { allergy: ['lactose', 'egg'] }, { diet: 'vegan', allergy: ['gluten'] }, { ap: [] }, { ap: ['micro'] }, { ap: ['plaques'] }, { ap: ['airfryer', 'micro'] }, { nosugar: 1 }, { quick: 1, quickd: 1 }])
     for (const g of GRAINES.slice(0, 5)) {
       const { S } = semaine({ adults: 2, budget: 90, ...r }, g);
       S.plan.forEach((d, i) => { for (const k of ['b', 'l', 'd', 's']) assert.ok(d[k] && (d[k].r || d[k].left), `${JSON.stringify(r)} jour ${i} : ${k} vide`) });
@@ -151,9 +152,62 @@ test('porc : jamais proposé en halal ni « sans porc »', () => {
     assert.ok(!creerMoteur(D, remplir({}, { diet })).allowed(r), `${r.id} proposé en ${diet}`);
 });
 
-test('sans four : aucun plat au four, et les plats marqués le disent dans leurs étapes', () => {
-  for (const g of GRAINES.slice(0, 10)) for (const r of semaine({ oven: 0 }, g).plats) assert.ok(!r.four, `${r.id} demande un four`);
-  for (const r of D.R) if (/\bau four\b|\benfourne/i.test(ETAPES.fr[r.id].join(' ').replace(/ ou au four/g, ''))) assert.ok(r.four, `${r.id} se cuit au four mais n'est pas marqué`);
+const APPAREILS = Object.keys(FR.T.aps);
+test('appareils : une recette ne demande que des appareils connus, les mêmes en anglais', () => {
+  assert.deepEqual(Object.keys(EN.T.aps), APPAREILS);
+  for (const r of D.R) for (const l of r.ap || []) for (const a of l) assert.ok(APPAREILS.includes(a), `${r.id} : appareil inconnu ${a}`);
+});
+
+test('appareils : la semaine ne contient que des plats faisables avec la cuisine choisie', () => {
+  for (const ap of [[], ['micro'], ['plaques'], ['plaques', 'micro'], ['four', 'micro'], ['micro', 'grillepain'], ['airfryer', 'plaques']]) for (const g of GRAINES.slice(0, 10)) {
+    const { S, plats } = semaine({ adults: 2, budget: 200, ap }, g);
+    for (const r of plats) for (const l of r.ap || []) assert.ok(l.some(a => ap.includes(a)), `cuisine [${ap}] : ${r.id} demande ${l.join(' ou ')}`);
+    S.plan.forEach((d, i) => { for (const k of ['b', 'l', 'd', 's']) assert.ok(d[k] && (d[k].r || d[k].left), `cuisine [${ap}], jour ${i} : ${k} vide`) });
+  }
+});
+
+test('appareils : ce que disent les étapes est demandé par la recette', () => {
+  const mots = { four: /\bau four\b|\benfourne/i, airfryer: /four ou à l'airfryer/i, plaques: /à la poêle|à feu (doux|vif|moyen)|faites (revenir|dorer|sauter)/i };
+  for (const r of D.R) for (const [a, m] of Object.entries(mots)) if (m.test(ETAPES.fr[r.id].join(' ').replace(/ ou au four/g, '')))
+    assert.ok((r.ap || []).some(l => l.includes(a)), `${r.id} parle de ${a} mais ne le demande pas`);
+});
+
+test('ancien réglage « sans four » repris dans les appareils', () => {
+  assert.ok(!remplir({}, { oven: 0 }).ap.includes('four'));
+  assert.ok(remplir({}, { oven: 1 }).ap.includes('four'));
+  assert.ok(!('oven' in remplir({}, { oven: 0 })));
+});
+
+test('prix relevés : au moins 3 relevés, un mois lisible, une enseigne connue, et ils remplacent les estimations', () => {
+  const l = parseCSV(lire('repas/data/prix-releves.csv'));
+  assert.ok(l.length > 200, `seulement ${l.length} prix relevés`);
+  for (const x of l) {
+    assert.ok(+x.releves >= 3 && /^\d{4}-\d{2}$/.test(x.dernier) && MAGASINS.includes(x.magasin) && +x.prix_eur > 0, JSON.stringify(x));
+    const memes = D.I[x.ingredient].o.filter(o => o[0] === x.magasin && (o[4] >= 4) === (+x.qualite >= 4));
+    assert.ok(memes.some(o => o[6] === 'r'), `${x.ingredient} chez ${x.magasin} : relevé absent`);
+    assert.ok(!memes.some(o => o[6] === 'e'), `${x.ingredient} chez ${x.magasin} : l'estimation reste à côté du relevé`);
+  }
+});
+
+test('prix : chaque ingrédient courant a un prix dans chaque grande enseigne', () => {
+  for (const [id, ing] of Object.entries(D.I)) if (id !== 'whey') for (const st in NIVEAU)
+    assert.ok(ing.o.some(o => o[0] === st), `${id} sans prix chez ${st}`);
+});
+
+test('même panier ailleurs : le total d\'une enseigne, sans toucher aux réglages', () => {
+  const { S, M } = semaine({ adults: 2, budget: 200, stores: ['leclerc', 'lidl'] });
+  const avant = JSON.stringify(S), total = M.shop().pay, seul = M.ailleurs('leclerc');
+  assert.equal(JSON.stringify(S), avant);
+  assert.equal(seul.ok, seul.n);
+  assert.ok(seul.vus > 0 && seul.vus <= seul.n);
+  S.stores = ['leclerc'];
+  assert.equal(M.shop().pay, seul.pay);
+  assert.ok(total > 0);
+});
+
+test('photos : chaque photo citée existe, en grand et en vignette', () => {
+  for (const r of D.R) if (r.ph) for (const f of [`${r.ph}.webp`, `${r.ph}-p.webp`])
+    assert.ok(fs.existsSync(new URL('../repas/photos/' + f, import.meta.url)), `${r.id} : ${f} manque`);
 });
 
 test('collation retirée : sa part va aux autres repas', () => {

@@ -13,8 +13,10 @@ function okDiet(r){const fl=new Set(r.i.flatMap(([id])=>I[id].fl));const d=S.die
 function okDis(r){return!r.i.some(([id])=>S.dis.includes(id))}
 function okAlg(r){return!r.i.some(([id])=>S.allergy.some(a=>ALG[a].includes(id)))}
 const a1=(r,l)=>r.i.some(([id])=>l.includes(id));
+/* chaque étape demande un appareil parmi plusieurs possibles : [['four','airfryer'],['plaques']] */
+function okAp(r){return!r.ap||r.ap.every(l=>l.some(a=>S.ap.includes(a)))}
 /* la whey n'entre dans les plats que si vous en avez déjà ; les petits-déjeuners pensés sans gluten, que pour cette allergie */
-function allowed(r){return okDiet(r)&&okDis(r)&&okAlg(r)&&(S.pantry.includes('whey')||!a1(r,['whey']))&&(S.oven||!r.four)&&(!r.sg||S.allergy.includes('gluten'))&&!(S.nosugar&&r.t!=='m'&&a1(r,SUCRE))}
+function allowed(r){return okDiet(r)&&okDis(r)&&okAlg(r)&&(S.pantry.includes('whey')||!a1(r,['whey']))&&okAp(r)&&(!r.sg||S.allergy.includes('gluten'))&&!(S.nosugar&&r.t!=='m'&&a1(r,SUCRE))}
 /* temps de cuisine en semaine : 20 min le midi, 25 min le soir, si c'est demandé */
 function fits(r,k,di){return di>4||!(k==='l'&&S.quick&&r.min>20)&&!(k==='d'&&S.quickd&&r.min>25)}
 /* part de la journée pour un repas ; sans collation ce jour-là, sa part va aux autres repas */
@@ -102,6 +104,12 @@ function shop(){
   /* au centime, comme affiché : 90,00 € n'est pas au-dessus de 90 € */
   return{items,pay:Math.round(pay*100)/100,eat,home,used};
 }
+/* le même panier acheté dans un seul magasin : total, articles avec un prix dans cette enseigne, articles au prix relevé */
+function ailleurs(st){
+  const{stores,ovr}=S;S.stores=[st];S.ovr={};
+  try{const s=shop();return{st,pay:s.pay,n:s.items.length,ok:s.items.filter(x=>x.o[0]===st).length,vus:s.items.filter(x=>x.o[0]===st&&x.o[6]!=='e').length}}
+  finally{S.stores=stores;S.ovr=ovr}
+}
 /* ce qui restera des paquets et peut servir la semaine suivante, en grammes */
 function restes(){
   const s=shop(),out={};
@@ -162,5 +170,5 @@ function swap(di,k){
   const r=c[Math.floor(Math.random()*c.length)];
   if(cur.left){S.plan[di][k]={r:r.id}}else setSlot(di,k,r.id);
 }
-return { rng, macros, okDiet, okDis, okAlg, allowed, target, normF, yourFactor, others, pick, costServing, eatenSlots, gen, shop, restes, fits, fitBudget, setSlot, swap };
+return { rng, macros, okDiet, okDis, okAlg, allowed, target, normF, yourFactor, others, pick, costServing, eatenSlots, gen, shop, ailleurs, restes, fits, fitBudget, setSlot, swap };
 }

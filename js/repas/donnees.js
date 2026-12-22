@@ -8,18 +8,19 @@ export const STAPLE = ['olive', 'oil', 'spice', 'garlic', 'soy', 'mustard', 'hon
 export const SHARE = { b: .22, l: .31, d: .31, s: .16 };
 /* allergies : les ingrédients à retirer ; les étiquettes restent à vérifier (traces) */
 export const ALG = {
-  gluten: ['oats', 'pasta', 'semoule', 'bread', 'wrap', 'soy', 'pastry', 'flour'],
-  lactose: ['milk', 'skyr', 'fb', 'cheese', 'whey', 'cream', 'butter', 'yogurt', 'pastry', 'choc'],
-  nuts: ['pb', 'almond'], egg: ['eggs', 'gfbread'], fish: ['tuna', 'sardine', 'salmon', 'fish'], soy: ['soymilk', 'tofu', 'soy']
+  gluten: ['oats', 'pasta', 'semoule', 'bread', 'wrap', 'soy', 'pastry', 'flour', 'lasagna', 'gnocchi', 'bulgur', 'pita', 'noodle', 'muesli'],
+  lactose: ['milk', 'skyr', 'fb', 'cheese', 'whey', 'cream', 'butter', 'yogurt', 'pastry', 'choc', 'feta', 'goat', 'reblo', 'mozza', 'parm', 'ricotta', 'pesto', 'chorizo', 'muesli'],
+  nuts: ['pb', 'almond', 'pesto', 'muesli'], egg: ['eggs', 'gfbread', 'gnocchi', 'noodle'], fish: ['tuna', 'sardine', 'salmon', 'fish', 'ssalmon', 'shrimp'], soy: ['soymilk', 'tofu', 'soy']
 };
 /* petits-déjeuners et collations « peu sucrés » : sans ces produits */
 export const SUCRE = ['honey', 'jam', 'choc', 'compote'];
 /* gardés d'une semaine à l'autre : épicerie et surgelés (sauf pain et boîtes entamées), et quelques frais qui tiennent */
-export const PERIME = ['bread', 'gfbread', 'wrap', 'tomcan', 'chick', 'beans', 'coco', 'tuna', 'sardine'];
-export const TIENT = ['potato', 'onion', 'carrot', 'garlic', 'lemon', 'apple', 'butter', 'eggs', 'cheese'];
-/* Leclerc, Carrefour, Intermarché, U, Aldi : prix estimés, à partir du produit courant Auchan (Aldi : Lidl)
-   et de l'écart moyen de prix entre enseignes */
-export const IDX = { leclerc: ['auchan', .95], carrefour: ['auchan', 1.03], intermarche: ['auchan', 1], u: ['auchan', 1.01], aldi: ['lidl', 1] };
+export const PERIME = ['bread', 'gfbread', 'wrap', 'tomcan', 'chick', 'beans', 'coco', 'tuna', 'sardine', 'corn', 'pita', 'gnocchi', 'pesto'];
+export const TIENT = ['potato', 'onion', 'carrot', 'garlic', 'lemon', 'apple', 'butter', 'eggs', 'cheese', 'parm', 'squash'];
+/* niveau de prix de chaque enseigne (Auchan = 1) : médiane de l'écart sur des milliers de produits au même code-barres
+   relevés dans deux enseignes (Open Prices, décembre 2025 à décembre 2026) ; Aldi : supposé au niveau de Lidl.
+   Sert à estimer un prix quand une enseigne n'a pas de relevé pour un ingrédient. */
+export const NIVEAU = { leclerc: .91, carrefour: 1.02, intermarche: 1, u: 1.07, auchan: 1, lidl: .91, aldi: .91 };
 
 /* CSV simple : virgules, champs entre guillemets possibles ("" pour un guillemet) */
 export function parseCSV(txt) {
@@ -37,8 +38,26 @@ export function parseCSV(txt) {
   return rest.map(r => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])));
 }
 
-/* offres : [magasin, produit, paquet g, prix €, qualité 1-5, note, c = vu / e = estimé] */
-export function construire(ingredients, prixCsv, recettes) {
+/* offres : [magasin, produit ('' : le nom de l'ingrédient), paquet g, prix €, qualité 1-5, note,
+   source ('r' relevé en magasin, 'c' vu en ligne, 'e' estimé), nombre de relevés, mois du dernier relevé, 1 si vendu au poids] */
+const PAS_VRAC = 250;
+const bio = o => o[4] >= 4, auKilo = o => o[3] / o[2];
+const cts = p => Math.round(p * 100) / 100;
+
+/* une enseigne sans prix relevé ni vu : estimé d'après les autres enseignes et leur niveau de prix */
+function estimer(offres) {
+  const courants = offres.filter(o => !bio(o) && NIVEAU[o[0]]), out = [];
+  const surs = ['r', 'c', 'e'].map(s => courants.filter(o => o[6] === s)).find(l => l.length) || [];
+  /* le niveau de référence : le prix au kilo médian, ramené au niveau d'Auchan */
+  const l = surs.map(o => [auKilo(o) / NIVEAU[o[0]], o]).sort((a, b) => a[0] - b[0]);
+  if (!l.length) return out;
+  const bas = l[(l.length - 1) >> 1], o = bas[1], ref = (bas[0] + l[l.length >> 1][0]) / 2;
+  for (const st in NIVEAU) if (!courants.some(x => x[0] === st && x[6] !== 'e'))
+    out.push([st, '', o[2], Math.max(.01, cts(ref * NIVEAU[st] * o[2])), 3, 'Estimated from the gap between chains', 'e', 0, '', o[9]]);
+  return out;
+}
+
+export function construire(ingredients, prixCsv, recettes, relevesCsv = '') {
   const I = {};
   for (const [id, x] of Object.entries(ingredients)) {
     const p = x.pour100g;
@@ -46,22 +65,30 @@ export function construire(ingredients, prixCsv, recettes) {
     if (x.unite) I[id].u = [x.unite.grammes, ...x.unite.en];
   }
   let releve = '';
+  const connu = l => { if (!I[l.ingredient]) throw new Error('Prix pour un ingrédient inconnu : ' + l.ingredient); return I[l.ingredient].o };
+  for (const l of parseCSV(relevesCsv)) {
+    /* au kilo : on achète ce qu'il faut, par pas de 250 g */
+    const vrac = l.type === 'kilo' ? 1 : 0, g = vrac ? PAS_VRAC : +l.paquet_g;
+    connu(l).push([l.magasin, l.produit, g, cts(l.prix_eur * g / l.paquet_g), +l.qualite, l.type === 'rayon' ? 'Low price in the aisle' : '', 'r', +l.releves, l.dernier, vrac]);
+    if (l.dernier > releve) releve = l.dernier;
+  }
   for (const l of parseCSV(prixCsv)) {
-    if (!I[l.ingredient]) throw new Error('Prix pour un ingrédient inconnu : ' + l.ingredient);
-    I[l.ingredient].o.push([l.magasin, l.produit, +l.paquet_g, +l.prix_eur, +l.qualite, l.note, l.source === 'vu' ? 'c' : 'e']);
+    const o = connu(l), x = [l.magasin, l.produit, +l.paquet_g, +l.prix_eur, +l.qualite, l.note, l.source === 'vu' ? 'c' : 'e', 0, l.releve, 0];
+    /* un prix relevé dans la même enseigne, bio ou non, remplace l'estimation */
+    if (x[6] === 'c' || !o.some(y => y[6] === 'r' && y[0] === x[0] && bio(y) === bio(x))) o.push(x);
     if (l.releve > releve) releve = l.releve;
   }
   for (const id in I) {
-    const o = I[id].o, base = o.slice();
-    for (const [st, [from, k]] of Object.entries(IDX)) {
-      const b = base.find(x => x[0] === from && x[4] <= 3) || (st !== 'aldi' && base.find(x => x[0] === 'lidl' && x[4] <= 3));
-      if (b) o.push([st, b[1].replace(/\s*\b(Auchan|Milbona|Golden Sun|Very Veggie|Prix Bas)\b/g, '').trim(), b[2], Math.round(b[3] * k * 100) / 100, b[4], 'Estimated from the gap between chains', 'e']);
-    }
+    const e = estimer(I[id].o);
+    I[id].o = [...I[id].o.filter(o => !(o[6] === 'e' && !bio(o) && e.some(x => x[0] === o[0]))), ...e];
   }
   const R = recettes.map(r => {
     const o = { id: r.id, t: r.type, n: r.nom, min: r.minutes, i: Object.entries(r.ingredients) };
     if (r.cuisine) o.cu = r.cuisine;
-    for (const [k, f] of [['gourmand', 'g'], ['rapide', 'q'], ['sport', 'tr'], ['enfants', 'k'], ['vegetarien', 'veg'], ['four', 'four'], ['sansgluten', 'sg']]) if (r[k]) o[f] = 1;
+    for (const [k, f] of [['gourmand', 'g'], ['rapide', 'q'], ['sport', 'tr'], ['enfants', 'k'], ['vegetarien', 'veg'], ['sansgluten', 'sg']]) if (r[k]) o[f] = 1;
+    if (r.appareils) o.ap = r.appareils.map(a => a.split('|'));
+    if (r.photo) o.ph = r.photo;
+    if (r.source) o.src = r.source;
     for (const [id] of o.i) if (!I[id]) throw new Error(`Recette ${r.id} : ingrédient inconnu ${id}`);
     return o;
   });
