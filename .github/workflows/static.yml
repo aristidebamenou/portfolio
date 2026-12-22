@@ -35,6 +35,35 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Vérifier la clé des dépôts des outils
+        # Sans la clé, le déploiement s'arrête ici : le site en ligne reste tel quel
+        env:
+          OUTILS_TOKEN: ${{ secrets.OUTILS_TOKEN }}
+        run: |
+          if [ -z "$OUTILS_TOKEN" ]; then
+            echo "Secret OUTILS_TOKEN absent : impossible de récupérer les dépôts privés atelier et repas, le site en ligne reste tel quel. Créer une clé d'accès fine (lecture du contenu de ces deux dépôts) et l'ajouter dans Settings > Secrets and variables > Actions. Voir README.md, section « Outils gratuits »." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+      - name: Récupérer les ateliers (dépôt privé)
+        uses: actions/checkout@v4
+        with:
+          repository: aristidebamenou/atelier
+          token: ${{ secrets.OUTILS_TOKEN }}
+          path: _depots/atelier
+      - name: Récupérer l'outil repas (dépôt privé)
+        uses: actions/checkout@v4
+        with:
+          repository: aristidebamenou/repas
+          token: ${{ secrets.OUTILS_TOKEN }}
+          path: _depots/repas
+      - name: Replacer les outils aux chemins du site
+        run: |
+          for d in _depots/atelier _depots/repas; do
+            rm -rf "$d/.git" "$d/.github" "$d/README.md"
+            cp -R "$d/." .
+          done
+          rm -rf _depots
+          cp repas/data/prix-releves.csv /tmp/prix-releves-depot.csv
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
@@ -43,11 +72,11 @@ jobs:
         # A failing test stops the deploy: the site online stays as it was
         run: node --test tests/repas.test.mjs
       - name: Refresh the store prices of the meal planner
-        # Open Prices exports (ODbL). If the download, a safeguard or a test fails, the prices in the repo are published instead.
+        # Open Prices exports (ODbL). If the download, a safeguard or a test fails, the prices of the repas repo are published instead.
         timeout-minutes: 5
         continue-on-error: true
         run: |
-          node outils/prix/releves.mjs && node --test tests/repas.test.mjs || git checkout -- repas/data/prix-releves.csv
+          node outils/prix/releves.mjs && node --test tests/repas.test.mjs || cp /tmp/prix-releves-depot.csv repas/data/prix-releves.csv
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Prepare site files
