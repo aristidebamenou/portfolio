@@ -5,7 +5,9 @@
 @font-face { font-family: "IBM Plex Mono"; src: url("../fonts/ibm-plex-mono-500-latin.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 
 :root {
-  color-scheme: light dark;
+  /* Thème toujours clair (décision du 22/12) : les light-dark() se résolvent côté clair.
+     Pour retrouver le mode sombre un jour : repasser à « light dark ». */
+  color-scheme: light;
 
   /* Gammes */
   --ink-50: #FFF8EE; --ink-100: #FFF1DE; --ink-200: #EAD7BC; --ink-300: #CDBFAE; --ink-400: #A4937F; --ink-500: #7B6C5B; --ink-600: #6A5A49; --ink-700: #4A3B2D; --ink-800: #362A1F; --ink-900: #2B2118; --ink-950: #1F1811;
