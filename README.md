@@ -13,7 +13,7 @@ En ligne : https://aristidebamenou.github.io/portfolio/
   - Recruteur, 5 écrans : le profil et le CV, l'impact en production, le parcours, la façon de travailler, le contact.
 - Deux langues : le français à la racine, l'anglais dans `en/`. Les deux pages ont les mêmes écrans et les mêmes identifiants, et partagent les CSS et le script.
 - Moins de 50 Ko de code, images à part.
-- Aucun traceur, aucun cookie, aucun service tiers. Trois polices hébergées avec le site (`fonts/`, 62 Ko, licence OFL).
+- Aucun cookie. Un seul service tiers : GoatCounter, qui compte les visites (`js/mesure.js`). Trois polices hébergées avec le site (`fonts/`, 62 Ko, licence OFL).
 - Mode sombre automatique, contrastes WCAG AA, page lisible sans JavaScript.
 - Identité « Structure claire, lumière vivante » : fond crème uni, texte encre, vert pour les liens et les étiquettes, orange seulement pour le point du nom, le point final des titres et les boutons d'action. Titres en Fraunces 700, texte en Instrument Sans, étiquettes, dates et chiffres en IBM Plex Mono 500.
 
@@ -38,6 +38,7 @@ Puis ouvrir http://localhost:8000. Les stories ne s'affichent que sous 640 px de
 
 - `index.html` et `en/index.html` : le contenu en français et en anglais, un écran par section `.screen`.
 - `js/parcours.js` : le script du parcours, commun aux deux langues (les écrans de chaque chemin sont listés dans l'objet `P` : `outil`, `site`, `suivi`, `identite`, `recrutement`).
+- `js/mesure.js` : le compteur de visites, commun au site et à « Ma semaine de repas » (les ateliers ne sont pas mesurés). Une seule valeur à renseigner, `COMPTEUR` ; vide, rien n'est envoyé. Le bouton « Ne pas compter mes visites » de la page Confidentialité exclut le navigateur utilisé.
 - `cv/` : les sources du CV (`cv-fr.html`, `cv-en.html`, `cv.css`). Après une modification, `node cv/build.js` régénère `cv-aristide-bamenou.pdf` et `cv-aristide-bamenou-en.pdf` à la racine (Playwright requis).
 - Les années d'expérience du site (balises `data-xp`) se calculent depuis mars 2021, à chaque visite. Celles des CV sont écrites à la main.
 - `css/tokens.css` : les polices et les valeurs de la charte (gammes de couleurs, rôles en `light-dark()`, tailles de texte en pixels entiers par paliers, espacements, rayons, ombres). Aucune valeur en dur ailleurs.
