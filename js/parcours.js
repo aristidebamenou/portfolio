@@ -16,12 +16,15 @@ const fmt=v=>String(v).replace(/\B(?=(\d{3})+$)/g,en?',':' ');
 const roll=s=>{if(rm.matches||s.dataset.t)return;const t=s.dataset.t=s.textContent,n=+t.replace(/\D/g,''),t0=performance.now();s.style.minWidth=s.offsetWidth+'px';const f=now=>{const k=Math.min((now-t0)/1200,1);s.textContent=k<1?t.replace(/\d[\d\s,]*/,fmt(Math.round(n*(1-(1-k)**3)))):t;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 const count=el=>el.querySelectorAll('.figure strong').forEach(roll);
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!on){io.unobserve(e.target);roll(e.target)}}),{threshold:.6});d.querySelectorAll('.figure strong,.v-1001 strong').forEach(s=>io.observe(s))}
+// Rien à faire défiler : f1 à f6 serrent l'écran jusqu'à ce qu'il tienne (offsetHeight ne compte pas les glissements d'entrée)
+const fit=el=>{const c=el.firstElementChild,s=getComputedStyle(el);el.classList.remove('f1','f2','f3','f4','f5','f6');for(let k=1;k<7&&c.offsetHeight>el.clientHeight-parseFloat(s.paddingTop)-parseFloat(s.paddingBottom);k++)el.classList.add('f'+k)};
+const refit=()=>on&&cur&&fit(cur);addEventListener('resize',refit);d.fonts.ready.then(refit);
 function go(p,n,dir,focus){
   path=p;i=p?n:-1;
   const el=$(p?P[p][n]:'accueil'),end=['contact','recrutement'].includes(el.id);
   if(cur&&cur!==el){const o=cur;o.classList.remove('is-in','back');o.classList.add('is-out');setTimeout(()=>o.classList.remove('is-out'),200)}
   el.classList.toggle('back',dir<0);el.classList.add('is-in');cur=el;
-  b.dataset.tone=el.dataset.tone||'';b.classList.toggle('at-home',!p);
+  b.dataset.tone=el.dataset.tone||'';b.classList.toggle('at-home',!p);fit(el);
   seg.innerHTML=p?P[p].map((id,k)=>`<button type="button" data-k="${k}"${k<i?' class="done"':''}${k==i?' aria-current="step"':''} aria-label="${title(id)}, ${en?'screen':'écran'} ${k+1} ${en?'of':'sur'} ${P[p].length}"></button>`).join(''):'';
   next.hidden=!!p&&(i==P[p].length-1||el.id=='besoin');
   {const a=p=='recrutement'?A.r:(el.id!='besoin'&&A[p])||A.c;act.hidden=end;act.className=a.className;act.href=a.href;act.textContent=a.textContent;act.target=a.target;act.rel=a.rel}
@@ -40,7 +43,7 @@ const open=id=>{if(id=='accueil'||!$(id))return go(null,-1,-1,1);for(const p of 
 function set(){
   on=mq.matches;b.classList.toggle('stories',on);
   if(on){const h=location.hash.slice(1);h&&$(h)&&h!='accueil'?open(h):go(null,-1,0)}
-  else{const id=cur&&cur.id;d.querySelectorAll('.screen').forEach(s=>s.classList.remove('is-in','is-out','back'));b.classList.remove('at-home');b.dataset.tone='';seg.innerHTML='';tc.removeAttribute('aria-current');tc.href='#contact';path=null;i=-1;cur=null;if(id&&id!='accueil'&&$(id).offsetParent)$(id).scrollIntoView()}
+  else{const id=cur&&cur.id;d.querySelectorAll('.screen').forEach(s=>s.classList.remove('is-in','is-out','back','f1','f2','f3','f4','f5','f6'));b.classList.remove('at-home');b.dataset.tone='';seg.innerHTML='';tc.removeAttribute('aria-current');tc.href='#contact';path=null;i=-1;cur=null;if(id&&id!='accueil'&&$(id).offsetParent)$(id).scrollIntoView()}
 }
 next.onclick=fwd;prev.onclick=back;
 seg.onclick=e=>{const k=e.target.dataset.k;if(k!=null)go(path,+k,+k<i?-1:1,1)};

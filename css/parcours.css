@@ -109,6 +109,145 @@
   .stories .board-shot img { max-height: 20vh; max-height: 20dvh; }
 }
 
+/* Rien à faire défiler : si un écran dépasse du téléphone, le script ajoute f1, puis f2 à f6, jusqu'à ce qu'il tienne.
+   Chaque palier serre un peu plus : d'abord l'air, puis les textes, enfin ce qui se retrouve ailleurs dans le parcours (f6 : très petits téléphones, l'essentiel seulement).
+   Au-delà (texte très agrandi par le visiteur), l'écran défile encore plutôt que de couper le contenu. */
+.stories .f1 :is(.optional, .svc-case-cta) { display: none; }
+.stories .f1 :is(.checks, .facts, .stack, .method-steps, .choices, .compare, .flow, .svc-cases, .svc-faq, .switch) { margin-top: var(--space-4); }
+.stories .f1 .kicker { margin-bottom: var(--space-2); }
+.stories .f1 h2 { margin-bottom: var(--space-3); }
+.stories .f2 .checks li { margin-bottom: var(--space-1); font-size: var(--text-md); line-height: 1.5; }
+.stories .f3 :is(.checks li, .facts dd, .lead) { font-size: var(--text-sm); line-height: 1.5; }
+.stories .f3 .checks li::before { top: var(--space-1); }
+.stories .f3 .facts { margin-top: var(--space-3); padding-top: var(--space-3); gap: var(--space-1) var(--space-4); }
+.stories .f3 .facts dt { line-height: 1.6; }
+.stories .f4 h2 { font-size: var(--text-lg); margin-bottom: var(--space-2); }
+.stories .f4 .checks { margin-top: var(--space-3); }
+.stories .f4 .checks li { margin-bottom: 0; }
+
+/* f5 : dernier resserrement avant de retirer du texte ; f6 : l'essentiel */
+.stories .f5 :is(.svc-case, .svc-atelier) .kicker { display: none; }
+.stories .f5 :is(.svc-case, .svc-safe, .svc-atelier, .method-steps) p { line-height: 1.4; }
+.stories .f5 .svc-atelier { gap: var(--space-2); }
+.stories .f5 .svc-atelier :is(input, select) { min-height: 44px; }
+.stories .f6 :is(.kicker:not(h3, .panel .kicker, .svc-case .kicker), .method-steps p, .flow, .choices .tools, .facts dt:nth-of-type(n+2), .facts dd:nth-of-type(n+2)) { display: none; }
+.stories #accueil.f6 :is(.photo, .lead), .stories #cv.f6 .stack { display: none; }
+.stories #cv.f6 .facts :is(dt, dd) { display: block; }
+
+.stories .f6 .compare li:nth-child(n+3) { display: none; }
+.stories .f6 .timeline li { display: block; line-height: 1.4; }
+.stories #methode-dev.f6 h3, .stories #parcours-pro.f6 h3.kicker { margin-top: var(--space-2); }
+.stories .f6 .checks li { line-height: 1.4; }
+
+/* Accueil : les deux chemins côte à côte, puis un titre plus petit */
+.stories .f1 .entries { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.stories .f1 .entries .entry { flex-direction: row; align-items: center; justify-content: space-between; padding: var(--space-3); }
+.stories .f1 .entries b { font-size: var(--text-md); }
+.stories .f1 .entries i { font-size: 0; }
+.stories .f1 .entries i::after { content: "→"; font-size: var(--text-md); line-height: 1; }
+.stories .f1 .entries i { display: flex; align-items: center; }
+.stories .f2 h1.display { font-size: var(--text-3xl); margin-bottom: var(--space-3); }
+.stories .f2 .lead { font-size: var(--text-md); line-height: 1.5; margin-bottom: 0; }
+.stories .f3 h1.display { font-size: var(--text-2xl); }
+.stories #accueil.f3 :is(.photo, .kicker) { margin-bottom: var(--space-3); }
+.stories .f3 .hero-tools { margin-top: var(--space-3); }
+.stories .f4 .hero-tools { display: none; }
+
+/* De quoi avez-vous besoin : les outils gratuits sur une ligne, puis les choix sans leur phrase */
+.stories .f1 .choices .tools { padding: var(--space-3) var(--space-4); }
+.stories .f1 .tools p { margin-top: var(--space-2); }
+.stories .f1 .tools a[data-court] { font-size: 0; }
+.stories .f1 .tools a[data-court]::before { content: attr(data-court); font-size: var(--text-sm); }
+.stories .f2 .choices .entry span { display: none; }
+.stories .f3 .choices :is(.entry, .tools) b { font-size: var(--text-md); }
+.stories .f4 .choices .entry { padding-block: var(--space-2); }
+.stories .f4 .choices .tools { padding: 0; border: 0; background: none; }
+.stories .f4 .choices .tools b { display: none; }
+
+/* 1001mots : avant et après côte à côte */
+.stories .f3 .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.stories .f3 .compare > div { padding: var(--space-3); }
+.stories .f3 .compare ul { padding-left: var(--space-3); line-height: 1.4; }
+.stories .f3 .source { margin-top: var(--space-3); line-height: 1.4; }
+
+/* Les étapes : le numéro à gauche du titre */
+.stories .f1 .method-steps { gap: var(--space-4); }
+.stories .f1 .method-steps div { display: grid; grid-template-columns: var(--space-6) minmax(0, 1fr); }
+.stories .f1 .method-steps div::before { grid-row: 1 / span 2; margin: 0; line-height: 26px; }
+.stories .f2 .method-steps { gap: var(--space-3); }
+.stories .f2 .method-steps h3 { margin-bottom: var(--space-1); font-size: var(--text-base); }
+.stories .f2 .method-steps p { font-size: var(--text-sm); line-height: 1.5; }
+.stories .f4 .method-steps { gap: var(--space-2); }
+.stories .f4 .method-steps h3 { margin-bottom: 0; }
+
+/* Écrans recruteur */
+.stories .f1.screen > .container > .stack { gap: var(--space-1) var(--space-2); }
+.stories .f2 .stack li { padding-block: 0; }
+.stories .f4 .stack li { padding-inline: var(--space-2); }
+.stories .f1.panels > .container { gap: var(--space-5); }
+.stories .f1 .panel .figure { padding-top: 0; }
+.stories .f2.panels > .container { gap: var(--space-4); }
+.stories .f3 .panel p { margin-bottom: var(--space-2); line-height: 1.5; }
+.stories .f1 .timeline li { padding: var(--space-2) 0; line-height: 1.5; }
+.stories .f1 h3.kicker { margin-top: var(--space-5); }
+.stories .f2 .timeline li { font-size: var(--text-sm); }
+.stories .f3 .timeline li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.stories .f3 .timeline time { line-height: 1.5; }
+.stories .f3 h3.kicker { margin-top: var(--space-3); }
+.stories #methode-dev.f1 h3 { margin-top: var(--space-3); margin-bottom: var(--space-1); font-size: var(--text-base); }
+.stories #methode-dev.f1 p { margin-bottom: 0; }
+.stories #methode-dev.f2 p { font-size: var(--text-sm); line-height: 1.5; }
+.stories #methode-dev.f1 .stack { margin-top: var(--space-2); }
+.stories #methode-dev.f4 .also { display: none; }
+.stories #methode-dev.f6 p { line-height: 1.4; }
+
+/* Pages d'offre : la première section en deux ou trois écrans (le texte, l'exemple, la fiche), les exemples et la preuve 1001mots à part */
+.stories [data-part=a] > .container > div + div,
+.stories .svc-hero:is([data-part=b], [data-part=c]) > .container > div:first-child,
+.stories [data-part=b] .tool-card, .stories [data-part=c] .tool-list,
+.stories [data-part=a] .svc-proof, .stories [data-part=b] :is(.svc-cases, .svc-cases-title),
+.stories .svc-replay { display: none; }
+.stories .svc-hero > .container { grid-template-columns: minmax(0, 1fr); }
+.stories .alt { border: 0; }
+.stories .svc-proof { margin: 0; padding: 0; border: 0; background: none; }
+.stories .tool-card { border-top: 0; }
+.stories .story-nav .off { visibility: hidden; }
+.stories .f1 .svc-case { padding: var(--space-4); }
+.stories .f1 .svc-case h3 { margin-bottom: var(--space-1); font-size: var(--text-base); }
+.stories .f1 .svc-cases { gap: var(--space-2); }
+.stories .f1 .svc-case > p:not(.kicker) { font-size: var(--text-sm); line-height: 1.5; }
+.stories .f2 .svc-case { padding: var(--space-3); }
+.stories .f2 .svc-case .kicker { margin-bottom: 0; }
+.stories .f4 .svc-cases { gap: 0; }
+.stories .f4 .svc-case { padding: var(--space-2) 0; border-width: 1px 0 0; border-radius: 0; background: none; }
+.stories .f6 .svc-case > p:not(.kicker), .stories .f6 .svc-safe, .stories .f6 .svc-atelier p,
+.stories .f6 :is(.tool-label, .tool-tabs, .tool-card ol, .svc-chat), .stories .f6 .svc-proof p:not(.source),
+.stories #contact.f6 .switch { display: none; }
+.stories .f6 .svc-demo:not(.svc-tool) { padding: var(--space-3); }
+.stories .f6.svc-split > .container { gap: var(--space-2); }
+.stories .f6 .svc-faq details p { padding-bottom: var(--space-2); }
+.stories .f6 .svc-faq :is(summary, details p) { font-size: var(--text-sm); line-height: 1.4; }
+.stories .f6 .svc-faq { margin-top: 0; }
+.stories .f6 .svc-faq:has([open]) details:not([open]) { display: none; }
+.stories .f1.svc-split > .container { gap: var(--space-5); }
+.stories .f1 .svc-safe { padding: var(--space-4); }
+.stories .f2 .svc-safe p { font-size: var(--text-sm); line-height: 1.5; }
+.stories .f3.svc-split > .container { gap: var(--space-3); }
+.stories .f3 .svc-safe { padding: var(--space-3); }
+.stories .f3 .svc-safe h3 { margin-bottom: var(--space-1); font-size: var(--text-md); }
+.stories .f1 .svc-demo { padding: var(--space-4); }
+.stories .f1 .svc-tool { padding: 0; }
+.stories .f1 .svc-atelier { gap: var(--space-3); }
+.stories .f2 .svc-atelier h2 { font-size: var(--text-xl); }
+.stories .f2 .svc-atelier p { font-size: var(--text-sm); line-height: 1.5; }
+.stories .f1 :is(.tool-list, .tool-card) { padding-block: var(--space-4); }
+.stories .f2 .tool-card { gap: var(--space-4); }
+.stories .f2 .tool td { padding-block: var(--space-2); }
+.stories .f1 .svc-proof { gap: var(--space-2); }
+.stories .f2 .svc-proof p { font-size: var(--text-sm); line-height: 1.5; }
+.stories .f2 .svc-faq details p { font-size: var(--text-sm); line-height: 1.5; }
+.stories .f3 .svc-faq summary { min-height: 44px; padding-block: var(--space-1); font-size: var(--text-md); line-height: 1.4; }
+
 /* Mouvements : l'écran glisse dans le sens de la marche */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -149,4 +288,4 @@
 }
 
 /* Le titre reçoit le focus à chaque écran (lecteurs d'écran), sans cadre */
-.screen :is(h1, h2)[tabindex="-1"]:focus { outline: none; }
+.screen[tabindex="-1"]:focus, .screen :is(h1, h2, h3)[tabindex="-1"]:focus { outline: none; }

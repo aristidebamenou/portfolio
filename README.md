@@ -8,7 +8,7 @@ En ligne : https://aristidebamenou.github.io/portfolio/
 
 - Une seule page statique, en HTML et CSS, sans framework ni étape de build.
 - Sur ordinateur (dès 640 px) : une page qui défile, avec une navigation par ancres (Réalisations, Offres, Vous recrutez, EN, Contact).
-- Sur téléphone (sous 640 px) : un parcours en écrans, comme des stories, un message par écran, Contact toujours visible. Sans JavaScript, la page défile à toutes les tailles.
+- Sur téléphone (sous 640 px) : un parcours en écrans, comme des stories, un message par écran, Contact toujours visible, et rien à faire défiler : si un écran dépasse du téléphone, le script le resserre par paliers jusqu'à ce qu'il tienne (`f1` à `f6`, dans `css/parcours.css`). Les pages d'offre suivent le même principe. Sans JavaScript, la page défile à toutes les tailles.
   - Client, 6 écrans : son besoin (au choix parmi quatre : gagner du temps, être trouvé en ligne, faire évoluer un outil, avoir une image pro), la réponse, la preuve, le déroulé, les engagements, le contact. La réponse et la preuve suivent le besoin choisi.
   - Recruteur, 5 écrans : le profil et le CV, l'impact en production, le parcours, la façon de travailler, le contact.
 - Deux langues : le français à la racine, l'anglais dans `en/`. Les deux pages ont les mêmes écrans et les mêmes identifiants, et partagent les CSS et le script.
@@ -45,10 +45,10 @@ Puis ouvrir http://localhost:8000. Les stories ne s'affichent que sous 640 px de
 - `og/` : la source des images de partage (`og-fr.html`, `og-en.html`). `node og/build.js` régénère `og-image.png` et `og-image-en.png` (Playwright requis).
 - `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` : le point orange sur carré encre.
 - `css/site.css` : la mise en page, conçue d'abord pour le téléphone, puis la page d'ordinateur dès 640 px ; c'est aussi la page lue à la suite sans JavaScript.
-- `css/parcours.css` : le mode stories du téléphone (segments, boutons Précédent et Suivant, transitions).
+- `css/parcours.css` : le mode stories du téléphone (segments, boutons Précédent et Suivant, transitions, paliers `f1` à `f6`), commun à l'accueil et aux pages de service.
 - `aristide.webp`, `wattsup-site.avif`, `og-image.png` : les images.
 - `services/<service>/index.html` : une page détaillée par offre (pour l'instant `visibilite-locale`, `site-vitrine`, `identite-visuelle`, `diagnostic`, `outil-sur-mesure` et `suivi-mensuel`), ouverte depuis un lien « Nom du service → » dans l'offre correspondante de l'accueil. Même structure partout : en-tête, illustration animée, exemples, contenu, déroulé, questions, contact.
-- `css/service.css` et `js/service.js` : la mise en page commune des pages de service et le bouton « Revoir l'exemple ». Les styles propres à une page sont dans son `<style>`, préfixés `svc-`.
+- `css/service.css` et `js/service.js` : la mise en page commune des pages de service, leur parcours en écrans sur téléphone et le bouton « Revoir l'exemple ». Les styles propres à une page sont dans son `<style>`, préfixés `svc-`.
 
 ## Outils gratuits (dépôts séparés)
 
@@ -71,5 +71,5 @@ Pour vérifier le poids du code d'une page :
 ```bash
 cat index.html css/tokens.css css/site.css css/parcours.css js/parcours.js | wc -c
 cat en/index.html css/tokens.css css/site.css css/parcours.css js/parcours.js | wc -c
-cat services/visibilite-locale/index.html css/tokens.css css/site.css css/service.css js/service.js | wc -c
+cat services/visibilite-locale/index.html css/tokens.css css/site.css css/service.css css/parcours.css js/service.js | wc -c
 ```
