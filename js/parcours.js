@@ -63,8 +63,8 @@ d.addEventListener('keydown',e=>{if(!on||e.altKey||e.ctrlKey||e.metaKey)return;i
   const spy=()=>{raf=0;if(on)return;const y=innerHeight*.3;let k=-1;secs.forEach((s,j)=>{if(s&&s.getBoundingClientRect().top<=y)k=j});const a=links[k]||null;if(a!==act){act&&act.removeAttribute('aria-current');a&&a.setAttribute('aria-current','true');act=a;if(!nav.matches(':hover'))put(a)}};
   links.forEach(a=>a.addEventListener('pointerenter',()=>put(a)));nav.addEventListener('pointerleave',()=>put(act));
   addEventListener('scroll',()=>raf||(raf=requestAnimationFrame(spy)),{passive:true});addEventListener('resize',spy);spy();requestAnimationFrame(()=>ink.classList.add('ready'))}
-// Vers l'atelier : la vignette de la carte porte le même nom que la maquette de l'atelier, pour s'y agrandir (View Transitions)
-{const v=d.querySelector('.v-at'),card=v&&v.closest('li');if(v){card.addEventListener('click',e=>{if(e.target.closest('a'))v.style.viewTransitionName='atelier'});
+// Retour de l'atelier : sa maquette se range dans la vignette de la carte, qui porte alors le même nom (View Transitions). À l'aller, l'atelier s'ouvre dans un nouvel onglet
+{const v=d.querySelector('.v-at');if(v){
   addEventListener('pagereveal',()=>{const f=window.navigation&&navigation.activation&&navigation.activation.from,r=v.getBoundingClientRect();v.style.viewTransitionName=f&&/\/atelier\/$/.test(new URL(f.url).pathname)&&r.top<innerHeight&&r.bottom>0?'atelier':''});
   addEventListener('pageshow',()=>setTimeout(()=>v.style.viewTransitionName='',600))}}
 mq.addEventListener('change',set);set();

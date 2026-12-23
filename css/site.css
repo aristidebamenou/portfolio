@@ -344,7 +344,7 @@ a:not([class]):focus-visible { border-radius: var(--radius-sm); }
 @media (min-width: 1024px) { .works { gap: var(--space-5); } .work-v { height: 128px; } .works li:first-child .work-v { min-height: 200px; } .v-1001 strong { font-size: var(--text-4xl); } .works li:first-child h3 { font-size: var(--text-xl); } .v-ab .brand { font-size: var(--text-xl); } }
 .stories .to-contact { display: none; }
 
-/* Entre deux pages du site : fondu enchaîné court ; la vignette de l'atelier s'agrandit en maquette (le nom est posé par parcours.js au clic) */
+/* Entre deux pages du site : fondu enchaîné court ; au retour de l'atelier, sa maquette se range dans la vignette de la carte (le nom est posé par parcours.js) */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   ::view-transition-group(root) { animation-duration: .2s; }
