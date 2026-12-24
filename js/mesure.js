@@ -3,7 +3,7 @@
    COMPTEUR est la seule valeur à renseigner : le nom choisi sur goatcounter.com (« exemple » pour exemple.goatcounter.com). Vide, rien n'est envoyé. */
 (() => {
   'use strict';
-  const COMPTEUR = '';
+  const COMPTEUR = 'repas';
   /* visites non comptées dans ce navigateur, sur demande (bouton de la page Confidentialité) ; même clé que GoatCounter */
   const CLE = 'skipgc';
   const refus = () => { try { return localStorage.getItem(CLE) === 't'; } catch (e) { return false; } };
