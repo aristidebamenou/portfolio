@@ -23,7 +23,7 @@ Courtes (200 à 450 ms), coupées pour les visiteurs qui demandent moins d'anima
 
 - Chiffres qui comptent : les chiffres de production partent de 0 une fois, quand ils arrivent à l'écran. Le chiffre final est écrit dans le HTML (`js/parcours.js`).
 - Soulignement qui suit : dans le menu d'ordinateur, une ligne verte glisse vers la section affichée et vers le lien survolé (`.anchors .ink`).
-- Élément partagé : entre deux pages du site, un fondu court (View Transitions). Dès 1024 px, la planche de l'atelier identité s'agrandit en maquette de l'atelier, et la maquette se range dans la vignette de la carte Ateliers au retour sur l'accueil (à l'aller, les ateliers s'ouvrent dans un nouvel onglet) : même `view-transition-name: atelier` des deux côtés.
+- Élément partagé : entre deux pages du site, un fondu court (View Transitions). Dès 1024 px, la maquette de l'atelier site se range dans la vignette de la carte Ateliers au retour sur l'accueil (à l'aller, les ateliers s'ouvrent dans un nouvel onglet) : même `view-transition-name: atelier` des deux côtés.
 - Bouton qui devient barre : au téléchargement de l'image d'un atelier, le bouton se resserre en barre de progression, puis affiche « Image téléchargée ✓ ».
 
 ## Aperçu local
@@ -55,7 +55,7 @@ Puis ouvrir http://localhost:8000. Les stories ne s'affichent que sous 640 px de
 
 Les outils gratuits vivent dans trois dépôts privés, avec leur code, leurs données et leur historique :
 
-- [`atelier`](https://github.com/aristidebamenou/atelier) : les deux ateliers (site d'une page et identité visuelle), FR et EN, avec `fonts/atelier/`.
+- [`atelier`](https://github.com/aristidebamenou/atelier) : les deux ateliers (site d'une page et atelier de marque), FR et EN, avec `fonts/atelier/`.
 - [`repas`](https://github.com/aristidebamenou/repas) : « Ma semaine de repas », FR et EN, avec ses données, ses tests et le script des prix relevés.
 - [`atelier-api`](https://github.com/aristidebamenou/atelier-api) : le Cloudflare Worker (contacts, IA, e-mails, page `/admin`) et son workflow de mise en ligne ; ses secrets sont à créer dans ce dépôt.
 
