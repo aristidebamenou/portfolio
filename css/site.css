@@ -403,3 +403,5 @@ main:has(.recruiters) ~ .site-footer { border-top: 1px solid var(--color-pro-lin
   @view-transition { navigation: auto; }
   ::view-transition-group(root) { animation-duration: .2s; }
 }
+/* Petite tablette : les quatre liens du menu restent sur une ligne */
+@media (min-width: 640px) and (max-width: 799px) { .anchors { gap: 0; } .anchors a { padding-inline: var(--space-1); white-space: nowrap; } .site-header { gap: var(--space-3); } }
