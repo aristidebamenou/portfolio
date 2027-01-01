@@ -50,7 +50,6 @@
   /* Le mur des ateliers, repris de l'outil : il annonce la salle où l'on entre */
   --mur: #35604E;
   --mur-clair: #517666;
-  --color-mur-muted: #D3DBD5;
 
   /* 3 polices hébergées, sous-ensemble latin */
   --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;

@@ -103,7 +103,6 @@ a { color: var(--color-link); text-underline-offset: 3px; }
 
 /* Cartes plates */
 .card > .container, .contact-card { padding: var(--space-5); border: 1px solid var(--color-line); border-radius: var(--radius); background: var(--color-card); }
-.group-head { margin-bottom: var(--space-5); }
 .proofs { display: grid; gap: var(--space-block); }
 
 /* 1001mots */
@@ -148,23 +147,6 @@ a { color: var(--color-link); text-underline-offset: 3px; }
 /* Offres */
 /* Section sur teinte : ses cartes repassent sur papier pour rester visibles */
 .alt { --color-card: var(--papier); background: var(--teinte); border-block: 1px solid var(--color-line); }
-/* Les ateliers : un mur pleine largeur, les œuvres dans leur cadre, le texte dessous comme un cartel */
-.mur { background: radial-gradient(70% 90% at 62% 0%, var(--mur-clair), var(--mur) 75%); color: var(--papier); }
-.mur .kicker, .mur-lead, .mur-texte p, .mur-note { color: var(--color-mur-muted); }
-.mur h2, .mur h3 { color: inherit; }
-.mur-lead { max-width: 60ch; margin: 0; }
-.mur-salle { display: grid; gap: var(--space-5); margin-top: var(--space-5); }
-.mur-marques { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
-.mur-vue img { display: block; width: 100%; height: auto; border: 6px solid var(--encre); }
-.mur-texte { margin-top: var(--space-4); }
-.mur-texte h3 { margin-bottom: var(--space-1); }
-.mur-texte p { margin: 0 0 var(--space-4); font-size: var(--text-md); line-height: 1.5; }
-.mur-note { margin: var(--space-5) 0 0; font-size: var(--text-sm); }
-.btn-mur { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-5); border: 1px solid var(--papier); border-radius: var(--radius-control); background: var(--papier); color: var(--encre); font-weight: 600; line-height: 1.3; text-align: center; text-decoration: none; }
-.mur :focus-visible { outline-color: var(--papier); }
-@media (hover: hover) { .btn-mur:hover { background: var(--encre); border-color: var(--encre); color: var(--papier); } }
-.entry-mur { border-color: var(--mur); background: var(--mur); color: var(--papier); }
-.entry-mur :is(span, i) { color: var(--color-mur-muted); }
 .choices { display: grid; gap: var(--space-3); margin-top: var(--space-5); }
 .choices .entry { padding-right: var(--space-7); position: relative; }
 .choices .entry::after { content: "→"; position: absolute; right: var(--space-4); top: 50%; translate: 0 -50%; color: var(--color-link); font-weight: 600; }
@@ -256,11 +238,7 @@ main:has(.recruiters) ~ .site-footer { border-top: 1px solid var(--color-pro-lin
   .offers .see-also { margin: var(--space-3) 0 0; font-size: var(--text-sm); line-height: 1.5; }
   .offers .see-also a { color: var(--color-link); }
   .offers .see-also a:hover { color: var(--color-link-hover); }
-  .mur.band { padding-block: var(--space-7) var(--space-8); scroll-margin-top: -28px; }
-  .mur-salle { gap: var(--space-7); margin-top: var(--space-6); }
-  .mur-vue img { border-width: 8px; box-shadow: 0 2px 4px rgb(0 0 0 / .25), 0 12px 24px rgb(0 0 0 / .25); }
-  .group-head { margin-bottom: var(--space-6); }
-  /* La section suivante porte déjà l'action : pas de lien en double */
+    /* La section suivante porte déjà l'action : pas de lien en double */
   .to-contact, .contact-card .switch, #recrutement .switch { display: none; }
   .panels > .container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .method-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
@@ -329,61 +307,68 @@ main:has(.recruiters) ~ .site-footer { border-top: 1px solid var(--color-pro-lin
 
 /* Appels à l'action */
 
-/* Réalisations sur ordinateur et tablette : 1001mots et ses chiffres en bandeau, puis trois projets montrés par leur image ; le détail reste dans les stories */
-.works { display: none; }
+/* Réalisations : cinq projets à égalité, même carte et même image, puis une invitation. Sur téléphone, la même liste en lignes */
+.works { display: grid; gap: var(--space-4); margin: var(--space-5) 0 0; padding: 0; list-style: none; }
+.works li { display: grid; grid-template-columns: 88px minmax(0, 1fr); column-gap: var(--space-4); align-content: center; }
+.works li > * { grid-column: 2; }
+.works .kicker { margin-bottom: var(--space-1); }
+.works h3 { margin: 0 0 var(--space-1); font-size: var(--text-md); line-height: 1.3; }
+.works li > p:not(.kicker, .work-liens) { display: none; }
+.works :is(a:not(.btn-ghost), .mono) { font-size: var(--text-sm); }
+.work-liens { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: 0; }
+.works .work-suite { display: none; }
+.works .work-v { grid-area: 1 / 1 / span 4; align-self: start; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--color-line); }
+.work-v img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+/* Le mur des ateliers : trois marques dans leur cadre */
+.v-mur { display: grid; grid-template-columns: repeat(3, auto); place-content: center; gap: 6%; background: radial-gradient(70% 90% at 62% 0%, var(--mur-clair), var(--mur) 75%); }
+.work-v.v-mur { border-color: var(--mur); }
+.v-mur img { width: auto; height: auto; max-width: 100%; border: 1px solid var(--encre); }
+/* 1001mots : ce que la plateforme compte */
+.v-1001 { display: grid; align-content: center; background: var(--color-panel); color: var(--color-panel-text); }
+.v-1001 p { margin: 0; text-align: center; }
+.v-1001 p:not(:first-child), .v-1001 span { display: none; }
+.v-1001 strong { font: 500 var(--text-md)/1.1 var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Watt's Up : la carte posée sur le fond de la marque, coupée en bas comme un téléphone qui dépasse */
+.v-watts { display: grid; justify-items: center; padding: 6% 6% 0; background: var(--color-wattsup-edge); }
+.v-watts img { width: 72%; }
+.v-ab { display: grid; place-items: center; background: var(--color-card); }
+.v-ab b { font: 700 var(--text-xs)/1 var(--font-title); display: inline-block; white-space: nowrap; transform: scale(.7); }
+.v-ab span { display: none; }
+.works-note { margin: var(--space-3) 0 0; font-size: var(--text-sm); line-height: 1.3; color: var(--color-muted); }
 @media (min-width: 640px) {
-  .proofs { display: none; }
-  .works { display: grid; gap: var(--space-7) var(--space-5); padding: 0; list-style: none; }
-  .works h3 { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
-  .works p:not(.kicker) { font-size: var(--text-md); line-height: 1.5; color: var(--color-muted); }
+  .proofs, .works-note { display: none; }
+  .works { gap: var(--space-7) var(--space-5); margin-top: var(--space-6); }
+  .works li { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: var(--space-6); justify-items: start; }
+  .works .kicker { margin-bottom: var(--space-2); }
+  .works h3 { margin-bottom: var(--space-2); font-size: var(--text-lg); }
+  .works li > p:not(.kicker, .work-liens) { display: block; font-size: var(--text-md); line-height: 1.5; color: var(--color-muted); }
+  .works :is(a:not(.btn-ghost), .mono) { font-size: inherit; }
   .works .mono { font-size: var(--text-sm); color: var(--color-muted); }
-  .works li:not(.work-une) { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: 1fr auto auto auto auto 1fr; column-gap: var(--space-6); justify-items: start; }
-  .works li:not(.work-une) > * { grid-column: 2; }
-  .works li:not(.work-une) > .kicker { grid-row: 2; }
-  .works li:not(.work-une) > h3 { grid-row: 3; }
-  .works li:not(.work-une) > p:not(.kicker) { grid-row: 4; }
-  .works li:not(.work-une) > :is(a, .mono) { grid-row: 5; }
-  .work-v { grid-area: 1 / 1 / -1 !important; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--color-line); }
-  .work-v img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  /* Watt's Up : la carte posée sur le fond de la marque, coupée en bas comme un téléphone qui dépasse */
-  .v-watts { display: grid; justify-items: center; padding: var(--space-5) var(--space-5) 0; background: var(--color-wattsup-edge); }
-  .v-watts img { width: 72%; }
-  .v-ab { display: grid; place-items: center; background: var(--color-card); }
-  .v-ab > div { display: grid; gap: var(--space-2); width: 84%; align-content: center; padding: var(--space-5) var(--space-4); border-bottom: var(--space-5) solid var(--encre); background: var(--papier); }
-  .v-ab b { font: 700 var(--text-base)/1 var(--font-title); white-space: nowrap; }
-  .v-ab span { font-size: var(--text-sm); font-weight: 600; }
-  /* 1001mots : à gauche le projet, à droite ce qu'il compte */
-  .work-une { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); align-items: center; padding: var(--space-6); background: var(--color-panel); color: var(--color-panel-text); }
-  .work-une > div > :last-child { margin-bottom: 0; }
-  .works .work-une h3 { font-size: var(--text-xl); }
-  .works .work-une p, .work-une .kicker { color: var(--color-panel-muted); }
-  .work-une a { color: inherit; }
-  .v-1001 p { margin: 0; padding-block: var(--space-3); border-top: 1px solid var(--color-pro-line); }
+  .works .work-v { grid-row: 1 / span 5; align-self: center; }
+  .works .work-suite { display: grid; }
+  .v-mur img { border-width: 5px; box-shadow: 0 2px 4px rgb(0 0 0 / .25), 0 8px 16px rgb(0 0 0 / .25); }
+  .work-v.v-mur { padding: 0 6%; }
+  .v-1001 { padding: 0 var(--space-5); }
+  .v-1001 p, .v-1001 p:not(:first-child) { display: grid; padding-block: var(--space-1); border-top: 1px solid var(--color-pro-line); text-align: left; }
   .v-1001 p:first-child { border-top: 0; }
-  .v-1001 strong { display: block; color: var(--color-panel-text); font: 500 var(--text-2xl)/1.1 var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .v-1001 span { display: block; font-size: var(--text-sm); line-height: 1.2; color: var(--color-panel-muted); }
+  .v-1001 strong { font-size: var(--text-lg); }
+  .v-ab > div { display: grid; gap: var(--space-2); width: 84%; align-content: center; padding: var(--space-5) var(--space-4); border-bottom: var(--space-5) solid var(--encre); background: var(--papier); }
+  .v-ab b { font-size: var(--text-base); transform: none; }
+  .v-ab span { display: block; font-size: var(--text-sm); font-weight: 600; }
 }
 @media (min-width: 900px) {
   .works { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .works .work-une { grid-column: 1 / -1; column-gap: var(--space-7); }
-  .works li:not(.work-une) { display: flex; flex-direction: column; align-items: flex-start; }
-  .works li:not(.work-une) > p:not(.kicker) { flex: 1; }
-  .work-v { margin-bottom: var(--space-4); }
+  .works li { display: flex; flex-direction: column; align-items: flex-start; }
+  .works li > p:not(.kicker, .work-liens) { flex: 1; }
+  .works .work-v { align-self: stretch; margin-bottom: var(--space-4); }
+  .works .work-suite { display: flex; justify-content: center; padding: var(--space-6); border: 1px solid var(--color-line); background: var(--color-card); }
+  .works li.work-suite > p:not(.kicker, .work-liens) { flex: none; margin-bottom: var(--space-4); }
   .v-ab b { font-size: var(--text-xl); }
-  .offers .btn-ghost { padding-inline: var(--space-4); }
-  .v-1001 p { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-5); align-items: baseline; }
-  .v-1001 strong { min-width: 5.4em; }
-  .mur-salle { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .mur-piece { display: grid; grid-template-rows: 1fr auto; }
-  .mur-vue { align-self: center; }
-  .mur-lead { max-width: none; }
-  .mur-salle { margin-top: var(--space-5); }
+  .v-1001 p, .v-1001 p:not(:first-child) { padding-block: var(--space-2); }
+  .v-1001 strong { font-size: var(--text-xl); }
   .v-ab > div { aspect-ratio: 85 / 55; }
-}
-/* Le bouton à droite du texte : les deux entrées se voient sans défiler sur un portable */
-@media (min-width: 1280px) {
-  .mur-texte { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-5); align-items: center; }
-  .mur-texte p { grid-column: 1; margin: 0; }
-  .mur-texte .btn-mur { grid-area: 1 / 2 / span 2; }
+  .offers .btn-ghost { padding-inline: var(--space-4); }
 }
 /* Offres dès 900 px : la première sur toute la largeur, son aperçu à droite, puis les trois autres en colonnes aux lignes communes */
 @media (min-width: 900px) {

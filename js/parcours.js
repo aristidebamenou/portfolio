@@ -3,7 +3,7 @@
 {
 const d=document,b=d.body,$=i=>d.getElementById(i),en=d.documentElement.lang=='en';
 const C=['deroule','contact'];
-const P={ateliers:['ateliers',...C],outil:['besoin','offre','cas',...C],site:['besoin','offre-site','sites',...C],suivi:['besoin','offre-suivi','cas',...C],identite:['besoin','offre-identite','sites',...C],recrutement:['cv','impact','parcours-pro','methode-dev','recrutement']};
+const P={realisations:['realisations',...C],outil:['besoin','offre','cas',...C],site:['besoin','offre-site','sites',...C],suivi:['besoin','offre-suivi','cas',...C],identite:['besoin','offre-identite','sites',...C],recrutement:['cv','impact','parcours-pro','methode-dev','recrutement']};
 const seg=$('segments'),prev=$('prev'),next=$('next'),tc=$('top-contact'),rm=matchMedia('(prefers-reduced-motion: reduce)'),mq=matchMedia('(max-width: 639px)');
 let on=0,path=null,i=-1,cur=null,swiped=0,hinted=0,ht;
 const title=id=>$(id).querySelector('h1,h2').textContent;
@@ -27,7 +27,7 @@ function go(p,n,dir,focus){
   b.dataset.tone=el.dataset.tone||'';b.classList.toggle('at-home',!p);fit(el);
   seg.innerHTML=p?P[p].map((id,k)=>`<button type="button" data-k="${k}"${k<i?' class="done"':''}${k==i?' aria-current="step"':''} aria-label="${title(id)}, ${en?'screen':'écran'} ${k+1} ${en?'of':'sur'} ${P[p].length}"></button>`).join(''):'';
   next.hidden=!!p&&(i==P[p].length-1||el.id=='besoin');
-  {const a=p=='recrutement'?A.r:(el.id!='besoin'&&A[p])||A.c;act.hidden=end||el.id=='ateliers';act.className=a.className;act.href=a.href;act.textContent=a.textContent;act.target=a.target;act.rel=a.rel}
+  {const a=p=='recrutement'?A.r:(el.id!='besoin'&&A[p])||A.c;act.hidden=end;act.className=a.className;act.href=a.href;act.textContent=a.textContent;act.target=a.target;act.rel=a.rel}
   end?tc.setAttribute('aria-current','location'):tc.removeAttribute('aria-current');tc.href=p=='recrutement'?'#recrutement':'#contact';
   history.replaceState(null,'','#'+el.id);
   if(el.id=='impact')count(el);
