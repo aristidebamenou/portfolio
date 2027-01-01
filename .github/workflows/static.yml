@@ -88,10 +88,13 @@ jobs:
       - name: Minify JS and CSS
         # Lighter pages (rule: 100 KB per page). Sources in the repo stay readable; only the published copy is minified.
         run: |
-          npm install --no-save --no-package-lock --prefix /tmp/min terser@5 lightningcss-cli@1
+          npm install --no-save --no-package-lock --prefix /tmp/min terser@5 lightningcss-cli@1 esbuild@0.28.2
           for f in _site/js/*.js; do /tmp/min/node_modules/.bin/terser "$f" --compress --mangle --output "$f"; done
           for f in _site/js/repas/*.js; do /tmp/min/node_modules/.bin/terser "$f" --module --compress --mangle --output "$f"; done
           for f in _site/css/*.css; do /tmp/min/node_modules/.bin/lightningcss --minify "$f" -o "$f"; done
+      - name: Assembler les ateliers
+        # js/marque/ en un seul fichier, et une version par fichier tirée de son contenu (script du dépôt atelier). En cas d'échec, le site en ligne reste tel quel
+        run: if [ -f outils/assembler.mjs ]; then NODE_PATH=/tmp/min/node_modules node outils/assembler.mjs _site; fi
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
