@@ -8,7 +8,7 @@
 /* Barres du haut et du bas : leur couleur suit le ton de l'écran */
 .stories :is(.site-header, .story-nav) { position: fixed; left: 0; right: 0; z-index: 3; display: flex; align-items: center; gap: var(--space-3); padding-inline: var(--space-4); color: var(--color-text); border: 0; }
 .stories .site-header { top: 0; padding-top: calc(var(--space-3) + env(safe-area-inset-top, 0px)); }
-.stories .brand { color: inherit; margin-right: 0; }
+.stories .brand { color: inherit; margin-right: 0; font-size: var(--text-lg); }
 .stories .story-nav { bottom: 0; justify-content: space-between; padding-block: var(--space-2) calc(var(--space-2) + env(safe-area-inset-bottom, 0px)); }
 /* Elles ont le fond de l'écran : un écran qu'on fait défiler passe dessous sans se voir */
 .stories :is(.site-header, .story-nav) { background: var(--color-bg); }
@@ -22,7 +22,7 @@
 /* Segments : celui en cours en encre (la couleur du texte), les autres estompés */
 .stories .segments { display: flex; flex: 1; gap: var(--space-1); }
 .segments button { flex: 1; display: flex; align-items: center; height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
-.segments button::before { content: ""; flex: 1; height: 4px; border-radius: var(--radius-pill); background: currentColor; opacity: .2; transition: opacity .2s; }
+.segments button::before { content: ""; flex: 1; height: 4px; border-radius: var(--radius-control); background: currentColor; opacity: .2; transition: opacity .2s; }
 .segments .done::before { opacity: .5; }
 .segments [aria-current]::before { opacity: 1; }
 
@@ -60,7 +60,7 @@
 .stories :is(.card, .panels, #contact) > .container { padding: 0; border: 0; background: none; height: auto; }
 .stories .panel { padding: 0; background: none; }
 .stories .panels > .container { gap: var(--space-7); }
-.stories .brandboard { border-radius: var(--radius-md); padding: var(--space-4); }
+.stories .brandboard { border-radius: var(--radius); padding: var(--space-4); }
 .stories .board-shot img { max-height: 30vh; max-height: 30dvh; width: auto; }
 .stories .showcase-body { padding: var(--space-5) 0 0; }
 
@@ -208,7 +208,7 @@
 .stories [data-part=a] .svc-proof, .stories [data-part=b] :is(.svc-cases, .svc-cases-title),
 .stories .svc-replay { display: none; }
 .stories .svc-hero > .container { grid-template-columns: minmax(0, 1fr); }
-.stories .alt { border: 0; }
+.stories .alt { --color-card: var(--teinte); border: 0; }
 .stories .svc-proof { margin: 0; padding: 0; border: 0; background: none; }
 .stories .tool-card { border-top: 0; }
 .stories .story-nav .off { visibility: hidden; }

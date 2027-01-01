@@ -6,7 +6,7 @@
 .svc-hero .facts { max-width: 48ch; }
 
 /* Illustration animée : chaque étape [data-step] arrive à son --delay ; sans animation, l'état final */
-.svc-demo { margin: 0; padding: var(--space-5); border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-card); }
+.svc-demo { margin: 0; padding: var(--space-5); border: 1px solid var(--color-line); border-radius: var(--radius); background: var(--color-card); }
 .svc-replay { justify-self: start; margin-top: var(--space-3); }
 .svc-replay[hidden] { display: none; }
 
@@ -15,7 +15,7 @@
 .svc-atelier > * { margin: 0; }
 .svc-atelier h2 { font-size: var(--text-2xl); }
 .svc-atelier label { display: grid; gap: var(--space-1); font-size: var(--text-md); font-weight: 600; }
-.svc-atelier :is(input, select) { width: 100%; min-height: 48px; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-bg); color: var(--color-text); font: 400 var(--text-base)/1.5 var(--font-body); }
+.svc-atelier :is(input, select) { width: 100%; min-height: 48px; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius); background: var(--color-bg); color: var(--color-text); font: 400 var(--text-base)/1.5 var(--font-body); }
 .svc-atelier ::placeholder { color: var(--color-faint); opacity: 1; }
 .svc-atelier .btn { justify-self: start; }
 
@@ -36,19 +36,19 @@
 [data-step="strike"]::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: currentColor; transform-origin: left; }
 
 /* Coche dans une pastille de validation : le mot dit l'état, la couleur le confirme */
-.svc-ok { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-3); border: 1px solid var(--color-success-line); border-radius: var(--radius-pill); background: var(--color-success-bg); color: var(--color-success-text); font-size: var(--text-sm); font-weight: 600; line-height: 1.5; }
+.svc-ok { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-3); border: 1px solid var(--color-success-line); border-radius: var(--radius-control); background: var(--color-success-bg); color: var(--color-success-text); font-size: var(--text-sm); font-weight: 600; line-height: 1.5; }
 .svc-ok::before { content: ""; flex: none; width: 10px; height: 6px; margin-bottom: 3px; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(-45deg); }
 
 /* À quoi ça ressemble chez vous */
 .svc-cases { display: grid; gap: var(--space-3); margin-top: var(--space-5); }
-.svc-case { display: flex; flex-direction: column; padding: var(--space-5); border: 1px solid var(--color-line); border-radius: var(--radius-md); background: var(--color-card); }
+.svc-case { display: flex; flex-direction: column; padding: var(--space-5); border: 1px solid var(--color-line); border-radius: var(--radius); background: var(--color-card); }
 .svc-case > p:not(.kicker) { margin: 0; font-size: var(--text-md); line-height: 1.6; color: var(--color-muted); }
 .svc-case > p.svc-case-cta { margin-top: auto; padding-top: var(--space-3); }
 .svc-case-cta a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 
 /* Ce que je peux mettre en place, et la sécurité incluse */
 .svc-split > .container { display: grid; gap: var(--space-6); align-items: start; }
-.svc-safe { padding: var(--space-5); border: 1px solid var(--color-success-line); border-radius: var(--radius-md); background: var(--color-success-bg); color: var(--color-success-text); }
+.svc-safe { padding: var(--space-5); border: 1px solid var(--color-success-line); border-radius: var(--radius); background: var(--color-success-bg); color: var(--color-success-text); }
 .svc-safe p { margin: 0; font-size: var(--text-md); line-height: 1.6; }
 
 /* Vos questions */
@@ -58,7 +58,7 @@
 .svc-faq summary::-webkit-details-marker { display: none; }
 .svc-faq summary::after { content: "+"; flex: none; font: 500 var(--text-lg)/1 var(--font-mono); color: var(--color-link); }
 .svc-faq details[open] summary::after { content: "−"; }
-.svc-faq summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: var(--radius-sm); }
+.svc-faq summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: var(--radius); }
 .svc-faq details p { color: var(--color-muted); }
 
 @media (min-width: 640px) {
