@@ -14,6 +14,7 @@
 .stories :is(.site-header, .story-nav) { background: var(--color-bg); }
 [data-tone=dark] :is(.site-header, .story-nav) { color: var(--color-panel-text); background: var(--color-panel); }
 [data-tone=pro] :is(.site-header, .story-nav) { color: var(--color-pro-text); background: var(--color-pro); }
+[data-tone=mur] :is(.site-header, .story-nav) { color: var(--papier); background: var(--mur); }
 .at-home :is(.story-nav, .segments) { visibility: hidden; }
 
 /* Sur l'écran de contact, Contact est masqué mais garde sa place */
@@ -53,6 +54,29 @@
 .stories .screen.is-in { visibility: visible; z-index: 1; }
 .stories .screen.is-out { visibility: visible; }
 .stories [data-tone=pro] { background: var(--color-pro); color: var(--color-pro-text); }
+/* Les ateliers : le mur occupe l'écran, les œuvres d'abord, puis les deux entrées */
+.stories .mur { background: var(--mur); color: var(--papier); }
+.stories .mur-salle { gap: var(--space-5); margin-top: var(--space-4); }
+.stories .mur-marques { gap: var(--space-2); }
+.stories .mur-vue img { border-width: 4px; }
+.stories .mur-texte { margin-top: var(--space-3); }
+.stories .mur-texte p { margin-bottom: var(--space-3); }
+.stories .btn-mur { min-height: 44px; }
+.stories .mur-note { margin-top: var(--space-3); }
+[data-tone=mur] .tap-flash, [data-tone=mur] .tap-demo { color: var(--papier); }
+.stories .f1 .mur-texte p, .stories .f1 .mur-note { font-size: var(--text-xs); line-height: 1.4; }
+.stories .f1 .mur-salle { gap: var(--space-4); }
+.stories .f2 .mur-lead { font-size: var(--text-sm); line-height: 1.5; }
+.stories .f2 .mur-vue { width: 82%; }
+.stories .f3 .mur-texte p { display: none; }
+.stories .f3 .mur-texte { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.stories .f3 .mur-texte h3 { margin: 0; font-size: var(--text-md); }
+.stories .f3 .mur-texte h3 { flex: 1; }
+.stories .f3 .btn-mur { flex: none; max-width: 58%; padding-inline: var(--space-4); font-size: var(--text-sm); }
+.stories .f6 .btn-mur { padding-inline: var(--space-3); }
+.stories .f4 .mur-lead { display: none; }
+.stories .f4 .mur-vue { width: 64%; }
+.stories .f6 .mur-vue { width: 48%; }
 .stories #impact { background: var(--color-panel); color: var(--color-panel-text); }
 .stories #impact .live { color: var(--color-panel-link); }
 
@@ -141,6 +165,7 @@
 
 /* Accueil : les deux chemins côte à côte, puis un titre plus petit */
 .stories .f1 .entries { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.stories .f1 .entry-mur { grid-column: 1 / -1; }
 .stories .f1 .entries .entry { flex-direction: row; align-items: center; justify-content: space-between; padding: var(--space-3); }
 .stories .f1 .entries b { font-size: var(--text-md); }
 .stories .f1 .entries i { font-size: 0; }
@@ -150,8 +175,6 @@
 .stories .f2 .lead { font-size: var(--text-md); line-height: 1.5; margin-bottom: 0; }
 .stories .f3 h1.display { font-size: var(--text-2xl); }
 .stories #accueil.f3 :is(.photo, .kicker) { margin-bottom: var(--space-3); }
-.stories .f3 .hero-tools { margin-top: var(--space-3); }
-.stories .f4 .hero-tools { display: none; }
 
 /* De quoi avez-vous besoin : les outils gratuits sur une ligne, puis les choix sans leur phrase */
 .stories .f1 .choices .tools { padding: var(--space-3) var(--space-4); }

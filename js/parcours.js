@@ -3,7 +3,7 @@
 {
 const d=document,b=d.body,$=i=>d.getElementById(i),en=d.documentElement.lang=='en';
 const C=['deroule','contact'];
-const P={outil:['besoin','offre','cas',...C],site:['besoin','offre-site','sites',...C],suivi:['besoin','offre-suivi','cas',...C],identite:['besoin','offre-identite','sites',...C],recrutement:['cv','impact','parcours-pro','methode-dev','recrutement']};
+const P={ateliers:['ateliers',...C],outil:['besoin','offre','cas',...C],site:['besoin','offre-site','sites',...C],suivi:['besoin','offre-suivi','cas',...C],identite:['besoin','offre-identite','sites',...C],recrutement:['cv','impact','parcours-pro','methode-dev','recrutement']};
 const seg=$('segments'),prev=$('prev'),next=$('next'),tc=$('top-contact'),rm=matchMedia('(prefers-reduced-motion: reduce)'),mq=matchMedia('(max-width: 639px)');
 let on=0,path=null,i=-1,cur=null,swiped=0,hinted=0,ht;
 const title=id=>$(id).querySelector('h1,h2').textContent;
@@ -27,7 +27,7 @@ function go(p,n,dir,focus){
   b.dataset.tone=el.dataset.tone||'';b.classList.toggle('at-home',!p);fit(el);
   seg.innerHTML=p?P[p].map((id,k)=>`<button type="button" data-k="${k}"${k<i?' class="done"':''}${k==i?' aria-current="step"':''} aria-label="${title(id)}, ${en?'screen':'écran'} ${k+1} ${en?'of':'sur'} ${P[p].length}"></button>`).join(''):'';
   next.hidden=!!p&&(i==P[p].length-1||el.id=='besoin');
-  {const a=p=='recrutement'?A.r:(el.id!='besoin'&&A[p])||A.c;act.hidden=end;act.className=a.className;act.href=a.href;act.textContent=a.textContent;act.target=a.target;act.rel=a.rel}
+  {const a=p=='recrutement'?A.r:(el.id!='besoin'&&A[p])||A.c;act.hidden=end||el.id=='ateliers';act.className=a.className;act.href=a.href;act.textContent=a.textContent;act.target=a.target;act.rel=a.rel}
   end?tc.setAttribute('aria-current','location'):tc.removeAttribute('aria-current');tc.href=p=='recrutement'?'#recrutement':'#contact';
   history.replaceState(null,'','#'+el.id);
   if(el.id=='impact')count(el);
@@ -59,13 +59,9 @@ $('parcours').addEventListener('pointerup',e=>{if(!on)return;const dx=e.clientX-
 d.addEventListener('keydown',e=>{if(!on||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key=='ArrowRight'||e.key=='PageDown'){e.preventDefault();fwd()}else if(e.key=='ArrowLeft'||e.key=='PageUp'){e.preventDefault();back()}else if(e.key=='Escape')go(null,-1,-1,1)});
 // Soulignement qui suit : une ligne glisse vers la section où l'on est, et vers le lien survolé (page d'ordinateur)
 {const nav=d.querySelector('.anchors'),ink=d.createElement('i'),links=[...nav.querySelectorAll('a')],secs=links.map(a=>$(a.hash.slice(1)));ink.className='ink';ink.setAttribute('aria-hidden','true');nav.append(ink);
-  let act=null,raf=0;const put=a=>{if(a){const jump=!ink.classList.contains('on');jump&&ink.classList.remove('ready');ink.style.setProperty('--x',a.offsetLeft+8+'px');ink.style.setProperty('--w',a.offsetWidth-16);if(jump){void ink.offsetWidth;ink.classList.add('ready')}}ink.classList.toggle('on',!!a)};
+  let act=null,raf=0;const put=a=>{if(a){const jump=!ink.classList.contains('on');jump&&ink.classList.remove('ready');const m=parseFloat(getComputedStyle(a).paddingLeft);ink.style.setProperty('--x',a.offsetLeft+m+'px');ink.style.setProperty('--w',a.offsetWidth-2*m);if(jump){void ink.offsetWidth;ink.classList.add('ready')}}ink.classList.toggle('on',!!a)};
   const spy=()=>{raf=0;if(on)return;const y=innerHeight*.3;let k=-1;secs.forEach((s,j)=>{if(s&&s.getBoundingClientRect().top<=y)k=j});const a=links[k]||null;if(a!==act){act&&act.removeAttribute('aria-current');a&&a.setAttribute('aria-current','true');act=a;if(!nav.matches(':hover'))put(a)}};
   links.forEach(a=>a.addEventListener('pointerenter',()=>put(a)));nav.addEventListener('pointerleave',()=>put(act));
   addEventListener('scroll',()=>raf||(raf=requestAnimationFrame(spy)),{passive:true});addEventListener('resize',spy);spy();requestAnimationFrame(()=>ink.classList.add('ready'))}
-// Retour de l'atelier : sa maquette se range dans la vignette de la carte, qui porte alors le même nom (View Transitions). À l'aller, l'atelier s'ouvre dans un nouvel onglet
-{const v=d.querySelector('.v-at');if(v){
-  addEventListener('pagereveal',()=>{const f=window.navigation&&navigation.activation&&navigation.activation.from,r=v.getBoundingClientRect();v.style.viewTransitionName=f&&/\/atelier\/$/.test(new URL(f.url).pathname)&&r.top<innerHeight&&r.bottom>0?'atelier':''});
-  addEventListener('pageshow',()=>setTimeout(()=>v.style.viewTransitionName='',600))}}
 mq.addEventListener('change',set);set();
 }
