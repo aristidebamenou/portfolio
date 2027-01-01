@@ -58,5 +58,15 @@ window.atelierContact = (() => {
       dlg.showModal(); E.email.focus();
     });
   }
-  return { call, need, get jeton() { return jeton; } };
+  /* Les fichiers téléchargés partent aussi par e-mail au visiteur. À appeler quand /demande a répondu « mail ». Rend vrai si l'e-mail est parti */
+  async function fichiers(infos, liste) {
+    const f = new FormData();
+    f.append('infos', JSON.stringify({ ...infos, jeton }));
+    for (const b of liste) f.append('fichier', b, 'fichier');
+    try {
+      const res = await fetch(API + '/fichiers', { method: 'POST', body: f });
+      return res.ok && (await res.json()).envoye === true;
+    } catch { return false; }
+  }
+  return { call, need, fichiers, get jeton() { return jeton; } };
 })();
