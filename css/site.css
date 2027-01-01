@@ -148,7 +148,7 @@ a { color: var(--color-link); text-underline-offset: 3px; }
 /* Offres */
 /* Section sur teinte : ses cartes repassent sur papier pour rester visibles */
 .alt { --color-card: var(--papier); background: var(--teinte); border-block: 1px solid var(--color-line); }
-/* Les ateliers : un mur pleine largeur, les œuvres dans leur cadre, le texte dessous comme un cartel */
+/* Les ateliers, première des réalisations : un mur, les œuvres dans leur cadre, le texte dessous comme un cartel */
 .mur { background: radial-gradient(70% 90% at 62% 0%, var(--mur-clair), var(--mur) 75%); color: var(--papier); }
 .mur .kicker, .mur-lead, .mur-texte p, .mur-note { color: var(--color-mur-muted); }
 .mur h2, .mur h3 { color: inherit; }
@@ -256,7 +256,10 @@ main:has(.recruiters) ~ .site-footer { border-top: 1px solid var(--color-pro-lin
   .offers .see-also { margin: var(--space-3) 0 0; font-size: var(--text-sm); line-height: 1.5; }
   .offers .see-also a { color: var(--color-link); }
   .offers .see-also a:hover { color: var(--color-link-hover); }
-  .mur.band { padding-block: var(--space-7) var(--space-8); scroll-margin-top: -28px; }
+  #realisations { scroll-margin-top: calc(-1 * var(--space-9) + var(--space-3)); }
+  .mur { padding: var(--space-5) var(--space-6) var(--space-6); margin-bottom: var(--space-7); }
+  .mur > .container { padding: 0; }
+  .mur h2 { font-size: var(--text-xl); }
   .mur-salle { gap: var(--space-7); margin-top: var(--space-6); }
   .mur-vue img { border-width: 8px; box-shadow: 0 2px 4px rgb(0 0 0 / .25), 0 12px 24px rgb(0 0 0 / .25); }
   .group-head { margin-bottom: var(--space-6); }
@@ -381,6 +384,12 @@ main:has(.recruiters) ~ .site-footer { border-top: 1px solid var(--color-pro-lin
 }
 /* Le bouton à droite du texte : les deux entrées se voient sans défiler sur un portable */
 @media (min-width: 1280px) {
+  .mur > .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); column-gap: var(--space-7); }
+  .mur > .container > * { grid-column: 1 / -1; }
+  .mur > .container > :is(.kicker, h2) { grid-column: 1; margin-bottom: 0; }
+  .mur > .container > h2 { margin-top: var(--space-2); }
+  .mur > .container > .mur-lead { grid-area: 1 / 2 / span 2; align-self: end; font-size: var(--text-md); line-height: 1.5; }
+  .mur-salle { grid-template-columns: subgrid; }
   .mur-texte { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-5); align-items: center; }
   .mur-texte p { grid-column: 1; margin: 0; }
   .mur-texte .btn-mur { grid-area: 1 / 2 / span 2; }
