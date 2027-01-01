@@ -1,35 +1,35 @@
-/* CV aux couleurs du site : fond carte, encre, vert pour les liens et les étiquettes,
-   orange seulement pour le point final du nom. Polices du site embarquées. Imprimé en A4 par build.js */
-@import url("../css/tokens.css");
+/* CV à l'identité « Terminal », comme le site : encre sur papier, un seul vert, le curseur après le nom.
+   Polices du site embarquées. Imprimé en A4 par build.js */
+@import url("../css/terminal.css");
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; }
-:root { color-scheme: light; }
-body { margin: 0; background: var(--ink-50); color: var(--ink-900); font: 400 var(--text-xs)/18px var(--font-body); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.page { width: 210mm; height: 297mm; padding: 0 var(--space-7) var(--space-6); overflow: hidden; background: var(--ink-50); }
-a { color: var(--green-500); text-decoration: none; }
+body { margin: 0; background: var(--papier); color: var(--encre); font: 400 var(--text-xs)/18px var(--font-body); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; padding: 0 var(--space-7) var(--space-6); overflow: hidden; background: var(--papier); }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 b { font-weight: 600; }
 
-/* En-tête crème unie, pleine largeur */
-header { display: grid; grid-template-columns: 1fr auto; gap: var(--space-5); align-items: end; margin: 0 calc(-1 * var(--space-7)); padding: var(--space-6) var(--space-7) var(--space-4); background: var(--ink-100); border-bottom: 1px solid var(--ink-200); }
-h1 { margin: 0; white-space: nowrap; font: 700 var(--text-3xl)/1 var(--font-title); letter-spacing: -.01em; }
-h1::after { content: "."; color: var(--orange-500); }
-.role { margin: var(--space-2) 0 0; font-size: var(--text-lg); line-height: 1.2; font-weight: 600; }
+/* En-tête sur teinte, pleine largeur */
+header { display: grid; grid-template-columns: 1fr auto; gap: var(--space-5); align-items: end; margin: 0 calc(-1 * var(--space-7)); padding: var(--space-6) var(--space-7) var(--space-4); background: var(--teinte); border-bottom: 1px solid var(--encre); }
+h1 { margin: 0; white-space: nowrap; font: 700 var(--text-3xl)/1 var(--font-title); }
+h1::after { content: ""; display: inline-block; width: .54em; height: .885em; margin-left: .1em; vertical-align: -.124em; background: var(--accent); }
+.role { margin: var(--space-3) 0 0; font-size: var(--text-lg); line-height: 1.2; font-weight: 600; }
 .contact { text-align: right; font-size: var(--text-xs); line-height: 18px; }
-.seeking { display: inline-block; white-space: nowrap; margin-top: var(--space-1); font: 500 var(--text-xs)/18px var(--font-mono); color: var(--green-500); }
+.seeking { display: inline-block; white-space: nowrap; margin-top: var(--space-1); font: 500 12px/18px var(--font-mono); }
 .summary { margin: var(--space-4) 0 0; font-size: var(--text-sm); line-height: 20px; }
 
-/* Titres de section : serif et filet, sans point */
-h2 { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-4) 0 var(--space-2); font: 700 var(--text-lg)/1.2 var(--font-title); }
-h2::after { content: ""; flex: 1; height: 1px; background: var(--ink-200); }
+/* Titres de section : chasse fixe et filet */
+h2 { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-4) 0 var(--space-2); font: 700 18px/1.2 var(--font-title); }
+h2::after { content: ""; flex: 1; height: 1px; background: var(--color-line); }
 
-.job { position: relative; padding-left: var(--space-4); margin: 0 0 var(--space-2) var(--space-1); border-left: 1px solid var(--ink-200); }
-.job::before { content: ""; position: absolute; left: -4px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink-900); }
+.job { position: relative; padding-left: var(--space-4); margin: 0 0 var(--space-2) var(--space-1); border-left: 1px solid var(--color-line); }
+.job::before { content: ""; position: absolute; left: -4px; top: 6px; width: 7px; height: 8px; background: var(--encre); }
 .job h3 { margin: 0; font-size: var(--text-sm); line-height: 20px; font-weight: 600; }
-.job h3 span { color: var(--ink-600); font-weight: 400; }
-.meta, .edu span { font: 500 var(--text-xs)/18px var(--font-mono); color: var(--ink-600); }
-.stack b, .skills b { font: 500 var(--text-xs)/18px var(--font-mono); color: var(--green-500); }
+.job h3 span { color: var(--color-muted); font-weight: 400; }
+.meta, .edu span { font: 500 12px/18px var(--font-mono); color: var(--color-muted); }
+.stack b, .skills b { font: 500 12px/18px var(--font-mono); color: var(--appui); }
 ul { margin: 0; padding-left: var(--space-4); }
-li::marker { color: var(--ink-900); }
+li { text-wrap: pretty; }
+li::marker { color: var(--encre); }
 .edu { display: grid; grid-template-columns: 1fr auto; gap: var(--space-1) var(--space-5); }
 .edu span { white-space: nowrap; }
 .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2) var(--space-5); }

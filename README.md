@@ -42,7 +42,7 @@ Puis ouvrir http://localhost:8000. Les stories ne s'affichent que sous 640 px de
 - `cv/` : les sources du CV (`cv-fr.html`, `cv-en.html`, `cv.css`). Après une modification, `node cv/build.js` régénère `cv-aristide-bamenou.pdf` et `cv-aristide-bamenou-en.pdf` à la racine (Playwright requis).
 - Les années d'expérience du site (balises `data-xp`) se calculent depuis mars 2021, à chaque visite. Celles des CV sont écrites à la main.
 - `css/terminal.css` : les polices et les valeurs de la charte (couleurs, rôles, tailles de texte en pixels entiers par paliers, espacements, rayons). Aucune valeur en dur ailleurs.
-- `css/tokens.css` : l'identité précédente. Le site ne la charge plus, mais les ateliers et le CV en dépendent encore, avec les polices Fraunces et Instrument Sans, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `og-image.png` et `og-image-en.png`. À supprimer quand ils auront changé.
+- `css/tokens.css` : l'identité précédente. Le site ne la charge plus, mais les ateliers en dépendent encore, avec les polices Fraunces et Instrument Sans, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `og-image.png` et `og-image-en.png`. À supprimer quand ils auront changé.
 - `fonts/` : les polices en woff2, sous-ensemble latin, avec leurs licences.
 - `og/` : la source des images de partage (`og-fr.html`, `og-en.html`). `node og/build.js` régénère `partage.png` et `partage-en.png` (Playwright requis).
 - `symbole.svg`, `symbole-32.png`, `symbole-180.png` : le symbole AB sur carré encre.
