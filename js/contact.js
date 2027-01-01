@@ -1,5 +1,7 @@
 /* Coordonnées du visiteur, communes aux deux ateliers et à « Ma semaine de repas » (texte d'accord propre : data-accord sur <html>). Seulement si data-api est rempli.
-   Une fenêtre demande l'e-mail (téléphone facultatif) et l'accord, une fois par onglet ; le jeton reste en mémoire.
+   Une fenêtre demande l'e-mail (téléphone facultatif), une fois par onglet ; le jeton reste en mémoire.
+   L'accord de recontact dépend de ce qu'on fait, second argument de need() : « facultatif » pour télécharger (case à cocher si l'on veut),
+   « sans » pour m'écrire (la demande suffit, rien à cocher), « obligatoire » par défaut (donner son avis sur l'outil repas, pour que je puisse y répondre).
    Si le serveur ne répond pas, need() rend null : l'action continue sans enregistrer le contact. */
 window.atelierContact = (() => {
   'use strict';
@@ -22,26 +24,46 @@ window.atelierContact = (() => {
 <h2 id="coord-titre">${t('Vos coordonnées')}</h2>
 <p class="at-help" data-why></p>
 <label>${t('Votre e-mail')} <input type="email" name="email" maxlength="120" autocomplete="email" required></label>
-<label><span>${t('Votre téléphone')} <span class="at-opt">${t('(facultatif)')}</span></span> <input type="tel" name="telephone" maxlength="20" autocomplete="tel"></label>
+<label data-tel><span>${t('Votre téléphone')} <span class="at-opt">${t('(facultatif)')}</span></span> <input type="tel" name="telephone" maxlength="20" autocomplete="tel"></label>
 <label class="at-hp" aria-hidden="true">Site web <input name="site_web" tabindex="-1" autocomplete="off"></label>
-<label class="at-check"><input type="checkbox" name="consentement" required> ${document.documentElement.dataset.accord || t("J'accepte qu'Aristide B. me recontacte au sujet de mon projet.")}</label>
-<p class="at-help">${t("Gardées 12 mois, puis effacées. Un e-mail suffit pour les faire effacer avant. Elles ne sont jamais transmises à l'IA.")} <a href="${CONF}" target="_blank" rel="noopener">${t('Vos données')}</a></p>
+<label class="at-check"><input type="checkbox" name="consentement"> <span data-accord></span></label>
+<p class="at-help"><span data-garde></span> <a href="${CONF}" target="_blank" rel="noopener">${t('Vos données')}</a></p>
 <p class="at-status" role="status"></p>
 <div class="at-row"><button class="btn" value="ok">${t('Continuer')}</button><button class="btn-ghost" value="non" formnovalidate>${t('Annuler')}</button></div>
 </form>`;
   document.body.append(dlg);
   const F = dlg.querySelector('form'), E = F.elements, st = dlg.querySelector('.at-status');
-  let pending = null;
+  const [TEL, CASE, ACCORD, GARDE] = ['[data-tel]', '.at-check', '[data-accord]', '[data-garde]'].map((s) => dlg.querySelector(s));
+  let pending = null, accord;
+  const montrer = (el, oui) => { el.style.display = oui ? '' : 'none'; };
+  // Le téléphone ne sert qu'à recontacter : sans la case cochée, il n'est pas demandé
+  const placer = () => {
+    const libre = accord === 'facultatif' && !E.consentement.checked;
+    montrer(TEL, !libre);
+    GARDE.textContent = libre ? t("Sans cette case, je ne vous écris pas le premier et votre e-mail est effacé après 30 jours. Il n'est jamais transmis à l'IA.")
+      : t("Gardées 12 mois, puis effacées. Un e-mail suffit pour les faire effacer avant. Elles ne sont jamais transmises à l'IA.");
+  };
+  function regler(a) {
+    accord = a;
+    montrer(CASE, a !== 'sans');
+    E.consentement.checked = false; E.consentement.required = a === 'obligatoire';
+    ACCORD.textContent = a === 'facultatif' ? t("Je veux bien qu'Aristide B. me recontacte au sujet de mon projet (facultatif).")
+      : document.documentElement.dataset.accord || t("J'accepte qu'Aristide B. me recontacte au sujet de mon projet.");
+    // Il apparaît sous la case, pour ne pas la déplacer sous le doigt
+    (a === 'facultatif' ? CASE : E.email.closest('label')).after(TEL);
+    placer();
+  }
+  E.consentement.addEventListener('change', placer);
   const say = (m) => { st.textContent = m; st.dataset.tone = m ? 'err' : ''; };
   F.addEventListener('submit', async (e) => {
     if (!pending) return;
     if (e.submitter && e.submitter.value === 'non') { const p = pending; pending = null; p.reject(Object.assign(new Error('annulé'), { local: true })); return; }
     e.preventDefault();
     if (!E.email.value || !E.email.checkValidity()) { E.email.focus(); return say(t('Indiquez un e-mail valide.')); }
-    if (!E.consentement.checked) { E.consentement.focus(); return say(t('Cochez la case pour que je puisse vous recontacter.')); }
+    if (accord === 'obligatoire' && !E.consentement.checked) { E.consentement.focus(); return say(t('Cochez la case pour que je puisse vous recontacter.')); }
     const btn = e.submitter; if (btn) btn.disabled = true; say('');
     try {
-      const d = await call('/contact', { email: E.email.value.trim(), telephone: E.telephone.value.trim(), consentement: true, site_web: E.site_web.value });
+      const d = await call('/contact', { email: E.email.value.trim(), telephone: TEL.style.display ? '' : E.telephone.value.trim(), consentement: accord === 'sans' ? null : E.consentement.checked, site_web: E.site_web.value });
       jeton = d.jeton; dlg.close(); const p = pending; pending = null; p.resolve(jeton);
     } catch (err) {
       // Serveur injoignable : on n'empêche pas le visiteur d'avancer (pas de jeton)
@@ -50,11 +72,11 @@ window.atelierContact = (() => {
     } finally { if (btn) btn.disabled = false; }
   });
   dlg.addEventListener('cancel', () => { if (pending) { const p = pending; pending = null; p.reject(Object.assign(new Error('annulé'), { local: true })); } });
-  function need(why) {
+  function need(why, a = 'obligatoire') {
     if (jeton) return Promise.resolve(jeton);
     return new Promise((resolve, reject) => {
       pending = { resolve, reject };
-      dlg.querySelector('[data-why]').textContent = why; say('');
+      dlg.querySelector('[data-why]').textContent = why; regler(a); say('');
       dlg.showModal(); E.email.focus();
     });
   }
