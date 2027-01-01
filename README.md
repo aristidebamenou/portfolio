@@ -13,16 +13,16 @@ En ligne : https://aristidebamenou.github.io/portfolio/
   - Recruteur, 5 écrans : le profil et le CV, l'impact en production, le parcours, la façon de travailler, le contact.
 - Deux langues : le français à la racine, l'anglais dans `en/`. Les deux pages ont les mêmes écrans et les mêmes identifiants, et partagent les CSS et le script.
 - Moins de 50 Ko de code, images à part.
-- Aucun cookie. Un seul service tiers : GoatCounter, qui compte les visites (`js/mesure.js`). Trois polices hébergées avec le site (`fonts/`, 62 Ko, licence OFL).
-- Mode sombre automatique, contrastes WCAG AA, page lisible sans JavaScript.
-- Identité « Structure claire, lumière vivante » : fond crème uni, texte encre, vert pour les liens et les étiquettes, orange seulement pour le point du nom, le point final des titres et les boutons d'action. Titres en Fraunces 700, texte en Instrument Sans, étiquettes, dates et chiffres en IBM Plex Mono 500.
+- Aucun cookie. Un seul service tiers : GoatCounter, qui compte les visites (`js/mesure.js`). Trois polices hébergées avec le site (`fonts/`, 77 Ko, licence OFL).
+- Thème clair partout, contrastes WCAG AA, page lisible sans JavaScript.
+- Identité « Terminal » : encre sur papier, panneaux teintés, un seul vert par écran (le bouton d'action), filet brun au-dessus des offres. Un curseur suit le nom en grand (pied de page, image de partage), jamais dans l'en-tête. Angles droits, 2 px sur les boutons, aucune ombre ; au survol, encre et papier s'inversent. Titres en Space Mono 700, texte en IBM Plex Sans, étiquettes, dates et chiffres en IBM Plex Mono 500.
 
 ## Transitions
 
 Courtes (200 à 450 ms), coupées pour les visiteurs qui demandent moins d'animations, et rien ne manque sans JavaScript.
 
 - Chiffres qui comptent : les chiffres de production partent de 0 une fois, quand ils arrivent à l'écran. Le chiffre final est écrit dans le HTML (`js/parcours.js`).
-- Soulignement qui suit : dans le menu d'ordinateur, une ligne verte glisse vers la section affichée et vers le lien survolé (`.anchors .ink`).
+- Soulignement qui suit : dans le menu d'ordinateur, une ligne glisse vers la section affichée et vers le lien survolé (`.anchors .ink`).
 - Élément partagé : entre deux pages du site, un fondu court (View Transitions). Dès 1024 px, la maquette de l'atelier site se range dans la vignette de la carte Ateliers au retour sur l'accueil (à l'aller, les ateliers s'ouvrent dans un nouvel onglet) : même `view-transition-name: atelier` des deux côtés.
 - Bouton qui devient barre : au téléchargement de l'image d'un atelier, le bouton se resserre en barre de progression, puis affiche « Image téléchargée ✓ ».
 
@@ -41,13 +41,14 @@ Puis ouvrir http://localhost:8000. Les stories ne s'affichent que sous 640 px de
 - `js/mesure.js` : le compteur de visites, commun au site et à « Ma semaine de repas » (les ateliers ne sont pas mesurés). Une seule valeur à renseigner, `COMPTEUR` ; vide, rien n'est envoyé. Le bouton « Ne pas compter mes visites » de la page Confidentialité exclut le navigateur utilisé.
 - `cv/` : les sources du CV (`cv-fr.html`, `cv-en.html`, `cv.css`). Après une modification, `node cv/build.js` régénère `cv-aristide-bamenou.pdf` et `cv-aristide-bamenou-en.pdf` à la racine (Playwright requis).
 - Les années d'expérience du site (balises `data-xp`) se calculent depuis mars 2021, à chaque visite. Celles des CV sont écrites à la main.
-- `css/tokens.css` : les polices et les valeurs de la charte (gammes de couleurs, rôles en `light-dark()`, tailles de texte en pixels entiers par paliers, espacements, rayons, ombres). Aucune valeur en dur ailleurs.
-- `fonts/` : les trois polices en woff2, sous-ensemble latin, avec leurs licences.
-- `og/` : la source des images de partage (`og-fr.html`, `og-en.html`). `node og/build.js` régénère `og-image.png` et `og-image-en.png` (Playwright requis).
-- `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` : le point orange sur carré encre.
+- `css/terminal.css` : les polices et les valeurs de la charte (couleurs, rôles, tailles de texte en pixels entiers par paliers, espacements, rayons). Aucune valeur en dur ailleurs.
+- `css/tokens.css` : l'identité précédente. Le site ne la charge plus, mais les ateliers et le CV en dépendent encore, avec les polices Fraunces et Instrument Sans, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `og-image.png` et `og-image-en.png`. À supprimer quand ils auront changé.
+- `fonts/` : les polices en woff2, sous-ensemble latin, avec leurs licences.
+- `og/` : la source des images de partage (`og-fr.html`, `og-en.html`). `node og/build.js` régénère `partage.png` et `partage-en.png` (Playwright requis).
+- `symbole.svg`, `symbole-32.png`, `symbole-180.png` : le symbole AB sur carré encre.
 - `css/site.css` : la mise en page, conçue d'abord pour le téléphone, puis la page d'ordinateur dès 640 px ; c'est aussi la page lue à la suite sans JavaScript.
 - `css/parcours.css` : le mode stories du téléphone (segments, boutons Précédent et Suivant, transitions, paliers `f1` à `f6`), commun à l'accueil et aux pages de service.
-- `aristide.webp`, `wattsup-site.avif`, `og-image.png` : les images.
+- `aristide.webp`, `wattsup-site.avif`, `partage.png` : les images.
 - `services/<service>/index.html` : une page détaillée par offre (pour l'instant `visibilite-locale`, `site-vitrine`, `identite-visuelle`, `diagnostic`, `outil-sur-mesure` et `suivi-mensuel`), ouverte depuis un lien « Nom du service → » dans l'offre correspondante de l'accueil. Même structure partout : en-tête, illustration animée, exemples, contenu, déroulé, questions, contact.
 - `css/service.css` et `js/service.js` : la mise en page commune des pages de service, leur parcours en écrans sur téléphone et le bouton « Revoir l'exemple ». Les styles propres à une page sont dans son `<style>`, préfixés `svc-`.
 

@@ -4,7 +4,7 @@ const path = require('path');
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1200, height: 630 }, colorScheme: 'light' });
-  for (const [src, out] of [['og-fr.html', 'og-image.png'], ['og-en.html', 'og-image-en.png']]) {
+  for (const [src, out] of [['og-fr.html', 'partage.png'], ['og-en.html', 'partage-en.png']]) {
     await p.goto('file://' + path.join(__dirname, src), { waitUntil: 'load' });
     await p.evaluate(() => document.fonts.ready);
     await p.screenshot({ path: path.join(__dirname, '..', out) });

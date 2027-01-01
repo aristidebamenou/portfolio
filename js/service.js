@@ -48,7 +48,7 @@ function go(n, focus) {
   i = n;
   [...seg.children].forEach((x, k) => { x.className = k < n ? 'done' : ''; k == n ? x.setAttribute('aria-current', 'step') : x.removeAttribute('aria-current'); });
   prev.classList.toggle('off', !n); next.classList.toggle('off', n == end);
-  // Un seul bouton orange par écran : celui de l'écran passe avant celui de la barre
+  // Un seul bouton vert par écran : celui de l'écran passe avant celui de la barre
   act.classList.toggle('off', [...s.querySelectorAll('.btn')].some(x => x.offsetParent));
   n == end ? tc.setAttribute('aria-current', 'location') : tc.removeAttribute('aria-current');
   fit();
