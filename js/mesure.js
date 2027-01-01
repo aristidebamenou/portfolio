@@ -1,5 +1,5 @@
 /* Mesure des visites avec GoatCounter, sans cookie ni script extérieur : chaque visite envoie l'adresse de la page et le site d'où l'on vient, rien d'autre.
-   Commun au site et à « Ma semaine de repas », qui compte aussi ses étapes avec mesure('nom').
+   Commun au site, à « Ma semaine de repas » et aux ateliers, qui comptent aussi leurs étapes avec mesure('nom', 'titre lisible').
    COMPTEUR est la seule valeur à renseigner : le nom choisi sur goatcounter.com (« exemple » pour exemple.goatcounter.com). Vide, rien n'est envoyé. */
 (() => {
   'use strict';
@@ -14,13 +14,16 @@
     try { if (navigator.sendBeacon?.(url)) return; } catch (e) { /* image ci-dessous */ }
     new Image().src = url;
   }
-  window.mesure = (nom) => envoyer({ p: nom, t: nom, e: 'true' });
+  window.mesure = (nom, titre = nom) => envoyer({ p: nom, t: titre, e: 'true' });
+
+  /* D'où l'on vient, sans ce qui suit le « ? » : l'adresse de l'atelier de site contient le nom et le métier du visiteur */
+  const venant = () => document.referrer.replace(/[?#].*$/, '');
 
   /* la visite, une fois la page vraiment affichée (pas dans un onglet ouvert en arrière-plan) */
   const visite = () => {
     if (document.visibilityState !== 'visible') return;
     document.removeEventListener('visibilitychange', visite);
-    envoyer({ p: location.pathname.replace(/index\.html$/, ''), t: document.title, r: document.referrer });
+    envoyer({ p: location.pathname.replace(/index\.html$/, ''), t: document.title, r: venant() });
   };
   document.addEventListener('visibilitychange', visite);
   visite();
