@@ -2,6 +2,7 @@
    Une fenêtre demande l'e-mail (téléphone facultatif), une fois par onglet ; le jeton reste en mémoire.
    L'accord de recontact dépend de ce qu'on fait, second argument de need() : « facultatif » pour télécharger (case à cocher si l'on veut),
    « sans » pour m'écrire (la demande suffit, rien à cocher), « obligatoire » par défaut (donner son avis sur l'outil repas, pour que je puisse y répondre).
+   Troisième argument, facultatif : { titre, champs, bouton } pour poser une question de plus dans la même fenêtre (le design sur mesure). Elle s'ouvre alors même si l'e-mail est déjà donné.
    Si le serveur ne répond pas, need() rend null : l'action continue sans enregistrer le contact. */
 window.atelierContact = (() => {
   'use strict';
@@ -34,7 +35,8 @@ window.atelierContact = (() => {
   document.body.append(dlg);
   const F = dlg.querySelector('form'), E = F.elements, st = dlg.querySelector('.at-status');
   const [TEL, CASE, ACCORD, GARDE] = ['[data-tel]', '.at-check', '[data-accord]', '[data-garde]'].map((s) => dlg.querySelector(s));
-  let pending = null, accord;
+  const TITRE = dlg.querySelector('h2'), OUI = dlg.querySelector('[value=ok]'), MAIL = E.email.closest('label');
+  let pending = null, accord, champs = null;
   const montrer = (el, oui) => { el.style.display = oui ? '' : 'none'; };
   // Le téléphone ne sert qu'à recontacter : sans la case cochée, il n'est pas demandé
   const placer = () => {
@@ -59,6 +61,7 @@ window.atelierContact = (() => {
     if (!pending) return;
     if (e.submitter && e.submitter.value === 'non') { const p = pending; pending = null; p.reject(Object.assign(new Error('annulé'), { local: true })); return; }
     e.preventDefault();
+    if (jeton) { dlg.close(); const p = pending; pending = null; return p.resolve(jeton); }
     if (!E.email.value || !E.email.checkValidity()) { E.email.focus(); return say(t('Indiquez un e-mail valide.')); }
     if (accord === 'obligatoire' && !E.consentement.checked) { E.consentement.focus(); return say(t('Cochez la case pour que je puisse vous recontacter.')); }
     const btn = e.submitter; if (btn) btn.disabled = true; say('');
@@ -72,12 +75,17 @@ window.atelierContact = (() => {
     } finally { if (btn) btn.disabled = false; }
   });
   dlg.addEventListener('cancel', () => { if (pending) { const p = pending; pending = null; p.reject(Object.assign(new Error('annulé'), { local: true })); } });
-  function need(why, a = 'obligatoire') {
-    if (jeton) return Promise.resolve(jeton);
+  function need(why, a = 'obligatoire', plus = {}) {
+    if (jeton && !plus.champs) return Promise.resolve(jeton);
     return new Promise((resolve, reject) => {
       pending = { resolve, reject };
       dlg.querySelector('[data-why]').textContent = why; regler(a); say('');
-      dlg.showModal(); E.email.focus();
+      champs?.remove(); champs = plus.champs || null;
+      if (champs) MAIL.before(champs);
+      TITRE.textContent = plus.titre || t('Vos coordonnées'); OUI.textContent = plus.bouton || t('Continuer');
+      // L'e-mail déjà donné dans cette page n'est pas redemandé
+      montrer(MAIL, !jeton); if (champs) { montrer(TEL, false); montrer(CASE, false); }
+      dlg.showModal(); (champs?.querySelector('textarea,input') || E.email).focus();
     });
   }
   /* Les fichiers téléchargés partent aussi par e-mail au visiteur. À appeler quand /demande a répondu « mail ». Rend vrai si l'e-mail est parti */
