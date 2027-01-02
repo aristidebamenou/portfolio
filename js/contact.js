@@ -37,7 +37,7 @@ window.atelierContact = (() => {
   const F = dlg.querySelector('form'), E = F.elements, st = dlg.querySelector('.at-status');
   const [TEL, CASE, ACCORD, GARDE] = ['[data-tel]', '.at-check', '[data-accord]', '[data-garde]'].map((s) => dlg.querySelector(s));
   const TITRE = dlg.querySelector('h2'), OUI = dlg.querySelector('[value=ok]'), MAIL = E.email.closest('label');
-  let pending = null, accord, champs = null;
+  let pending = null, accord, champs = null, apres = null;
   const montrer = (el, oui) => { el.style.display = oui ? '' : 'none'; };
   // Le téléphone ne sert qu'à recontacter : sans la case cochée, il n'est pas demandé
   const placer = () => {
@@ -116,13 +116,15 @@ window.atelierContact = (() => {
     if (jeton && !plus.champs) return Promise.resolve(jeton);
     return new Promise((resolve, reject) => {
       pending = { resolve, reject };
-      dlg.querySelector('[data-why]').textContent = why; regler(a); say('');
+      dlg.querySelector('[data-why]').textContent = why; montrer(dlg.querySelector('[data-why]'), !!why); regler(a); say('');
       champs?.remove(); champs = plus.champs || null;
       if (champs) MAIL.before(champs);
+      // Une question facultative, sous la case de recontact
+      apres?.remove(); apres = plus.apres || null; if (apres) CASE.after(apres);
       TITRE.textContent = plus.titre || t('Vos coordonnées'); OUI.textContent = plus.bouton || t('Continuer');
       // L'e-mail déjà donné dans cette page n'est pas redemandé
-      montrer(MAIL, !jeton); if (champs) { montrer(TEL, false); montrer(CASE, false); }
-      dlg.showModal(); (champs?.querySelector('textarea,input') || E.email).focus();
+      montrer(MAIL, !jeton); if (champs && !plus.garder) { montrer(TEL, false); montrer(CASE, false); }
+      dlg.showModal(); (champs?.querySelector('textarea,input') || (jeton ? OUI : E.email)).focus();
     });
   }
   /* Les fichiers téléchargés partent aussi par e-mail au visiteur. À appeler quand /demande a répondu « mail ». Rend vrai si l'e-mail est parti */
