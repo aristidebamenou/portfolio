@@ -2,7 +2,8 @@
    Une fenêtre demande l'e-mail (téléphone facultatif), une fois par onglet ; le jeton reste en mémoire.
    L'accord de recontact dépend de ce qu'on fait, second argument de need() : « facultatif » pour télécharger (case à cocher si l'on veut),
    « sans » pour m'écrire (la demande suffit, rien à cocher), « obligatoire » par défaut (donner son avis sur l'outil repas, pour que je puisse y répondre).
-   Troisième argument, facultatif : { titre, champs, bouton } pour poser une question de plus dans la même fenêtre (le design sur mesure). Elle s'ouvre alors même si l'e-mail est déjà donné.
+   Troisième argument, facultatif : { titre, champs, bouton } pour poser une question de plus dans la même fenêtre (le design sur mesure, « Prévenez-moi »). Elle s'ouvre alors même si l'e-mail est déjà donné.
+   « lire » en plus : la fenêtre est à lire d'abord, le clavier du téléphone ne s'ouvre pas tout seul. « garde » : ce qui est dit de la durée, à la place de la phrase habituelle.
    Si le serveur ne répond pas, a déjà trop servi à cette connexion, ou si la vérification anti-robots échoue, need() rend null : l'action continue sans enregistrer le contact. */
 window.atelierContact = (() => {
   'use strict';
@@ -116,7 +117,7 @@ window.atelierContact = (() => {
     if (jeton && !plus.champs) return Promise.resolve(jeton);
     return new Promise((resolve, reject) => {
       pending = { resolve, reject };
-      dlg.querySelector('[data-why]').textContent = why; montrer(dlg.querySelector('[data-why]'), !!why); regler(a); say('');
+      dlg.querySelector('[data-why]').textContent = why; montrer(dlg.querySelector('[data-why]'), !!why); regler(a); say(''); if (plus.garde) GARDE.textContent = plus.garde;
       champs?.remove(); champs = plus.champs || null;
       if (champs) MAIL.before(champs);
       // Une question facultative, sous la case de recontact
@@ -124,7 +125,7 @@ window.atelierContact = (() => {
       TITRE.textContent = plus.titre || t('Vos coordonnées'); OUI.textContent = plus.bouton || t('Continuer');
       // L'e-mail déjà donné dans cette page n'est pas redemandé
       montrer(MAIL, !jeton); if (champs && !plus.garder) { montrer(TEL, false); montrer(CASE, false); }
-      dlg.showModal(); (champs?.querySelector('textarea,input') || (jeton ? OUI : E.email)).focus();
+      dlg.showModal(); TITRE.tabIndex = -1; (plus.lire ? TITRE : champs?.querySelector('textarea,input') || (jeton ? OUI : E.email)).focus();
     });
   }
   /* Les fichiers téléchargés partent aussi par e-mail au visiteur. À appeler quand /demande a répondu « mail ». Rend vrai si l'e-mail est parti */
